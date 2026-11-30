@@ -278,6 +278,67 @@
     ::-webkit-scrollbar-track { background: #ffffff; }
     ::-webkit-scrollbar-thumb { background: #dadbdd; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #b0b2b5; }
+  
+    .hero-search-box {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1.5px solid #dadbdd;
+      border-radius: 12px;
+      padding: 6px 8px 6px 18px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-search-box:focus-within {
+      border-color: var(--color-fiverr-green);
+      box-shadow: 0 0 0 4px rgba(29, 191, 115, 0.25), 0 10px 32px rgba(0, 0, 0, 0.24);
+      transform: translateY(-1px);
+    }
+    .hero-search-btn {
+      width: 46px;
+      height: 46px;
+      background-color: var(--color-carbon);
+      color: #ffffff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .hero-search-btn:hover {
+      background-color: var(--color-fiverr-green);
+      transform: scale(1.03);
+    }
+
+    /* Soft Logo Badge Container in Nav */
+    .brand-logo-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(29, 191, 115, 0.2);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+    .brand-logo-soft:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 14px rgba(29, 191, 115, 0.35);
+    }
+
+    /* Subtle Card Elevation Enhancement */
+    .card-marketplace {
+      border: 1px solid #e1e3e6;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-marketplace:hover {
+      border-color: #c5c8cd;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
   </style>
 </head>
 <body class="bg-white text-[#222325] antialiased min-h-screen flex flex-col relative selection:bg-[#1dbf73] selection:text-white">
@@ -288,14 +349,16 @@
   <header class="fiverr-nav sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
       <!-- LOGO BRAND (ÀNFÀÀNÍ wordmark with Fiverr-style neon green period) -->
-      <a href="index.html" class="flex items-center gap-3 group" aria-label="ÀNFÀÀNÍ Accueil">
-        <img src="assets/logo_transparent.png" alt="Logo ÀNFÀÀNÍ" class="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105">
+      <a href="index.html" class="flex items-center gap-3.5 group" aria-label="ÀNFÀÀNÍ Accueil">
+        <div class="brand-logo-soft">
+          <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-10 w-10 object-contain">
+        </div>
         <div class="flex flex-col">
           <div class="flex items-center">
-            <span class="text-2xl font-black tracking-tight text-[#222325]">ÀNFÀÀNÍ</span>
+            <span class="text-2xl font-extrabold tracking-tight text-[#222325]">ÀNFÀÀNÍ</span>
             <span class="text-2xl font-black text-[#1dbf73] leading-none">.</span>
           </div>
-          <span class="text-[9px] text-[#74767e] font-semibold uppercase tracking-widest -mt-1 hidden sm:block">Open the door to opportunity</span>
+          <span class="text-[9px] text-[#74767e] font-semibold uppercase tracking-widest -mt-0.5 hidden sm:block">Open the door to opportunity</span>
         </div>
       </a>
 
@@ -1160,7 +1223,7 @@
         <!-- Brand Info -->
         <div class="md:col-span-2">
           <div class="flex items-center gap-3 mb-3">
-            <img src="assets/logo_transparent.png" alt="Logo ÀNFÀÀNÍ" class="h-8 w-auto">
+            <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-9 w-9 object-contain rounded-xl shadow-sm">
             <div class="flex items-center">
               <span class="text-lg font-black text-[#222325]">ÀNFÀÀNÍ</span>
               <span class="text-lg font-black text-[#1dbf73] leading-none">.</span>

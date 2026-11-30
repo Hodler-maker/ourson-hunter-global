@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <!-- Subtle gradient definitions -->
+  <defs>
+    <linearGradient id="anfaaniBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1dbf73" />
+      <stop offset="100%" stop-color="#109655" />
+    </linearGradient>
+    <linearGradient id="anfaaniGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1dbf73" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Soft Rounded Container -->
+  <rect x="4" y="4" width="40" height="40" rx="12" fill="url(#anfaaniBg)" filter="url(#softShadow)" />
+  <rect x="4" y="4" width="40" height="40" rx="12" fill="url(#anfaaniGlow)" stroke="#ffffff" stroke-width="1" stroke-opacity="0.2" />
+
+  <!-- Iconic Portal / Opportunity Keyhole Archetype ('A' + Door to Opportunity) -->
+  <!-- Left arch leg -->
+  <path d="M16 34 L21.5 17 C22.2 15 23.3 14 24 14 C24.7 14 25.8 15 26.5 17 L32 34" 
+        stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Dynamic Opportunity Bridge / Portal Keyline (Crossbar of A & horizon line) -->
+  <path d="M18.5 27.5 H29.5" 
+        stroke="#ffffff" stroke-width="2.75" stroke-linecap="round" />
+
+  <!-- Soft Signature Opportunity Beacon / Pulse Dot (The green/white spark of opportunity) -->
+  <circle cx="24" cy="20.5" r="2.2" fill="#ffffff" />
+</svg>

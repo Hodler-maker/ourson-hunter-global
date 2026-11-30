@@ -126,6 +126,21 @@
       width: 0%;
       transition: width 0.1s;
     }
+  
+    .brand-logo-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(29, 191, 115, 0.2);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+    .brand-logo-soft:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 14px rgba(29, 191, 115, 0.35);
+    }
+    
   </style>
 </head>
 <body class="bg-[#ffffff] text-[#222325] antialiased min-h-screen flex flex-col relative selection:bg-[#1dbf73] selection:text-white">
@@ -135,7 +150,7 @@
   <header class="fiverr-nav sticky top-0 z-50 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
       <a href="index.html" class="flex items-center gap-3.5 group">
-        <img src="assets/logo_transparent.png" alt="Logo ÀNFÀÀNÍ" class="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105">
+        <div class="brand-logo-soft"><img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-10 w-10 object-contain"></div>
         <div class="flex flex-col">
           <div class="flex items-center gap-2">
             <span class="text-xl sm:text-2xl font-black tracking-tight text-[#222325]">ÀNFÀÀNÍ<span class="text-[#1dbf73]">.</span></span>
@@ -355,7 +370,7 @@
   <footer class="border-t border-neutral-900 bg-black py-10 text-xs text-slate-400 mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <img src="assets/logo_transparent.png" alt="Logo ÀNFÀÀNÍ" class="h-7 w-auto">
+        <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-7 w-auto">
         <span class="text-[#222325] font-bold">ÀNFÀÀNÍ</span>
         <span class="text-slate-500 font-mono">· Open the door to opportunity</span>
       </div>
