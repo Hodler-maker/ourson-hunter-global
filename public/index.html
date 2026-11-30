@@ -528,7 +528,7 @@
         <!-- Bouton / zone d'action rapide -->
         <div class="flex-shrink-0 w-full lg:w-auto flex flex-col sm:flex-row items-center gap-3">
           <input type="file" id="cv-file-input" accept=".pdf,.txt,.md,.doc,.docx" class="hidden" onchange="handleCvFileSelect(event)">
-          <button type="button" onclick="document.getElementById('cv-file-input').click()" class="btn-carbon w-full sm:w-auto bg-[#1dbf73] border-[#1dbf73] text-white hover:bg-[#18a865] hover:border-[#18a865] text-xs py-3 px-5 font-bold cursor-pointer shadow-md">
+          <button type="button" onclick="triggerCvFileInput()" class="btn-carbon w-full sm:w-auto bg-[#1dbf73] border-[#1dbf73] text-white hover:bg-[#18a865] hover:border-[#18a865] text-xs py-3 px-5 font-bold cursor-pointer shadow-md">
             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
             <span>Uploader mon CV (PDF / Texte)</span>
           </button>
@@ -540,7 +540,7 @@
       </div>
 
       <!-- Zone Drag and Drop -->
-      <div id="cv-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="document.getElementById('cv-file-input').click()" class="mt-6 border-2 border-dashed border-[#404145] hover:border-[#1dbf73] rounded-xl p-6 sm:p-8 text-center cursor-pointer transition-all bg-[#1a1b1d] group">
+      <div id="cv-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="triggerCvFileInput()" class="mt-6 border-2 border-dashed border-[#404145] hover:border-[#1dbf73] rounded-xl p-6 sm:p-8 text-center cursor-pointer transition-all bg-[#1a1b1d] group">
         <div class="w-12 h-12 rounded-xl bg-[#2e3034] border border-[#404145] flex items-center justify-center text-[#1dbf73] mx-auto mb-3 group-hover:scale-105 transition-transform">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         </div>
@@ -5251,54 +5251,148 @@
       });
     }
 
-    async function extractTextFromFile(file) {
-      const ext = file.name.split('.').pop().toLowerCase();
-      if (ext === 'pdf') {
-        const arrayBuffer = await file.arrayBuffer();
-        if (window.pdfjsLib) {
-          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-          let fullText = '';
-          for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-            const page = await pdf.getPage(pageNum);
-            const textContent = await page.getTextContent();
-            const pageText = textContent.items.map(item => item.str).join(' ');
-            fullText += pageText + '\n';
-          }
-          return fullText;
-        } else {
-          throw new Error('Module PDF non disponible.');
-        }
-      } else {
-        return await file.text();
+    function triggerCvFileInput() {
+      const input = document.getElementById('cv-file-input');
+      if (input) {
+        input.value = '';
+        input.click();
       }
     }
 
+    async function extractTextFromFile(file) {
+      const ext = (file.name || '').split('.').pop().toLowerCase();
+
+      // 1. Fichier PDF
+      if (ext === 'pdf') {
+        const arrayBuffer = await file.arrayBuffer();
+
+        // Tentative 1 : Extraction standard via PDF.js
+        if (window.pdfjsLib) {
+          try {
+            if (pdfjsLib.GlobalWorkerOptions && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
+              pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            }
+
+            const loadingTask = pdfjsLib.getDocument({
+              data: new Uint8Array(arrayBuffer),
+              useSystemFonts: true,
+              stopAtErrors: false
+            });
+
+            const pdf = await loadingTask.promise;
+            let fullText = '';
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+              try {
+                const page = await pdf.getPage(pageNum);
+                const textContent = await page.getTextContent();
+                const pageText = textContent.items.map(item => item.str || '').join(' ');
+                fullText += pageText + '\n';
+              } catch (pageErr) {
+                console.warn('Erreur lecture page ' + pageNum, pageErr);
+              }
+            }
+
+            if (fullText && fullText.trim().length >= 20) {
+              return fullText;
+            }
+          } catch (pdfErr) {
+            console.warn('PDF.js standard echoue, essai du repli textuel direct:', pdfErr);
+          }
+        }
+
+        // Tentative 2 : Repli textuel direct sur flux binaire sans bloquer
+        try {
+          const rawBytes = new Uint8Array(arrayBuffer);
+          let rawStr = '';
+          const chunkSize = 8192;
+          for (let i = 0; i < rawBytes.length; i += chunkSize) {
+            rawStr += String.fromCharCode.apply(null, rawBytes.subarray(i, i + chunkSize));
+          }
+
+          const matches = rawStr.match(/\(([^\r\n()]{2,120})\)/g);
+          if (matches && matches.length > 5) {
+            const extracted = matches.map(m => m.slice(1, -1)).join(' ');
+            if (extracted.trim().length >= 40) {
+              return extracted;
+            }
+          }
+        } catch (rawErr) {
+          console.warn('Repli binaire PDF echoue:', rawErr);
+        }
+
+        throw new Error('Impossible d\'extraire le texte de ce fichier PDF. Veuillez copier-coller le texte de votre CV directement.');
+      }
+
+      // 2. Fichiers texte brut, markdown ou csv
+      if (ext === 'txt' || ext === 'md' || ext === 'csv' || ext === 'rtf' || ext === '') {
+        return await file.text();
+      }
+
+      // 3. Fichier DOCX
+      if (ext === 'docx') {
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const bytes = new Uint8Array(arrayBuffer);
+          let str = '';
+          const chunkSize = 8192;
+          for (let i = 0; i < bytes.length; i += chunkSize) {
+            str += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+          }
+          const textOnly = str.replace(/<[^>]+>/g, ' ').replace(/[^a-zA-Z0-9À-ÿ\s.,:;@+=\-_/()]/g, ' ');
+          const words = textOnly.split(/\s+/).filter(w => w.length > 1 && w.length < 30);
+          if (words.length > 30) {
+            return words.join(' ');
+          }
+        } catch (docxErr) {
+          console.warn('Extraction brute DOCX echouee:', docxErr);
+        }
+      }
+
+      // Repli universel
+      try {
+        const genericText = await file.text();
+        if (genericText && genericText.trim().length >= 30) {
+          return genericText;
+        }
+      } catch (genErr) {
+        console.warn('Lecture universelle echouee:', genErr);
+      }
+
+      throw new Error('Format de fichier non lisible directement. Veuillez coller le texte de votre CV.');
+    }
+
     async function handleCvFileSelect(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      await processCvFile(file);
+      try {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        await processCvFile(file);
+      } catch (err) {
+        console.error('Erreur handleCvFileSelect:', err);
+        showToast('Erreur lors de la selection du fichier.', 'error');
+      } finally {
+        if (event.target) event.target.value = '';
+      }
     }
 
     function handleDragOver(e) {
       e.preventDefault();
       e.stopPropagation();
       const dropzone = document.getElementById('cv-dropzone');
-      if (dropzone) dropzone.classList.add('border-amber-400', 'bg-neutral-900/50');
+      if (dropzone) dropzone.classList.add('border-[#1dbf73]', 'bg-[#222325]');
     }
 
     function handleDragLeave(e) {
       e.preventDefault();
       e.stopPropagation();
       const dropzone = document.getElementById('cv-dropzone');
-      if (dropzone) dropzone.classList.remove('border-amber-400', 'bg-neutral-900/50');
+      if (dropzone) dropzone.classList.remove('border-[#1dbf73]', 'bg-[#222325]');
     }
 
     async function handleDrop(e) {
       e.preventDefault();
       e.stopPropagation();
       const dropzone = document.getElementById('cv-dropzone');
-      if (dropzone) dropzone.classList.remove('border-amber-400', 'bg-neutral-900/50');
+      if (dropzone) dropzone.classList.remove('border-[#1dbf73]', 'bg-[#222325]');
       const files = e.dataTransfer && e.dataTransfer.files;
       if (files && files.length > 0) {
         await processCvFile(files[0]);
@@ -5312,27 +5406,40 @@
       try {
         const text = await extractTextFromFile(file);
         if (!text || text.trim().length < 20) {
-          showToast('Contenu du fichier trop court ou illisible.');
+          showToast('Contenu du fichier trop court ou illisible. Utilisez le collage de texte.');
+          const pasteContainer = document.getElementById('cv-paste-container');
+          if (pasteContainer) pasteContainer.classList.remove('hidden');
           return;
         }
         processCvText(text, file.name);
       } catch (err) {
-        showToast('Erreur de lecture du fichier. Essayez de coller le texte directement.');
+        console.error('Erreur processCvFile:', err);
+        showToast((err && err.message) ? err.message : 'Erreur de lecture du fichier. Essayez de coller le texte directement.');
+        const pasteContainer = document.getElementById('cv-paste-container');
+        if (pasteContainer) pasteContainer.classList.remove('hidden');
       } finally {
         if (loading) loading.classList.add('hidden');
+        const input = document.getElementById('cv-file-input');
+        if (input) input.value = '';
       }
     }
 
     function toggleCvPasteArea() {
       const container = document.getElementById('cv-paste-container');
-      if (container) container.classList.toggle('hidden');
+      if (container) {
+        container.classList.toggle('hidden');
+        if (!container.classList.contains('hidden')) {
+          const textarea = document.getElementById('cv-paste-text');
+          if (textarea) textarea.focus();
+        }
+      }
     }
 
     function parsePastedCv() {
       const textarea = document.getElementById('cv-paste-text');
       const text = textarea ? textarea.value.trim() : '';
       if (!text || text.length < 20) {
-        showToast('Veuillez coller un texte de CV plus détaillé.');
+        showToast('Veuillez coller un texte de CV plus detaille (au moins 20 caracteres).');
         return;
       }
       processCvText(text, 'Texte CV');
@@ -5351,7 +5458,7 @@
       }
 
       renderJobs();
-      showToast(`CV analysé avec succès ! ${candidateProfile.skills.length} compétences détectées.`);
+      showToast('CV analyse avec succes. ' + candidateProfile.skills.length + ' competences detectees.');
     }
 
     function renderCvProfile() {
@@ -5374,13 +5481,16 @@
       const topMatchStat = document.getElementById('cv-top-match-stat');
 
       if (nameEl) nameEl.textContent = p.name;
-      if (roleEl) roleEl.textContent = `Profil : ${p.category}`;
-      if (expEl) expEl.textContent = `Expérience : ~${p.experienceYears} an${p.experienceYears > 1 ? 's' : ''}`;
+      if (roleEl) roleEl.textContent = 'Profil : ' + p.category;
+      if (expEl) expEl.textContent = 'Experience : ~' + p.experienceYears + ' an' + (p.experienceYears > 1 ? 's' : '');
       
       if (p.country && countryEl && countryDot) {
         countryEl.textContent = p.country;
         countryEl.classList.remove('hidden');
         countryDot.classList.remove('hidden');
+      } else if (countryEl && countryDot) {
+        countryEl.classList.add('hidden');
+        countryDot.classList.add('hidden');
       }
 
       if (avatarEl) {
@@ -5392,19 +5502,19 @@
 
       if (skillsTags) {
         if (p.skills.length === 0) {
-          skillsTags.innerHTML = `<span class="text-[11px] text-slate-500 font-mono">Profil généraliste (pas de mots-clés spécifiques identifiés)</span>`;
+          skillsTags.innerHTML = '<span class="text-[11px] text-[#74767e] font-mono">Profil generaliste (pas de mots-cles specifiques identifies)</span>';
         } else {
-          skillsTags.innerHTML = p.skills.map(skill => `
-            <span class="px-2.5 py-1 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] font-mono font-semibold text-amber-300">
-              ${esc(skill)}
-            </span>
-          `).join('');
+          skillsTags.innerHTML = p.skills.map(skill => 
+            '<span class="px-2.5 py-1 rounded-lg bg-[#222325] border border-[#404145] text-[11px] font-mono font-semibold text-[#1dbf73]">' +
+              esc(skill) +
+            '</span>'
+          ).join('');
         }
       }
 
       const highMatches = JOBS_DATA.filter(j => (j.customScore || 0) >= 75).length;
       if (topMatchStat) {
-        topMatchStat.textContent = `${highMatches} offre${highMatches > 1 ? 's' : ''} avec forte compatibilité (>= 75%)`;
+        topMatchStat.textContent = highMatches + ' offre' + (highMatches > 1 ? 's' : '') + ' avec forte compatibilite (>= 75%)';
       }
     }
 
