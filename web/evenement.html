@@ -17,66 +17,124 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 
+    <!-- Typographie bunny.net : Rubik (700 display, 400 body, 500 conversion) & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-
+  
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
   <style>
     :root {
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --color-cloud-canvas: #e1f2ff;
+      --color-ice-surface: #eff8ff;
+      --color-white-surface: #ffffff;
+      --color-mist-divider: #d3e2f1;
+      --color-graphite: #666666;
+      --color-edge-navy: #183d6d;
+      --color-launch-bay: #051e38;
+      --color-network-deep: #022e57;
+      --color-signal-blue: #8bb3da;
+      --color-signal-orange: #fd8d32;
+      --color-coral-launch: #ff7a53;
+      --gradient-coral-launch: linear-gradient(180deg, #ff7a53, #ffa84a);
+      --font-rubik: 'Rubik', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
+      --shadow-xl: rgba(0, 0, 0, 0.04) 0px 6px 40px 0px;
     }
     body {
-      font-family: var(--font-sans);
-      background-color: #000000;
-      color: #f1f5f9;
+      font-family: var(--font-rubik);
+      background-color: var(--color-cloud-canvas);
+      color: var(--color-edge-navy);
     }
     .font-mono { font-family: var(--font-mono); }
-
-    .glass-nav {
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid #171717;
-    }
-    .glass-card {
-      background-color: #0c0c0c;
-      border: 1px solid #1c1c1c;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
-    }
-    .btn-gold {
-      background-color: #f59e0b;
-      color: #000000;
-      font-weight: 700;
-      transition: all 0.2s ease;
-    }
-    .btn-gold:hover {
-      background-color: #fbbf24;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
-      transform: translateY(-1px);
-    }
-    .btn-outline {
-      border: 1px solid #27272a;
-      background-color: #121214;
-      color: #e4e4e7;
-      transition: all 0.2s ease;
-    }
-    .btn-outline:hover {
-      border-color: #f59e0b;
+    
+    .bunny-nav {
+      background: rgba(5, 30, 56, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(139, 179, 218, 0.18);
       color: #ffffff;
-      background-color: #18181b;
+    }
+    .btn-coral-launch {
+      background: var(--gradient-coral-launch);
+      color: #ffffff;
+      font-weight: 500;
+      border-radius: 6px;
+      padding: 9px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(255, 122, 83, 0.3);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-coral-launch:hover {
+      box-shadow: 0 6px 22px rgba(255, 122, 83, 0.45);
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .card-bunny-capability {
+      background-color: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #d3e2f1;
+      box-shadow: var(--shadow-xl);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card-bunny-capability:hover {
+      transform: translateY(-3px);
+      box-shadow: rgba(24, 61, 109, 0.1) 0px 12px 30px 0px;
+      border-color: #8bb3da;
+    }
+    .panel-launch-bay {
+      background-color: #051e38;
+      border-radius: 20px;
+      color: #ffffff;
+    }
+    .panel-network-deep {
+      background-color: #022e57;
+      border-radius: 10px;
+      color: #ffffff;
+    }
+    .input-bunny {
+      background-color: #ffffff;
+      border: 1.5px solid #d3e2f1;
+      border-radius: 8px;
+      padding: 10px 16px;
+      color: #183d6d;
+      transition: all 0.2s ease;
+    }
+    .input-bunny:focus {
+      outline: none;
+      border-color: #183d6d;
+      box-shadow: 0 0 0 3px rgba(24, 61, 109, 0.12);
+    }
+    #progress-bar, #scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gradient-coral-launch);
+      z-index: 100;
+      width: 0%;
+      transition: width 0.1s;
     }
   </style>
 </head>
-<body class="bg-black text-slate-100 antialiased min-h-screen flex flex-col relative selection:bg-amber-400 selection:text-black">
+<body class="bg-[#e1f2ff] text-[#183d6d] antialiased min-h-screen flex flex-col relative selection:bg-[#fd8d32] selection:text-white">
 
   <!-- NAVBAR -->
-  <header class="glass-nav sticky top-0 z-50">
+  <header class="bunny-nav sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
       <a href="index.html" class="flex items-center gap-3.5 group">
-        <img src="assets/logo_transparent.png" alt="Logo ÀNFÀÀNÍ" class="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105">
+        <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105">
         <div class="flex flex-col">
           <div class="flex items-center gap-2">
             <span class="text-xl sm:text-2xl font-black tracking-tight text-white font-sans">ÀNFÀÀNÍ</span>
@@ -103,14 +161,14 @@
   <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12">
 
     <!-- ÉTAT DE CHARGEMENT -->
-    <div id="loading-state" class="text-center py-24 glass-card rounded-3xl border border-neutral-800 p-8">
+    <div id="loading-state" class="text-center py-24 card-bunny-capability rounded-3xl border border-neutral-800 p-8">
       <div class="w-12 h-12 rounded-full border-2 border-amber-400 border-t-transparent animate-spin mx-auto mb-4"></div>
       <h3 class="text-lg font-bold text-white mb-1">Chargement de l'événement...</h3>
       <p class="text-xs text-slate-400">Récupération des détails officiels en cours.</p>
     </div>
 
     <!-- ÉTAT ERREUR / INTROUVABLE -->
-    <div id="error-state" class="hidden text-center py-20 glass-card rounded-3xl border border-neutral-800 p-8">
+    <div id="error-state" class="hidden text-center py-20 card-bunny-capability rounded-3xl border border-neutral-800 p-8">
       <div class="w-14 h-14 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-amber-400 mx-auto mb-4">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
       </div>
@@ -119,7 +177,7 @@
         Cet événement a peut-être été déplacé, archivé ou le lien est incomplet. Consultez l'agenda complet pour découvrir tous les prochains rassemblements Web3.
       </p>
       <div class="flex items-center justify-center gap-3">
-        <a href="evenements.html" class="btn-gold px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2">
+        <a href="evenements.html" class="btn-coral-launch px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2">
           <span>Explorer l'agenda complet</span>
           <svg class="w-3.5 h-3.5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
@@ -146,7 +204,7 @@
       </div>
 
       <!-- En-tête de l'événement -->
-      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-neutral-800 relative overflow-hidden">
+      <div class="card-bunny-capability rounded-3xl p-6 sm:p-10 border border-neutral-800 relative overflow-hidden">
         <div class="absolute -right-20 -top-20 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="flex flex-wrap items-center gap-2.5 mb-4">
@@ -180,7 +238,7 @@
 
           <!-- Affiche (si disponible) -->
           <div id="event-poster-container" class="hidden">
-            <div class="glass-card rounded-2xl overflow-hidden border border-neutral-800 group relative cursor-pointer" onclick="openLightbox()">
+            <div class="card-bunny-capability rounded-2xl overflow-hidden border border-neutral-800 group relative cursor-pointer" onclick="openLightbox()">
               <img id="event-poster-img" src="" alt="Affiche de l'événement" class="w-full h-auto max-h-[500px] object-cover object-center group-hover:scale-[1.02] transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
               <div class="absolute bottom-3 right-3 bg-black/85 backdrop-blur-md border border-neutral-700/60 rounded-xl px-3 py-1.5 text-xs font-mono text-slate-200 flex items-center gap-2 shadow-xl">
@@ -191,7 +249,7 @@
           </div>
 
           <!-- Description complète -->
-          <div class="glass-card rounded-2xl p-6 sm:p-8 border border-neutral-800">
+          <div class="card-bunny-capability rounded-2xl p-6 sm:p-8 border border-neutral-800">
             <h2 class="text-base font-bold text-white mb-4 flex items-center gap-2 font-mono uppercase tracking-wider text-xs text-amber-400">
               <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>Présentation & Programme</span>
@@ -219,7 +277,7 @@
         <div class="lg:col-span-5 space-y-6">
 
           <!-- Carte Fiche Pratique -->
-          <div class="glass-card rounded-2xl p-6 sm:p-7 border border-neutral-800 space-y-5 sticky top-24">
+          <div class="card-bunny-capability rounded-2xl p-6 sm:p-7 border border-neutral-800 space-y-5 sticky top-24">
 
             <div class="space-y-4 pb-5 border-b border-neutral-850">
               <!-- Date -->
@@ -258,7 +316,7 @@
 
             <!-- Bouton d'action principal -->
             <div class="space-y-3">
-              <a id="event-action-url" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-lg">
+              <a id="event-action-url" href="#" target="_blank" rel="noopener noreferrer" class="btn-coral-launch w-full py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-lg">
                 <span>Participer / S'inscrire</span>
                 <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
@@ -302,7 +360,7 @@
               <!-- Champ de lien copiable -->
               <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-xl p-1.5 pl-3">
                 <input type="text" id="share-link-input" readonly class="bg-transparent text-[11px] font-mono text-slate-300 w-full focus:outline-none select-all truncate">
-                <button onclick="copyCurrentEventLink()" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-bold flex-shrink-0 cursor-pointer">
+                <button onclick="copyCurrentEventLink()" class="btn-coral-launch px-3 py-1.5 rounded-lg text-xs font-bold flex-shrink-0 cursor-pointer">
                   Copier
                 </button>
               </div>
@@ -349,7 +407,7 @@
   <footer class="border-t border-neutral-900 bg-black py-10 text-xs text-slate-400 mt-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <img src="assets/logo_transparent.png" alt="Logo ÀNFÀÀNÍ" class="h-7 w-auto">
+        <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-7 w-auto">
         <span class="text-white font-bold">ÀNFÀÀNÍ</span>
         <span class="text-slate-500 font-mono">· Open the door to opportunity</span>
       </div>

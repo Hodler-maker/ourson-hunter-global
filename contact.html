@@ -10,9 +10,10 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+      <!-- Typographie bunny.net : Rubik (700 display, 400 body, 500 conversion) & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   
@@ -22,110 +23,130 @@
   
   <style>
     :root {
-      --color-fiverr-green: #1dbf73;
-      --color-forest-stage: #003912;
-      --color-carbon: #222325;
-      --color-graphite: #62646a;
-      --color-paper: #ffffff;
-      --color-mist: #dadbdd;
-      --color-fog: #c5c6c9;
-      --color-slate: #404145;
-      --color-smoke: #74767e;
-      --font-macan: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --color-cloud-canvas: #e1f2ff;
+      --color-ice-surface: #eff8ff;
+      --color-white-surface: #ffffff;
+      --color-mist-divider: #d3e2f1;
+      --color-graphite: #666666;
+      --color-edge-navy: #183d6d;
+      --color-launch-bay: #051e38;
+      --color-network-deep: #022e57;
+      --color-signal-blue: #8bb3da;
+      --color-signal-orange: #fd8d32;
+      --color-coral-launch: #ff7a53;
+      --gradient-coral-launch: linear-gradient(180deg, #ff7a53, #ffa84a);
+      --font-rubik: 'Rubik', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --shadow-md: rgba(0, 0, 0, 0.08) 0px 3px 12px 0px;
+      --shadow-xl: rgba(0, 0, 0, 0.04) 0px 6px 40px 0px;
     }
     body {
-      font-family: var(--font-macan);
-      background-color: var(--color-paper);
-      color: var(--color-carbon);
+      font-family: var(--font-rubik);
+      background-color: var(--color-cloud-canvas);
+      color: var(--color-edge-navy);
     }
     .font-mono { font-family: var(--font-mono); }
     
-    .fiverr-nav {
-      background: #ffffff;
-      border-bottom: 1px solid var(--color-mist);
-    }
-    .btn-carbon {
-      background-color: var(--color-carbon);
+    .bunny-nav {
+      background: rgba(5, 30, 56, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(139, 179, 218, 0.18);
       color: #ffffff;
-      font-weight: 600;
+    }
+    .btn-coral-launch {
+      background: var(--gradient-coral-launch);
+      color: #ffffff;
+      font-weight: 500;
+      border-radius: 6px;
+      padding: 9px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(255, 122, 83, 0.3);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-coral-launch:hover {
+      box-shadow: 0 6px 22px rgba(255, 122, 83, 0.45);
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .card-bunny-capability {
+      background-color: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #d3e2f1;
+      box-shadow: var(--shadow-xl);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card-bunny-capability:hover {
+      transform: translateY(-3px);
+      box-shadow: rgba(24, 61, 109, 0.1) 0px 12px 30px 0px;
+      border-color: #8bb3da;
+    }
+    .panel-launch-bay {
+      background-color: #051e38;
+      border-radius: 20px;
+      color: #ffffff;
+    }
+    .panel-network-deep {
+      background-color: #022e57;
+      border-radius: 10px;
+      color: #ffffff;
+    }
+    .input-bunny {
+      background-color: #ffffff;
+      border: 1.5px solid #d3e2f1;
       border-radius: 8px;
+      padding: 10px 16px;
+      color: #183d6d;
       transition: all 0.2s ease;
     }
-    .btn-carbon:hover {
-      background-color: #111213;
-      transform: translateY(-1px);
+    .input-bunny:focus {
+      outline: none;
+      border-color: #183d6d;
+      box-shadow: 0 0 0 3px rgba(24, 61, 109, 0.12);
     }
-    .card-marketplace {
-      background-color: #ffffff;
-      border: 1px solid var(--color-mist);
-      border-radius: 16px;
-      box-shadow: var(--shadow-md);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .card-marketplace:hover {
-      transform: translateY(-2px);
-      box-shadow: rgba(0, 0, 0, 0.12) 0px 8px 24px 0px;
-      border-color: #c5c6c9;
-    }
-    .stage-carbon {
-      background-color: var(--color-carbon);
-      color: #ffffff;
-    }
-    #scroll-bar {
+    #progress-bar, #scroll-bar {
       position: fixed;
       top: 0;
       left: 0;
-      height: 2px;
-      background: var(--color-fiverr-green);
+      height: 3px;
+      background: var(--gradient-coral-launch);
       z-index: 100;
       width: 0%;
       transition: width 0.1s;
     }
-  
-    .brand-logo-soft {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(29, 191, 115, 0.2);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
-    }
-    .brand-logo-soft:hover {
-      transform: scale(1.05);
-      box-shadow: 0 4px 14px rgba(29, 191, 115, 0.35);
-    }
-    
   </style>
 </head>
-<body class="bg-[#ffffff] text-[#222325] antialiased min-h-screen flex flex-col relative selection:bg-[#1dbf73] selection:text-white">
+<body class="bg-[#e1f2ff] text-[#183d6d] antialiased min-h-screen flex flex-col relative selection:bg-[#fd8d32] selection:text-white">
   <div id="scroll-bar"></div>
 
   <!-- NAVBAR -->
-  <header class="fiverr-nav sticky top-0 z-50 bg-white">
+  <header class="bunny-nav sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
       <a href="index.html" class="flex items-center gap-3.5 group">
         <div class="brand-logo-soft"><img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-10 w-10 object-contain"></div>
         <div class="flex flex-col">
           <div class="flex items-center gap-2">
-            <span class="text-xl sm:text-2xl font-black tracking-tight text-[#222325]">ÀNFÀÀNÍ<span class="text-[#1dbf73]">.</span></span>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#1dbf73] font-semibold">Support</span>
+            <span class="text-xl sm:text-2xl font-bold tracking-tight text-white">ÀNFÀÀNÍ<span class="text-[#fd8d32]">.</span></span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#fd8d32] font-semibold">Support</span>
           </div>
-          <span class="text-[9px] text-[#74767e] font-semibold uppercase tracking-wider -mt-0.5 hidden sm:block">Open the door to opportunity</span>
+          <span class="text-[9px] text-[#666666] font-semibold uppercase tracking-wider -mt-0.5 hidden sm:block">Open the door to opportunity</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold text-[#62646a]">
-        <a href="index.html#offres" class="hover:text-[#1dbf73] transition">Offres</a>
-        <a href="evenements.html" class="hover:text-[#1dbf73] transition">Événements</a>
-        <a href="index.html#faq" class="hover:text-[#1dbf73] transition">FAQ</a>
-        <a href="contact.html" class="text-[#1dbf73] font-bold">Contact</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-normal text-white">
+        <a href="index.html#offres" class="hover:text-[#fd8d32] transition">Offres</a>
+        <a href="evenements.html" class="hover:text-[#fd8d32] transition">Événements</a>
+        <a href="index.html#faq" class="hover:text-[#fd8d32] transition">FAQ</a>
+        <a href="contact.html" class="text-[#fd8d32] font-bold">Contact</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <a href="index.html" class="btn-carbon px-4 py-2 text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+        <a href="index.html" class="btn-coral-launch px-4 py-2 text-xs font-semibold flex items-center gap-1.5 shadow-sm">
           Retour à l'accueil
         </a>
       </div>
@@ -133,15 +154,15 @@
   </header>
 
   <!-- HERO SECTION -->
-  <div class="stage-carbon relative overflow-hidden pt-12 sm:pt-16 pb-14 border-b border-[#303236]">
+  <div class="panel-launch-bay relative overflow-hidden pt-12 sm:pt-16 pb-14 border-b border-[#303236]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#003912] border border-[#1dbf73]/30 text-[#1dbf73] text-xs font-semibold tracking-wider uppercase mb-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#003912] border border-[#1dbf73]/30 text-[#fd8d32] text-xs font-semibold tracking-wider uppercase mb-4">
         Canal de contact direct
       </div>
 
       <h1 class="text-4xl sm:text-5xl font-light text-white tracking-tight leading-tight" style="font-weight: 300; letter-spacing: -0.04em;">
         Une question ?<br>
-        <span class="font-normal text-white">Nous sommes à votre écoute<span class="text-[#1dbf73]">.</span></span>
+        <span class="font-normal text-white">Nous sommes à votre écoute<span class="text-[#fd8d32]">.</span></span>
       </h1>
 
       <p class="mt-4 text-sm sm:text-base text-[#dadbdd] max-w-xl mx-auto leading-relaxed">
@@ -149,8 +170,8 @@
       </p>
 
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="mailto:oursonhunter.alerts@gmail.com" class="px-6 py-3 rounded-lg bg-white text-[#222325] hover:bg-[#f5f5f5] text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm transition">
-          <svg class="w-4 h-4 text-[#1dbf73]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <a href="mailto:oursonhunter.alerts@gmail.com" class="px-6 py-3 rounded-lg bg-white text-[#183d6d] hover:bg-[#f5f5f5] text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm transition">
+          <svg class="w-4 h-4 text-[#fd8d32]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           <span>Écrire à oursonhunter.alerts@gmail.com</span>
         </a>
       </div>
@@ -160,24 +181,24 @@
   <!-- MOTIFS DE CONTACT -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-12 relative z-10 flex-1 w-full">
     <div class="mb-8">
-      <span class="text-xs font-mono uppercase tracking-wider text-[#1dbf73] font-bold">Sélectionnez votre motif</span>
-      <h2 class="text-2xl font-bold text-[#222325] mt-1">Pour quel motif souhaitez-vous nous écrire ?</h2>
+      <span class="text-xs font-mono uppercase tracking-wider text-[#fd8d32] font-bold">Sélectionnez votre motif</span>
+      <h2 class="text-2xl font-bold text-[#183d6d] mt-1">Pour quel motif souhaitez-vous nous écrire ?</h2>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <!-- 1. Données personnelles -->
-      <article class="card-marketplace p-6 flex flex-col justify-between">
+      <article class="card-bunny-capability p-6 flex flex-col justify-between">
         <div>
           <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </div>
-          <h3 class="font-bold text-base text-[#222325] mb-2">Désinscription & Données</h3>
-          <p class="text-xs text-[#62646a] leading-relaxed">
+          <h3 class="font-bold text-base text-[#183d6d] mb-2">Désinscription & Données</h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
             Indiquez l'identifiant renseigné lors de votre inscription (adresse email ou @pseudo Telegram) pour demander la suppression intégrale de vos informations de veille.
           </p>
         </div>
-        <div class="mt-6 pt-4 border-t border-[#dadbdd]">
-          <a href="mailto:oursonhunter.alerts@gmail.com?subject=D%C3%A9sinscription%20ou%20donn%C3%A9es%20personnelles" class="text-xs font-bold text-[#1dbf73] hover:underline flex items-center gap-1.5 transition">
+        <div class="mt-6 pt-4 border-t border-[#d3e2f1]">
+          <a href="mailto:oursonhunter.alerts@gmail.com?subject=D%C3%A9sinscription%20ou%20donn%C3%A9es%20personnelles" class="text-xs font-bold text-[#fd8d32] hover:underline flex items-center gap-1.5 transition">
             <span>Demander la suppression</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
@@ -185,17 +206,17 @@
       </article>
 
       <!-- 2. Signalement Anti-Scam -->
-      <article class="card-marketplace p-6 flex flex-col justify-between">
+      <article class="card-bunny-capability p-6 flex flex-col justify-between">
         <div>
           <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 mb-4">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
           </div>
-          <h3 class="font-bold text-base text-[#222325] mb-2">Signaler une Offre Suspecte</h3>
-          <p class="text-xs text-[#62646a] leading-relaxed">
+          <h3 class="font-bold text-base text-[#183d6d] mb-2">Signaler une Offre Suspecte</h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
             Une entreprise demande des frais préalables, une signature de wallet suspecte ou ne répond plus ? Joignez le lien pour un audit et retrait immédiat.
           </p>
         </div>
-        <div class="mt-6 pt-4 border-t border-[#dadbdd]">
+        <div class="mt-6 pt-4 border-t border-[#d3e2f1]">
           <a href="mailto:oursonhunter.alerts@gmail.com?subject=Signalement%20d%27une%20offre%20suspecte" class="text-xs font-bold text-red-600 hover:underline flex items-center gap-1.5 transition">
             <span>Transmettre le lien suspect</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -204,18 +225,18 @@
       </article>
 
       <!-- 3. Partenariats & Écosystème -->
-      <article class="card-marketplace p-6 flex flex-col justify-between">
+      <article class="card-bunny-capability p-6 flex flex-col justify-between">
         <div>
           <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-4">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           </div>
-          <h3 class="font-bold text-base text-[#222325] mb-2">Partenariats & Recrutement</h3>
-          <p class="text-xs text-[#62646a] leading-relaxed">
+          <h3 class="font-bold text-base text-[#183d6d] mb-2">Partenariats & Recrutement</h3>
+          <p class="text-xs text-[#666666] leading-relaxed">
             Vous représentez un protocole, un exchange ou une startup tech et souhaitez recruter les meilleurs bâtisseurs de communauté et développeurs d'Afrique ?
           </p>
         </div>
-        <div class="mt-6 pt-4 border-t border-[#dadbdd]">
-          <a href="mailto:oursonhunter.alerts@gmail.com?subject=Partenariat%20ou%20Recrutement" class="text-xs font-bold text-[#1dbf73] hover:underline flex items-center gap-1.5 transition">
+        <div class="mt-6 pt-4 border-t border-[#d3e2f1]">
+          <a href="mailto:oursonhunter.alerts@gmail.com?subject=Partenariat%20ou%20Recrutement" class="text-xs font-bold text-[#fd8d32] hover:underline flex items-center gap-1.5 transition">
             <span>Échanger avec Tine Etche</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
@@ -225,17 +246,17 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-[#dadbdd] bg-white py-10 text-xs text-[#74767e] mt-16">
+  <footer class="border-t border-[#d3e2f1] bg-white py-10 text-xs text-[#666666] mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-8 w-8 object-contain rounded-xl shadow-sm">
-        <span class="text-[#222325] font-bold">ÀNFÀÀNÍ</span>
+        <span class="text-[#183d6d] font-bold">ÀNFÀÀNÍ</span>
         <span class="font-mono">· Open the door to opportunity</span>
       </div>
       <div class="flex items-center gap-6">
         <a href="index.html" class="hover:text-white transition">Offres</a>
         <a href="evenements.html" class="hover:text-white transition">Événements</a>
-        <a href="contact.html" class="text-[#1dbf73] font-bold">Contact</a>
+        <a href="contact.html" class="text-[#fd8d32] font-bold">Contact</a>
         <a href="admin.html" class="hover:text-slate-200 transition font-mono">Console Admin</a>
       </div>
     </div>
