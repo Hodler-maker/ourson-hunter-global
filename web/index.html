@@ -247,25 +247,30 @@
       transform: scale(1.03);
     }
 
-    /* Smooth Marquee */
-    .marquee-container-bunny-bunny {
+    /* Smooth Infinite Dynamic Marquee (bunny.net Style) */
+    .marquee-container-bunny {
       overflow: hidden;
       display: flex;
+      width: 100%;
       user-select: none;
-      background-color: var(--color-ice-surface);
-      border-block: 1px solid var(--color-mist-divider);
+      white-space: nowrap;
+      background-color: #ffffff;
+      border-block: 1px solid #d3e2f1;
     }
-    .marquee-track-bunny-bunny {
-      display: flex;
+    .marquee-track-bunny {
+      display: inline-flex;
       flex-shrink: 0;
-      gap: 3rem;
-      animation: marqueeScroll 35s linear infinite;
+      align-items: center;
+      gap: 2rem;
+      padding: 12px 0;
+      animation: marqueeScroll 40s linear infinite;
+      will-change: transform;
     }
     @keyframes marqueeScroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-100%); }
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
     }
-    .marquee-container-bunny-bunny:hover .marquee-track-bunny-bunny {
+    .marquee-container-bunny:hover .marquee-track-bunny {
       animation-play-state: paused;
     }
   </style>
@@ -490,11 +495,12 @@
     </div>
   </div>
 
-  <!-- BANDEAU ÉCOSYSTÈME MARQUEE (BUNNY.NET SPEC: White Paper canvas, Hairline #dadbdd border) -->
-  <div class="py-4 bg-white border-b border-[#d3e2f1] relative z-10">
-    <div class="marquee-container-bunny">
-      <div class="marquee-track-bunny" id="marquee-track-bunny"></div>
-      <div class="marquee-track-bunny" id="marquee-track-bunny-dup" aria-hidden="true"></div>
+  <!-- BANDEAU D'OPPORTUNITÉS EN TEMPS RÉEL (DYNAMIC MARQUEE TICKER) -->
+  <div class="bg-white border-b border-[#d3e2f1] relative z-10">
+    <div class="marquee-container-bunny" title="Opportunités et alertes en direct du continent">
+      <div class="marquee-track-bunny" id="marquee-track-bunny">
+        <!-- Rendu dynamique JS alimenté par JOBS_DATA & les événements -->
+      </div>
     </div>
   </div>
 
@@ -5449,7 +5455,7 @@
         state.sort = 'cv_match';
       }
 
-      renderJobs();
+      renderJobs(); updateDynamicMarquee();
       showToast('CV analyse avec succes. ' + candidateProfile.skills.length + ' competences detectees.');
     }
 
@@ -6175,22 +6181,47 @@
       scrollToJobs();
     }
 
-    const MARQUEE_WORDS = [
-      'ÀNFÀÀNÍ', 'SOLANA GRANTS', 'KRAKEN PRO', 'BYBIT RANGER', 'CIRCLE ARC', 
-      'SUPERTEAM EARN', 'CODE4RENA', 'USDC PAYOUTS', '100% REMOTE', 'AFRIQUE FRANCOPHONE & MONDE', 'AUDIT ANTI-SCAM'
-    ];
-    const marqueeTrack = document.getElementById('marquee-track-bunny');
-    const marqueeTrackDup = document.getElementById('marquee-track-bunny-dup');
-    if (marqueeTrack && marqueeTrackDup) {
-      const html = MARQUEE_WORDS.map(w => `
-        <span class="inline-flex items-center gap-4 text-xs font-mono font-bold tracking-widest text-[#666666] uppercase">
-          <span>${w}</span>
-          <span class="text-[#fd8d32] font-bold">·</span>
+    function updateDynamicMarquee() {
+      const track = document.getElementById('marquee-track-bunny');
+      if (!track) return;
+
+      // Extraire dynamiquement les postes réels et données actives
+      const delJobs = new Set(JSON.parse(localStorage.getItem('ourson_deleted_jobs') || '[]'));
+      const activeJobs = (window.JOBS_DATA || []).filter(j => !delJobs.has(j.id));
+
+      let items = [];
+      if (activeJobs.length > 0) {
+        items = activeJobs.map(j => ({
+          title: (j.title || '').toUpperCase(),
+          company: (j.company || '').toUpperCase(),
+          reward: (j.reward || j.rewardText || 'REMOTE').toUpperCase(),
+          score: j.score || 90
+        }));
+      } else {
+        items = [
+          { title: 'SOLANA MVP GRANTS', company: 'SUPERTEAM', reward: '10K USDC', score: 91 },
+          { title: 'COMMUNITY LEAD', company: 'KRAKEN PRO', reward: '100% REMOTE', score: 92 },
+          { title: 'KOL & AMBASSADEUR', company: 'BYBIT', reward: 'STABLECOIN', score: 88 },
+          { title: 'SMART CONTRACT AUDIT', company: 'CODE4RENA', reward: 'BOUNTY USDC', score: 94 }
+        ];
+      }
+
+      // Générer les badges interactifs
+      const itemHTML = items.map(it => `
+        <span class="inline-flex items-center gap-3 text-xs font-rubik tracking-wide text-[#183d6d] cursor-pointer hover:text-[#fd8d32] transition" onclick="filterByQuickTag('${it.company}')">
+          <span class="font-bold text-[#051e38]">${it.company}</span>
+          <span class="text-[#666666] font-normal">${it.title}</span>
+          <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#fff3e8] text-[#fd8d32] border border-[#fd8d32]/30">${it.reward}</span>
+          <span class="text-[#8bb3da] font-black">·</span>
         </span>
       `).join('');
-      marqueeTrack.innerHTML = html;
-      marqueeTrackDup.innerHTML = html;
+
+      // Doubler pour assurer un défilement infini sans saut
+      track.innerHTML = itemHTML + itemHTML;
     }
+
+    // Initialisation immédiate et mise à jour dynamique après chargement des données
+    updateDynamicMarquee();
 
     const bar = document.getElementById('progress-bar');
     addEventListener('scroll', () => {
