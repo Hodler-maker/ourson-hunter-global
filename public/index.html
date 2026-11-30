@@ -6295,6 +6295,11 @@
     renderJobs();
     animateCounters();
     loadDynamicJobs();
+
+    // Ouverture automatique de la popup d'alertes au chargement et a chaque rechargement
+    setTimeout(() => {
+      openModal();
+    }, 450);
   </script>
 </body>
 </html>
