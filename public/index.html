@@ -60,7 +60,7 @@
 
     body {
       font-family: var(--font-rubik);
-      background-color: var(--color-cloud-canvas);
+      background-color: #e1f2ff;
       color: var(--color-edge-navy);
       letter-spacing: 0px;
     }
@@ -254,7 +254,7 @@
       width: 100%;
       user-select: none;
       white-space: nowrap;
-      background-color: #ffffff;
+      background-color: #eff8ff;
       border-block: 1px solid #d3e2f1;
     }
     .marquee-track-bunny {
@@ -275,7 +275,7 @@
     }
   </style>
 </head>
-<body class="bg-white text-[#183d6d] antialiased min-h-screen flex flex-col relative selection:bg-[#fd8d32] selection:text-white">
+<body class="bg-[#e1f2ff] text-[#183d6d] antialiased min-h-screen flex flex-col relative selection:bg-[#fd8d32] selection:text-white">
   <div id="progress-bar"></div>
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
 
@@ -496,7 +496,7 @@
   </div>
 
   <!-- BANDEAU D'OPPORTUNITÉS EN TEMPS RÉEL (DYNAMIC MARQUEE TICKER) -->
-  <div class="bg-white border-b border-[#d3e2f1] relative z-10">
+  <div class="bg-[#eff8ff] border-b border-[#d3e2f1] relative z-10">
     <div class="marquee-container-bunny" title="Opportunités et alertes en direct du continent">
       <div class="marquee-track-bunny" id="marquee-track-bunny">
         <!-- Rendu dynamique JS alimenté par JOBS_DATA & les événements -->
@@ -505,7 +505,7 @@
   </div>
 
   <!-- SECTION PRINCIPALE : JOB BOARD & PROMOTIONAL STAGES (BUNNY.NET SPEC: White Paper canvas, Carbon & Forest Stages) -->
-  <section id="offres" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 relative z-10 flex-1 bg-white">
+  <section id="offres" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 relative z-10 flex-1">
 
     <!-- MODULE ANALYSE DE CV (DARK PROMOTIONAL BANNER - Network Deep #022e57 Panel) -->
     <div id="cv-matcher-section" class="stage-carbon rounded-2xl p-6 sm:p-8 mb-10 border border-[#303236] shadow-lg">
@@ -687,7 +687,7 @@
     </div>
 
     <!-- BARRE DE RECHERCHE & FILTRES SECONDAIRES DE HAUTE SELECTIVITE -->
-    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#d3e2f1] mb-6 shadow-xs space-y-4">
+    <div class="bg-[#eff8ff] rounded-2xl p-4 sm:p-5 border border-[#d3e2f1] mb-6 shadow-sm space-y-4">
       <!-- Ligne 1 : Recherche principale + Pays + Tri -->
       <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         <div class="flex-1 relative">
@@ -853,7 +853,7 @@
   </section>
 
   <!-- SECTION : POURQUOI CHOISIR ÀNFÀÀNÍ (FEATURE BENEFIT ROW SPEC: No card surface, 32x32 line icon in #222325 stroke, #404145 text) -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[#d3e2f1] relative z-10 bg-white">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[#d3e2f1] relative z-10">
     <div class="text-center max-w-3xl mx-auto mb-14">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fff3e8] border border-[#fd8d32]/20 text-[#fd8d32] text-xs font-semibold uppercase tracking-wider mb-3">
         L'ENGAGEMENT ÀNFÀÀNÍ
@@ -914,7 +914,7 @@
   </section>
 
   <!-- SECTION FAQ (BUNNY.NET SPEC: White card surfaces, Hairline borders, #222325 text) -->
-  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 relative z-10 bg-white">
+  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 relative z-10">
     <div class="text-center mb-10">
       <span class="text-xs font-mono uppercase tracking-wider text-[#fd8d32] font-bold">F.A.Q</span>
       <h2 class="text-2xl sm:text-3xl font-black text-[#183d6d] mt-1 tracking-tight">Questions fréquentes<span class="text-[#fd8d32]">.</span></h2>
@@ -1151,7 +1151,7 @@
   </div>
 
   <!-- FOOTER OFFICIEL (BUNNY.NET SPEC: White Paper canvas, Hairline #dadbdd border, #62646a text) -->
-  <footer class="border-t border-[#d3e2f1] mt-16 relative z-10 bg-white">
+  <footer class="border-t border-[#d3e2f1] mt-16 relative z-10 bg-[#eff8ff]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 text-xs">
         
@@ -5585,7 +5585,7 @@
     function filterCategory(cat, btn) {
       document.querySelectorAll('.profile-btn').forEach(b => {
         b.classList.remove('active', 'panel-network-deep', 'text-white', 'border-[#004f1a]');
-        b.classList.add('bg-white', 'border-[#d3e2f1]', 'text-[#183d6d]', 'hover:border-[#b0b2b5]', 'hover:bg-[#eff8ff]');
+        b.classList.add('bg-[#eff8ff]', 'border-[#d3e2f1]', 'text-[#183d6d]', 'hover:border-[#b0b2b5]', 'hover:bg-[#eff8ff]');
         const icon = b.querySelector('svg');
         if (icon) {
           icon.classList.remove('text-[#fd8d32]');
@@ -5598,7 +5598,7 @@
         }
       });
       if (btn) {
-        btn.classList.remove('bg-white', 'border-[#d3e2f1]', 'text-[#183d6d]', 'hover:border-[#b0b2b5]', 'hover:bg-[#eff8ff]');
+        btn.classList.remove('bg-[#eff8ff]', 'border-[#d3e2f1]', 'text-[#183d6d]', 'hover:border-[#b0b2b5]', 'hover:bg-[#eff8ff]');
         btn.classList.add('active', 'panel-network-deep', 'text-white', 'border-[#004f1a]');
         const icon = btn.querySelector('svg');
         if (icon) {
