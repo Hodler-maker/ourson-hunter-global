@@ -24,6 +24,7 @@ if sys.platform == "win32":
 # Assurer l'accès au module database
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from database import get_connection, add_opportunity, export_public_json, get_all_active_opportunities
+from evaluator import calculate_agents_md_score
 
 HEADERS = {'User-Agent': 'OursonHunterBot/1.0 (Web3 & Remote Hunter; contact: oursonhunter.alerts@gmail.com)'}
 
@@ -108,7 +109,7 @@ def fetch_jobicy_jobs():
                     category = classify_category(title, [tag], desc)
                     opp_id = generate_opp_id(company, title)
                     
-                    jobs.append({
+                    opp_candidate = {
                         "id": opp_id,
                         "title": title,
                         "company": company,
@@ -117,9 +118,10 @@ def fetch_jobicy_jobs():
                         "salary": salary,
                         "url": url_link,
                         "eligibility": "Global / Remote",
-                        "score": 85,
                         "notes": desc[:150] + ("..." if len(desc) > 150 else "")
-                    })
+                    }
+                    opp_candidate["score"] = calculate_agents_md_score(opp_candidate)
+                    jobs.append(opp_candidate)
         except Exception as e:
             print(f"Erreur scout Jobicy ({tag}): {e}")
     return jobs
@@ -164,7 +166,7 @@ def fetch_remoteok_jobs():
                         
                         clean_desc = re.sub(r'<[^>]+>', '', desc)[:140].strip()
                         
-                        jobs.append({
+                        opp_candidate = {
                             "id": opp_id,
                             "title": title,
                             "company": company,
@@ -173,9 +175,10 @@ def fetch_remoteok_jobs():
                             "salary": salary,
                             "url": url_link,
                             "eligibility": "Global",
-                            "score": 87,
                             "notes": clean_desc + "..." if clean_desc else "Opportunité Web3 vérifiée."
-                        })
+                        }
+                        opp_candidate["score"] = calculate_agents_md_score(opp_candidate)
+                        jobs.append(opp_candidate)
         except Exception as e:
             print(f"Erreur scout RemoteOK ({tag}): {e}")
     return jobs
@@ -218,7 +221,7 @@ def fetch_cryptojobslist_jobs():
                     category = classify_category(title, [], clean_desc)
                     opp_id = generate_opp_id(company, title)
 
-                    jobs.append({
+                    opp_candidate = {
                         "id": opp_id,
                         "title": title,
                         "company": company,
@@ -227,9 +230,10 @@ def fetch_cryptojobslist_jobs():
                         "salary": "Rémunération Web3 compétitive",
                         "url": link,
                         "eligibility": "Global / Remote",
-                        "score": 86,
                         "notes": clean_desc + "..." if clean_desc else f"Offre vérifiée chez {company}."
-                    })
+                    }
+                    opp_candidate["score"] = calculate_agents_md_score(opp_candidate)
+                    jobs.append(opp_candidate)
     except Exception as e:
         print(f"Erreur scout CryptoJobsList: {e}")
     return jobs

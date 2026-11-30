@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark scroll-smooth">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,9 +10,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   
@@ -22,95 +22,145 @@
   
   <style>
     :root {
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --color-fiverr-green: #1dbf73;
+      --color-forest-stage: #003912;
+      --color-carbon: #222325;
+      --color-graphite: #62646a;
+      --color-paper: #ffffff;
+      --color-mist: #dadbdd;
+      --color-fog: #c5c6c9;
+      --color-slate: #404145;
+      --color-smoke: #74767e;
+      --font-macan: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
+      --shadow-md: rgba(0, 0, 0, 0.08) 0px 3px 12px 0px;
     }
     body {
-      font-family: var(--font-sans);
-      background-color: #000000;
-      color: #f1f5f9;
+      font-family: var(--font-macan);
+      background-color: var(--color-paper);
+      color: var(--color-carbon);
     }
     .font-mono { font-family: var(--font-mono); }
     
-    .glass-nav {
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid #171717;
+    .fiverr-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--color-mist);
     }
-    .glass-card {
-      background-color: #0c0c0c;
-      border: 1px solid #1c1c1c;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .glass-card:hover {
-      transform: translateY(-3px);
-      border-color: #333333;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9);
-    }
-    
-    .btn-gold {
-      background-color: #f59e0b;
-      color: #000000;
-      font-weight: 700;
+    .btn-carbon {
+      background-color: var(--color-carbon);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 8px;
       transition: all 0.2s ease;
     }
-    .btn-gold:hover {
-      background-color: #fbbf24;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
+    .btn-carbon:hover {
+      background-color: #111213;
       transform: translateY(-1px);
     }
-    
-    .text-gold-solid {
-      color: #f59e0b;
+    .btn-ghost-green {
+      background-color: transparent;
+      border: 1.5px solid var(--color-fiverr-green);
+      color: var(--color-fiverr-green);
+      border-radius: 9999px;
+      font-weight: 500;
+      transition: all 0.2s ease;
     }
-    
+    .btn-ghost-green:hover {
+      background-color: rgba(29, 191, 115, 0.08);
+    }
+    .card-marketplace {
+      background-color: #ffffff;
+      border: 1px solid var(--color-mist);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-marketplace:hover {
+      transform: translateY(-2px);
+      box-shadow: rgba(0, 0, 0, 0.12) 0px 8px 24px 0px;
+      border-color: #c5c6c9;
+    }
+    .input-fiverr {
+      background-color: #ffffff;
+      border: 1px solid var(--color-fog);
+      border-radius: 12px;
+      color: var(--color-carbon);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-fiverr:focus {
+      outline: none;
+      border-color: var(--color-fiverr-green);
+      box-shadow: 0 0 0 3px rgba(29, 191, 115, 0.15);
+    }
+    .pill-green {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--color-fiverr-green);
+      color: var(--color-fiverr-green);
+      font-size: 13px;
+      font-weight: 500;
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+    .pill-green:hover {
+      background-color: rgba(29, 191, 115, 0.08);
+    }
+    .pill-green.active {
+      background-color: var(--color-fiverr-green);
+      color: #ffffff;
+    }
+    .stage-carbon {
+      background-color: var(--color-carbon);
+      color: #ffffff;
+    }
     #progress-bar {
       position: fixed;
       top: 0;
       left: 0;
       height: 2px;
-      background: #f59e0b;
+      background: var(--color-fiverr-green);
       z-index: 100;
       width: 0%;
       transition: width 0.1s;
     }
   </style>
 </head>
-<body class="bg-black text-slate-100 antialiased min-h-screen flex flex-col relative selection:bg-amber-400 selection:text-black">
+<body class="bg-[#ffffff] text-[#222325] antialiased min-h-screen flex flex-col relative selection:bg-[#1dbf73] selection:text-white">
   <div id="progress-bar"></div>
 
   <!-- NAVBAR -->
-  <header class="glass-nav sticky top-0 z-50">
+  <header class="fiverr-nav sticky top-0 z-50 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
       <a href="index.html" class="flex items-center gap-3.5 group">
         <img src="assets/logo_transparent.png" alt="Logo ÀNFÀÀNÍ" class="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105">
         <div class="flex flex-col">
           <div class="flex items-center gap-2">
-            <span class="text-xl sm:text-2xl font-black tracking-tight text-white font-sans">ÀNFÀÀNÍ</span>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 font-semibold">Événements</span>
+            <span class="text-xl sm:text-2xl font-black tracking-tight text-[#222325]">ÀNFÀÀNÍ<span class="text-[#1dbf73]">.</span></span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#1dbf73] font-semibold">Événements</span>
           </div>
-          <span class="text-[9px] text-amber-400/90 font-bold uppercase tracking-widest -mt-0.5 hidden sm:block">Open the door to opportunity</span>
+          <span class="text-[9px] text-[#74767e] font-semibold uppercase tracking-wider -mt-0.5 hidden sm:block">Open the door to opportunity</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold text-slate-300">
-        <a href="index.html#offres" class="hover:text-amber-400 transition flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold text-[#62646a]">
+        <a href="index.html#offres" class="hover:text-[#1dbf73] transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-[#74767e]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           Offres d'emploi
         </a>
-        <a href="evenements.html" class="text-amber-400 transition flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <a href="evenements.html" class="text-[#1dbf73] font-bold transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-[#1dbf73]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           Événements Web3
         </a>
-        <a href="index.html#faq" class="hover:text-white transition">FAQ</a>
-        <a href="contact.html" class="hover:text-white transition">Contact</a>
+        <a href="index.html#faq" class="hover:text-[#1dbf73] transition">FAQ</a>
+        <a href="contact.html" class="hover:text-[#1dbf73] transition">Contact</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <button onclick="openSubmitModal()" class="btn-gold px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+        <button onclick="openSubmitModal()" class="btn-carbon px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer shadow-sm">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
           <span>Proposer un événement</span>
         </button>
       </div>
@@ -118,28 +168,29 @@
   </header>
 
   <!-- HERO SECTION -->
-  <div class="relative overflow-hidden pt-10 sm:pt-16 pb-12 border-b border-neutral-900 bg-black">
+  <div class="stage-carbon relative overflow-hidden pt-12 sm:pt-16 pb-14 border-b border-[#303236]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
-      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wide uppercase mb-5">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#003912] border border-[#1dbf73]/30 text-[#1dbf73] text-xs font-semibold tracking-wider uppercase mb-5">
+        <span class="w-2 h-2 rounded-full bg-[#1dbf73] animate-pulse"></span>
         <span>AGENDA COMMUNAUTAIRE AFRIQUE FRANCOPHONE</span>
       </div>
 
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-light text-white tracking-tight leading-tight" style="font-weight: 300; letter-spacing: -0.04em;">
         Les événements Tech & Web3<br>
-        <span class="text-gold-solid">en direct du continent.</span>
+        <span class="font-normal text-white">en direct du continent<span class="text-[#1dbf73]">.</span></span>
       </h1>
 
-      <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+      <p class="mt-4 text-sm sm:text-base text-[#dadbdd] max-w-2xl mx-auto leading-relaxed">
         Meetups, hackathons, ateliers techniques et conférences au Togo, en Côte d'Ivoire, au Bénin, au Sénégal, au Cameroun et en ligne. Référencez vos initiatives pour fédérer la communauté.
       </p>
 
-      <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <button onclick="openSubmitModal()" class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer">
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <button onclick="openSubmitModal()" class="px-5 py-2.5 rounded-lg bg-white text-[#222325] hover:bg-[#f5f5f5] text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer shadow-sm transition">
+          <svg class="w-4 h-4 text-[#1dbf73]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
           <span>Proposer un événement gratuitement</span>
         </button>
-        <a href="index.html" class="px-5 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 hover:border-neutral-700 text-slate-300 hover:text-white text-xs sm:text-sm font-semibold transition">
-          Voir les offres d'emploi
+        <a href="index.html#offres" class="px-5 py-2.5 rounded-lg border border-[#62646a] hover:border-white text-white text-xs sm:text-sm font-semibold transition">
+          Voir les opportunités
         </a>
       </div>
     </div>
@@ -149,20 +200,20 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 relative z-10 flex-1 w-full">
     
     <!-- BARRE DE FILTRES -->
-    <div class="glass-card rounded-2xl p-4 sm:p-5 mb-8 border border-neutral-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+    <div class="card-marketplace p-4 sm:p-5 mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-mono font-semibold text-slate-400 uppercase tracking-wider mr-1">Format :</span>
-        <button onclick="filterType('all', this)" class="type-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/10 border border-amber-500/40 text-amber-300 transition cursor-pointer">Tous</button>
-        <button onclick="filterType('Meetup', this)" class="type-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 border border-neutral-800 text-slate-400 hover:text-white transition cursor-pointer">Meetups</button>
-        <button onclick="filterType('Workshop', this)" class="type-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 border border-neutral-800 text-slate-400 hover:text-white transition cursor-pointer">Workshops</button>
-        <button onclick="filterType('Conférence', this)" class="type-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 border border-neutral-800 text-slate-400 hover:text-white transition cursor-pointer">Conférences</button>
-        <button onclick="filterType('Atelier', this)" class="type-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 border border-neutral-800 text-slate-400 hover:text-white transition cursor-pointer">Ateliers</button>
-        <button onclick="filterType('Webinaire', this)" class="type-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 border border-neutral-800 text-slate-400 hover:text-white transition cursor-pointer">En Ligne</button>
+        <span class="text-xs font-mono font-semibold text-[#74767e] uppercase tracking-wider mr-1">Format :</span>
+        <button onclick="filterType('all', this)" class="type-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#1dbf73] border border-[#1dbf73] text-white transition cursor-pointer">Tous</button>
+        <button onclick="filterType('Meetup', this)" class="type-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#dadbdd] text-[#62646a] hover:border-[#1dbf73] hover:text-[#222325] transition cursor-pointer">Meetups</button>
+        <button onclick="filterType('Workshop', this)" class="type-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#dadbdd] text-[#62646a] hover:border-[#1dbf73] hover:text-[#222325] transition cursor-pointer">Workshops</button>
+        <button onclick="filterType('Conférence', this)" class="type-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#dadbdd] text-[#62646a] hover:border-[#1dbf73] hover:text-[#222325] transition cursor-pointer">Conférences</button>
+        <button onclick="filterType('Atelier', this)" class="type-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#dadbdd] text-[#62646a] hover:border-[#1dbf73] hover:text-[#222325] transition cursor-pointer">Ateliers</button>
+        <button onclick="filterType('Webinaire', this)" class="type-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#dadbdd] text-[#62646a] hover:border-[#1dbf73] hover:text-[#222325] transition cursor-pointer">En Ligne</button>
       </div>
 
       <div class="flex items-center gap-2.5">
         <span class="text-xs font-mono font-semibold text-slate-400 uppercase tracking-wider">Pays :</span>
-        <select id="country-filter" onchange="filterCountry(this.value)" class="bg-neutral-900 border border-neutral-800 rounded-xl px-3.5 py-2 text-xs text-slate-300 focus:outline-none focus:border-amber-500 cursor-pointer">
+        <select id="country-filter" onchange="filterCountry(this.value)" class="input-fiverr rounded-lg px-3.5 py-2 text-xs text-[#222325] focus:outline-none cursor-pointer">
           <option value="all">Tous les pays</option>
           <option value="Togo">Togo</option>
           <option value="Côte d'Ivoire">Côte d'Ivoire</option>
@@ -303,7 +354,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <img src="assets/logo_transparent.png" alt="Logo ÀNFÀÀNÍ" class="h-7 w-auto">
-        <span class="text-white font-bold">ÀNFÀÀNÍ</span>
+        <span class="text-[#222325] font-bold">ÀNFÀÀNÍ</span>
         <span class="text-slate-500 font-mono">· Open the door to opportunity</span>
       </div>
       <div class="flex items-center gap-6">

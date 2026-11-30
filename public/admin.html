@@ -666,11 +666,11 @@
                 <div class="text-[11px] text-slate-400 font-mono">${esc(e.organizer)}</div>
                 <div class="flex items-center gap-2 pt-0.5">
                   <a href="evenement.html?id=${encodeURIComponent(e.id)}" target="_blank" class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 transition flex items-center gap-1">
-                    <span>🔗 Page individuelle</span>
+                    <span>Page individuelle</span>
                   </a>
                   ${e.url ? `
                     <a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-900 text-slate-300 border border-neutral-800 hover:text-white hover:border-neutral-700 transition flex items-center gap-1">
-                      <span>🎟️ Inscription / Source</span>
+                      <span>Inscription / Source</span>
                     </a>
                   ` : ''}
                 </div>

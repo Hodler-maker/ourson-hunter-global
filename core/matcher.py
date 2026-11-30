@@ -58,11 +58,18 @@ def score_match(user, opp):
     elif is_franco and ("afrique" in opp_elig or "africa" in opp_elig or "west africa" in opp_elig):
         score += 15
 
+    # 5. Bonus qualité et sélectivité de l'opportunité (jusqu'à 10 pts)
+    opp_quality = opp.get("score", 70)
+    if opp_quality >= 85:
+        score += 10
+    elif opp_quality >= 75:
+        score += 5
+
     return min(score, 100)
 
-def match_opportunities_for_user(user, opportunities, min_score=60, exclude_ids=None):
+def match_opportunities_for_user(user, opportunities, min_score=70, exclude_ids=None):
     """
-    Retourne la liste des opportunités recommandées pour un utilisateur donné,
+    Retourne la liste des opportunités hautement sélectives pour un utilisateur donné,
     en filtrant ou reléguant celles déjà envoyées lors des cycles précédents.
     """
     exclude_set = set(exclude_ids or [])
