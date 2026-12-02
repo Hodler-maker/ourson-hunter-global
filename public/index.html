@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark scroll-smooth">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,11 +10,12 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   
-    <!-- Typographie bunny.net : Rubik (700 display, 400 body, 500 conversion) & JetBrains Mono -->
+    <!-- Typographie Moledao : Rubik (700 display, 400 body, 500 conversion) & JetBrains Mono -->
+  <!-- Typographie Moledao : Poppins (400-800) & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <!-- PDF.js pour extraction locale et securisee des CV -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -22,186 +23,284 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  
+
   <style>
     :root {
-      /* bunny.net Color Tokens */
-      --color-cloud-canvas: #e1f2ff;
-      --color-ice-surface: #eff8ff;
-      --color-white-surface: #ffffff;
-      --color-mist-divider: #d3e2f1;
-      --color-graphite: #666666;
-      --color-edge-navy: #183d6d;
-      --color-launch-bay: #051e38;
-      --color-network-deep: #022e57;
-      --color-signal-blue: #8bb3da;
-      --color-signal-orange: #fd8d32;
-      --color-coral-launch: #ff7a53;
-      --gradient-coral-launch: linear-gradient(180deg, #ff7a53, #ffa84a);
-      --gradient-comet-spectrum: linear-gradient(85.19deg, #ff2a64 -133.27%, #ffaf48 105.93%);
+      /* Moledao Color Tokens */
+      --color-bg-page: #ffffff;
+      --color-bg-soft: #f2f4f8;
+      --color-bg-footer: #fafafa;
+      --color-text-primary: #25282d;
+      --color-text-secondary: #858891;
+      --color-text-nav: #5a5e66;
+      --color-text-footer: #5f636b;
+      --color-accent: #f44527;
+      --color-accent-active: #fa3a1a;
+      --color-accent-soft: #fef0eb;
+      --color-border: #dfe4ea;
+      --color-divider: #bcc1cb;
+      --gradient-cta-hero: linear-gradient(90deg, #fdae8f, #fb3b1a 77%);
+      --gradient-cta-nav: linear-gradient(135deg, #FF9B7D 0%, #FF3B22 100%);
 
       /* Typography */
-      --font-rubik: 'Rubik', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-poppins: 'Poppins', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-
-      /* Radii */
-      --radius-hero: 20px;
-      --radius-cards: 10px;
-      --radius-pills: 9999px;
-      --radius-buttons: 6px;
-      --radius-inputs: 8px;
-      --radius-navigation: 20px;
-
-      /* Shadows */
-      --shadow-xl: rgba(0, 0, 0, 0.04) 0px 6px 40px 0px;
-      --shadow-md: rgb(212, 211, 221) 0px 4px 11px 0px;
-      --shadow-launch: 0 10px 30px rgba(255, 122, 83, 0.28);
     }
 
     body {
-      font-family: var(--font-rubik);
-      background-color: #e1f2ff;
-      color: var(--color-edge-navy);
-      letter-spacing: 0px;
+      font-family: var(--font-poppins);
+      background-color: var(--color-bg-page);
+      color: var(--color-text-primary);
+      -webkit-font-smoothing: antialiased;
     }
     .font-mono { font-family: var(--font-mono); }
 
-    /* Floating Dark Navigation Bar bunny.net */
-    .bunny-nav {
-      background: rgba(5, 30, 56, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(139, 179, 218, 0.18);
-      color: #ffffff;
+    /* Moledao Floating Island Header */
+    .moledao-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .moledao-header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (min-width: 1024px) {
+      .moledao-header-inner { padding: 0 40px; }
+    }
+    .moledao-header.is-floating {
+      top: 12px;
+      background: transparent;
+      backdrop-filter: none;
+      padding: 0 16px;
+    }
+    .moledao-header.is-floating .moledao-header-inner {
+      max-width: 1248px;
+      height: 56px;
+      padding: 0 16px 0 22px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 25px rgba(38, 41, 46, 0.12);
+      border: 1px solid rgba(223, 228, 234, 0.9);
     }
 
-    /* Primary Conversion Button (Coral Launch Gradient) */
-    .btn-coral-launch {
-      background: var(--gradient-coral-launch);
-      color: #ffffff;
+    /* Nav Pills */
+    .mp-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-text-nav);
+      transition: all 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .mp-nav-pill:hover {
+      background-color: #f5f6f8;
+      color: var(--color-text-primary);
+    }
+    .mp-nav-pill.is-active {
+      background-color: var(--color-accent-soft);
+      color: var(--color-accent-active);
       font-weight: 500;
-      border-radius: var(--radius-buttons);
-      padding: 10px 20px;
+    }
+
+    /* Buttons */
+    .btn-moledao-nav {
+      background: var(--gradient-cta-nav);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13.5px;
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(244, 69, 39, 0.22);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-moledao-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(244, 69, 39, 0.30);
+    }
+
+    .btn-moledao-outline {
+      background: #ffffff;
+      color: #25282d;
+      border: 1px solid #dfe4ea;
+      font-weight: 600;
+      font-size: 13.5px;
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-moledao-outline:hover {
+      background: #fafbfc;
+      border-color: #c9d1dd;
+    }
+
+    .btn-moledao-hero {
+      background: var(--gradient-cta-hero);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 16px;
+      height: 48px;
+      padding: 0 36px;
+      border-radius: 9999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(255, 122, 83, 0.3);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 8px 20px -5px rgba(251, 59, 26, 0.35);
+      transition: all 0.22s ease;
       cursor: pointer;
       border: none;
-      text-decoration: none;
     }
-    .btn-coral-launch:hover {
-      box-shadow: 0 6px 22px rgba(255, 122, 83, 0.45);
-      transform: translateY(-1px);
-      filter: brightness(1.05);
-    }
-
-    /* Outlined Button (White / Signal Orange) */
-    .btn-outline-white {
-      background: transparent;
-      border: 1px solid #ffffff;
-      color: #ffffff;
-      border-radius: var(--radius-buttons);
-      padding: 9px 18px;
-      font-weight: 400;
-      font-size: 14px;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-    .btn-outline-white:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: #ffffff;
+    .btn-moledao-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -5px rgba(251, 59, 26, 0.45);
+      filter: brightness(1.03);
     }
 
-    .btn-outline-navy {
-      background: #ffffff;
-      border: 1.5px solid var(--color-mist-divider);
-      color: var(--color-edge-navy);
-      border-radius: var(--radius-buttons);
-      padding: 8px 16px;
-      font-weight: 500;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-    .btn-outline-navy:hover {
-      border-color: var(--color-edge-navy);
-      background: var(--color-ice-surface);
-    }
-
-    /* Product Capability Card (White Surface on Cloud Canvas, 10px radius, 0px 6px 40px rgba(0,0,0,0.04)) */
-    .card-bunny-capability {
-      background-color: var(--color-white-surface);
-      border-radius: var(--radius-cards);
-      border: 1px solid var(--color-mist-divider);
-      box-shadow: var(--shadow-xl);
-      padding: 24px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-    .card-bunny-capability:hover {
-      transform: translateY(-3px);
-      box-shadow: rgba(24, 61, 109, 0.1) 0px 12px 30px 0px;
-      border-color: var(--color-signal-blue);
-    }
-
-    /* Launch Bay Hero Container (20px radius, #051e38) */
-    .panel-launch-bay {
-      background-color: var(--color-launch-bay);
-      border-radius: var(--radius-hero);
-      color: #ffffff;
+    /* Hero Backdrop & Floating Orbital Medallions */
+    .moledao-hero-bg {
+      background: radial-gradient(ellipse 75% 65% at 50% 32%, rgba(254, 240, 235, 0.72) 0%, rgba(242, 244, 248, 0.55) 48%, #ffffff 85%);
       position: relative;
       overflow: hidden;
     }
-
-    /* Network Deep Promotional Banner (#022e57, 10px radius) */
-    .panel-network-deep {
-      background-color: var(--color-network-deep);
-      border-radius: var(--radius-cards);
-      color: #ffffff;
-      box-shadow: 0 10px 32px rgba(2, 46, 87, 0.25);
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
-
-    /* Category Pill bunny.net */
-    .pill-bunny {
-      display: inline-flex;
+    @keyframes floatSlowAlt {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(7px); }
+    }
+    .orbit-avatar {
+      position: absolute;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 12px 30px rgba(37, 40, 45, 0.12);
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: var(--radius-pills);
-      border: 1.5px solid rgba(139, 179, 218, 0.35);
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 400;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+    }
+    .orbit-float-a { animation: floatSlow 5.5s ease-in-out infinite; }
+    .orbit-float-b { animation: floatSlowAlt 6.5s ease-in-out infinite; }
+
+    /* Frosted Glass Filter Bar */
+    .career-filter-bar {
+      background: rgba(84, 84, 84, 0.06);
+      backdrop-filter: blur(45px);
+      -webkit-backdrop-filter: blur(45px);
+      box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    .career-filter-control {
+      background-color: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(223, 228, 234, 0.7);
+      border-radius: 9999px;
+      height: 40px;
+      color: #25282d;
+      font-size: 13.5px;
       transition: all 0.2s ease;
-      cursor: pointer;
     }
-    .pill-bunny:hover, .pill-bunny.active {
-      border-color: var(--color-signal-orange);
-      color: #ffffff;
-      background: rgba(253, 141, 50, 0.2);
-    }
-    .pill-bunny.active {
-      background: var(--gradient-coral-launch);
-      border-color: transparent;
-      box-shadow: 0 2px 8px rgba(255, 122, 83, 0.3);
+    .career-filter-control:focus, .career-filter-control:hover {
+      background-color: #ffffff;
+      border-color: #bcc1cb;
+      outline: none;
     }
 
-    /* Inputs */
-    .input-bunny {
-      background-color: var(--color-white-surface);
-      border: 1.5px solid var(--color-mist-divider);
-      border-radius: var(--radius-inputs);
-      padding: 10px 16px;
-      color: var(--color-edge-navy);
-      font-family: var(--font-rubik);
+    /* Moledao Job Card */
+    .moledao-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 1px #dfe4ea;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .moledao-card:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 0 0 1px #cfd6df, 0 8px 24px rgba(188, 193, 203, 0.45);
+    }
+
+    /* Standard Inputs inside modals/advanced filters */
+    .input-moledao {
+      background-color: #ffffff;
+      border: 1px solid #dfe4ea;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #25282d;
+      font-family: var(--font-poppins);
       transition: all 0.2s ease;
     }
-    .input-bunny:focus {
+    .input-moledao:focus {
       outline: none;
-      border-color: var(--color-edge-navy);
-      box-shadow: 0 0 0 3px rgba(24, 61, 109, 0.12);
+      border-color: #f44527;
+      box-shadow: 0 0 0 3px rgba(244, 69, 39, 0.12);
+    }
+
+    /* Animations */
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-animate {
+      animation: cardFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Marquee */
+    .marquee-container-moledao {
+      overflow: hidden;
+      display: flex;
+      width: 100%;
+      user-select: none;
+      white-space: nowrap;
+      background-color: #f2f4f8;
+      border-block: 1px solid #dfe4ea;
+    }
+    .marquee-track-moledao {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 2rem;
+      padding: 10px 0;
+      animation: marqueeScroll 42s linear infinite;
+      will-change: transform;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-container-moledao:hover .marquee-track-moledao {
+      animation-play-state: paused;
     }
 
     /* Progress bar */
@@ -209,316 +308,207 @@
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
-      background: var(--gradient-coral-launch);
+      height: 2.5px;
+      background: var(--gradient-cta-nav);
       z-index: 100;
       width: 0%;
       transition: width 0.1s;
     }
-
-    /* Search Box in Hero */
-    .hero-search-bunny {
-      display: flex;
-      align-items: center;
-      background-color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      border-radius: 8px;
-      padding: 5px 6px 5px 16px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
-    }
-    .hero-search-bunny:focus-within {
-      box-shadow: 0 0 0 3px rgba(253, 141, 50, 0.4), 0 10px 35px rgba(0, 0, 0, 0.35);
-    }
-    .hero-search-btn-bunny {
-      background: var(--gradient-coral-launch);
-      color: #ffffff;
-      border-radius: 6px;
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: none;
-    }
-    .hero-search-btn-bunny:hover {
-      filter: brightness(1.08);
-      transform: scale(1.03);
-    }
-
-    /* Smooth Infinite Dynamic Marquee (bunny.net Style) */
-    .marquee-container-bunny {
-      overflow: hidden;
-      display: flex;
-      width: 100%;
-      user-select: none;
-      white-space: nowrap;
-      background-color: #eff8ff;
-      border-block: 1px solid #d3e2f1;
-    }
-    .marquee-track-bunny {
-      display: inline-flex;
-      flex-shrink: 0;
-      align-items: center;
-      gap: 2rem;
-      padding: 12px 0;
-      animation: marqueeScroll 40s linear infinite;
-      will-change: transform;
-    }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-container-bunny:hover .marquee-track-bunny {
-      animation-play-state: paused;
-    }
   </style>
 </head>
-<body class="bg-[#e1f2ff] text-[#183d6d] antialiased min-h-screen flex flex-col relative selection:bg-[#fd8d32] selection:text-white">
+<body class="bg-white text-[#25282d] antialiased min-h-screen flex flex-col relative selection:bg-[#f44527] selection:text-white">
   <div id="progress-bar"></div>
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
 
-  <!-- FLOATING DARK NAVIGATION BAR (BUNNY.NET SPEC: #051e38, 20px radius, white Rubik links, Coral Launch conversion) -->
-  <header class="bunny-nav sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
-      <!-- LOGO BRAND (ÀNFÀÀNÍ with Coral spark) -->
-      <a href="index.html" class="flex items-center gap-3.5 group" aria-label="ÀNFÀÀNÍ Accueil">
-        <div class="inline-flex items-center justify-center rounded-xl overflow-hidden shadow-sm transition-transform duration-200 group-hover:scale-105">
-          <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-10 w-10 object-contain">
-        </div>
-        <div class="flex flex-col">
-          <div class="flex items-center">
-            <span class="text-2xl font-bold tracking-tight text-white font-rubik">ÀNFÀÀNÍ</span>
-            <span class="text-2xl font-bold text-[#fd8d32] leading-none">.</span>
-          </div>
-          <span class="text-[9px] text-[#8bb3da] font-medium uppercase tracking-widest -mt-0.5 hidden sm:block">Orbital Opportunity Network</span>
-        </div>
+  <!-- FLOATING NAVIGATION BAR (MOLEDAO STYLE) -->
+  <header id="main-header" class="moledao-header">
+    <div class="moledao-header-inner">
+      <!-- LOGO -->
+      <a href="index.html" class="flex items-center gap-2.5 group shrink-0" aria-label="ÀNFÀÀNÍ Accueil">
+        <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-8 w-8 object-contain transition-transform duration-200 group-hover:scale-105">
+        <span class="text-xl font-bold tracking-tight text-[#25282d]">ÀNFÀÀNÍ<span class="text-[#f44527]">.</span></span>
       </a>
 
-      <!-- NAVIGATION LINKS (White Rubik 400 at 16px, hover Coral/Signal Orange) -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-normal text-white">
-        <a href="#cv-matcher-section" class="hover:text-[#fd8d32] transition flex items-center gap-1.5 text-white">
-          <svg class="w-4 h-4 text-[#fd8d32]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          Scanner mon CV
+      <!-- CENTERED NAV PILLS -->
+      <nav class="hidden md:flex items-center gap-1.5">
+        <a href="index.html" class="mp-nav-pill is-active">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Accueil</span>
         </a>
-        <a href="#offres" class="hover:text-[#fd8d32] transition flex items-center gap-1.5 text-white">
-          <svg class="w-4 h-4 text-[#8bb3da]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          Offres d'emploi
+        <a href="#offres" class="mp-nav-pill">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>Offres</span>
         </a>
-        <a href="evenements.html" class="hover:text-[#fd8d32] transition flex items-center gap-1.5 text-white">
-          <svg class="w-4 h-4 text-[#8bb3da]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          Événements Web3
+        <a href="evenements.html" class="mp-nav-pill">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Événements</span>
         </a>
-        <a href="javascript:void(0)" onclick="openPitchModal()" class="hover:text-[#fd8d32] transition flex items-center gap-1.5 text-white">
-          <svg class="w-4 h-4 text-[#fd8d32]" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
-          Pitch IA
+        <a href="#cv-matcher-section" class="mp-nav-pill">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Scanner CV</span>
         </a>
-        <a href="#faq" class="hover:text-[#fd8d32] transition text-[#8bb3da]">FAQ</a>
-        <a href="contact.html" class="hover:text-[#fd8d32] transition text-[#8bb3da]">Contact</a>
+        <a href="contact.html" class="mp-nav-pill">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Support</span>
+        </a>
       </nav>
 
-      <!-- CTA ACTIONS (Coral Launch Gradient Conversion Button) -->
-      <div class="flex items-center gap-3">
-        <button onclick="openModal()" class="btn-coral-launch text-xs sm:text-sm">
-          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-          <span>Activer mes alertes</span>
+      <!-- RIGHT ACTIONS -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button type="button" onclick="openPitchModal()" class="btn-moledao-outline hidden sm:inline-flex">
+          <svg class="w-3.5 h-3.5 text-[#f44527]" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
+          <span>Pitch IA</span>
+        </button>
+        <button type="button" onclick="openModal()" class="btn-moledao-nav">
+          <span>Activer alertes</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- HERO LAUNCH BAY (BUNNY.NET SPEC: #051e38, 20px radius, Rubik 700 54px heading, Coral Launch trial action, Signal Blue notes) -->
-  <div class="relative py-8 sm:py-12 px-3 sm:px-6">
-    <div class="max-w-7xl mx-auto panel-launch-bay p-8 sm:p-12 lg:p-16 relative z-10 border border-[#183d6d]/40 shadow-2xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        
-        <!-- COLONNE GAUCHE -->
-        <div class="lg:col-span-7 text-left">
-          
-          <!-- Tag d'amorce subtil -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18191b] border border-[#35373b] text-[#fd8d32] text-[11px] font-semibold tracking-wider uppercase mb-5">
-            <span class="flex h-2 w-2 relative">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#fd8d32] opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#fd8d32]"></span>
-            </span>
-            <span>RADAR INTELLIGENT · TECH, WEB3 & REMOTE CAREERS</span>
-          </div>
+  <!-- HERO SECTION (MOLEDAO CENTERED ORBITAL HERO + FROSTED FILTER PILL BAR) -->
+  <section class="moledao-hero-bg pt-12 sm:pt-20 pb-10 px-4 sm:px-6 border-b border-[#f2f4f8]">
+    <div class="max-w-[1320px] mx-auto relative">
 
-          <!-- Titre Majeur Display Ultralight (Fiverr Style Signature) -->
-          <h1 class="text-4xl sm:text-6xl lg:text-[68px] text-4xl sm:text-6xl font-bold text-white tracking-tight leading-tight">
-            Open the door<br>
-            <span class="font-normal text-white">to opportunity</span><span class="text-[#fd8d32] font-bold">.</span>
-          </h1>
-
-          <!-- Sous-titre Stratégique (Slate/Smoke contrast) -->
-          <p class="mt-4 text-base sm:text-lg text-[#dadbdd] max-w-xl font-normal leading-relaxed">
-            <strong class="text-white font-semibold">ÀNFÀÀNÍ</strong> connecte les talents d'Afrique francophone et du monde aux meilleures opportunités 100% remote. Veille anti-scam certifiée, rémunérations en stablecoins et audit IA.
-          </p>
-
-          <!-- HERO SEARCH BAR DOCK (Fiverr Spec: White fill, Mist border, 8px radius, Carbon square search button) -->
-          <div class="mt-8 max-w-xl">
-            <div class="hero-search-bunny">
-              <div class="pl-1 pr-3 text-[#666666]">
-                <svg class="w-5 h-5 text-[#666666]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-              </div>
-              <input type="text" id="hero-search-input" oninput="handleHeroSearch(this.value)" placeholder="Quel poste cherchez-vous ? (ex: Community, Dev, Content, Remote...)" class="w-full">
-              <button onclick="scrollToJobs()" class="hero-search-btn-bunny" title="Rechercher">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-              </button>
-            </div>
-
-            <!-- Signal Orange Outlined Pills (Fiverr Category Tag Pills: transparent fill, 1.5px #fd8d32 border, 9999px radius) -->
-            <div class="flex flex-wrap items-center gap-2 mt-4">
-              <span class="text-[12px] text-[#dadbdd] font-medium mr-1">Populaire :</span>
-              <button type="button" onclick="filterByQuickTag('Dev')" class="pill-bunny">Développeur</button>
-              <button type="button" onclick="filterByQuickTag('Community')" class="pill-bunny">Community</button>
-              <button type="button" onclick="filterByQuickTag('Content')" class="pill-bunny">Rédaction</button>
-              <button type="button" onclick="filterByQuickTag('Trading')" class="pill-bunny">Analyste</button>
-              <button type="button" onclick="filterByQuickTag('Remote')" class="pill-bunny">100% Remote</button>
-            </div>
-          </div>
-
-          <!-- Feature Benefit Row Items (32x32 line icon, #404145 / #dadbdd text) -->
-          <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-5 pt-6 border-t border-[#35373c]">
-            <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-[#2e3034] flex items-center justify-center text-[#fd8d32]">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              </div>
-              <div>
-                <div class="text-xs font-bold text-white">Audit Anti-Scam</div>
-                <div class="text-[11px] text-[#dadbdd]"><span class="counter-num" data-target="6">6</span> points de contrôle</div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-[#2e3034] flex items-center justify-center text-[#fd8d32]">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </div>
-              <div>
-                <div class="text-xs font-bold text-white">Afrique & Global</div>
-                <div class="text-[11px] text-[#dadbdd]">Accessibilité vérifiée</div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 col-span-2 sm:col-span-1">
-              <div class="w-8 h-8 rounded-lg bg-[#2e3034] flex items-center justify-center text-[#fd8d32]">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              </div>
-              <div>
-                <div class="text-xs font-bold text-white">Candidature IA</div>
-                <div class="text-[11px] text-[#dadbdd]">Pitch & Cover 1-clic</div>
-              </div>
-            </div>
-          </div>
+      <!-- Floating Orbital Web3 Role Badges (Desktop Only - Moledao depth-of-field effect) -->
+      <div class="hidden lg:block pointer-events-none select-none" aria-hidden="true">
+        <!-- Left Cluster -->
+        <div class="orbit-avatar orbit-float-b w-14 h-14 left-[6%] top-2 opacity-60 blur-[2px] bg-[#25282d] text-white font-bold text-xs">DAO</div>
+        <div class="orbit-avatar orbit-float-a w-16 h-16 left-[24%] -top-4 bg-[#25282d] text-white">
+          <svg class="w-7 h-7 text-[#f44527]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </div>
+        <div class="orbit-avatar orbit-float-b w-14 h-14 left-[15%] top-[105px] bg-[#f2f4f8] text-[#25282d] font-mono font-bold text-xs">SOL</div>
+        <div class="orbit-avatar orbit-float-a w-20 h-20 left-[3%] top-[185px] opacity-55 blur-[2.5px] bg-[#fef0eb] text-[#f44527] font-bold text-xs">USDC</div>
+        <div class="orbit-avatar orbit-float-b w-16 h-16 left-[25%] top-[205px] bg-[#25282d] text-white">
+          <svg class="w-7 h-7 text-[#FF9B7D]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
         </div>
 
-        <!-- COLONNE DROITE : NETWORK DEEP RADAR CARD (bunny.net Network Deep #022e57 / Mist Border / Signal Orange Accents) -->
-        <div class="lg:col-span-5">
-          <div class="panel-network-deep p-6 sm:p-7 border border-[#183d6d]">
-            <div class="flex items-center justify-between border-b border-[#183d6d]/60 pb-4 mb-4">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#fd8d32] animate-pulse"></span>
-                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-white">Live Opportunity Feed</span>
-              </div>
-              <span class="text-[11px] font-mono text-[#fd8d32] bg-[#051e38] px-2.5 py-1 rounded-full border border-[#183d6d]">
-                Scan matinal · 08:00 GMT
-              </span>
-            </div>
-
-            <!-- Opportunité en vedette -->
-            <div class="space-y-3.5">
-              <div class="p-4 rounded-xl bg-[#051e38] border border-[#183d6d]/80 hover:border-[#fd8d32] transition-colors">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-[#022e57] border border-[#fd8d32] flex items-center justify-center font-bold text-white text-sm">
-                      ST
-                    </div>
-                    <div>
-                      <div class="flex items-center gap-1.5">
-                        <span class="text-xs font-bold text-white">Superteam Earn</span>
-                        <span class="text-[10px] text-[#fd8d32] font-bold bg-[#022e57] px-1.5 py-0.2 rounded border border-[#183d6d]">Vérifié</span>
-                      </div>
-                      <h4 class="text-sm font-bold text-white mt-0.5">Solana MVP & Content Grants</h4>
-                    </div>
-                  </div>
-                  <span class="text-xs font-mono font-bold text-[#fd8d32] bg-[#022e57] px-2.5 py-1 rounded-lg border border-[#183d6d]">
-                    Score 91/100
-                  </span>
-                </div>
-
-                <p class="text-xs text-[#8bb3da] mt-2.5 leading-relaxed">
-                  Subvention sans prise de participation pour créateurs et développeurs d'Afrique. Paiements directs on-chain.
-                </p>
-
-                <div class="mt-3 pt-3 border-t border-[#183d6d]/60 flex items-center justify-between">
-                  <div class="font-mono text-xs font-bold text-white">
-                    1 000 - 10 000 <span class="text-[#fd8d32]">USDC</span>
-                  </div>
-                  <button onclick="openPitchModal('SOLANA-01')" class="px-3 py-1.5 rounded-lg bg-[#022e57] hover:bg-[#051e38] text-[#fd8d32] border border-[#fd8d32] text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
-                    <svg class="w-3 h-3 text-[#fd8d32]" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
-                    Pitch IA
-                  </button>
-                </div>
-              </div>
-
-              <!-- Deuxième aperçu -->
-              <div class="p-3.5 rounded-xl bg-[#051e38] border border-[#183d6d]/80 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-xl bg-[#022e57] border border-[#183d6d] flex items-center justify-center font-bold text-white text-xs">
-                    KP
-                  </div>
-                  <div>
-                    <div class="text-xs font-bold text-white">Kraken Pro · Community Lead</div>
-                    <div class="text-[11px] text-[#8bb3da] font-mono">83k - 166k $/an · CDI 100% Remote</div>
-                  </div>
-                </div>
-                <span class="text-xs font-mono font-bold text-[#fd8d32]">Score 92</span>
-              </div>
-            </div>
-
-            <!-- Pied de widget -->
-            <div class="mt-4 pt-3 flex items-center justify-between text-xs text-[#8bb3da] border-t border-[#183d6d]/60">
-              <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#fd8d32]"></span>
-                <span class="counter-num font-mono font-bold text-white" id="hero-opp-count" data-target="70">70</span> opportunités actives ce matin
-              </span>
-              <button onclick="scrollToJobs()" class="text-[#fd8d32] hover:underline font-semibold flex items-center gap-1 transition cursor-pointer">
-                Tout voir
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
+        <!-- Right Cluster -->
+        <div class="orbit-avatar orbit-float-a w-16 h-16 right-[24%] -top-2 bg-[#25282d] text-white">
+          <svg class="w-7 h-7 text-[#ffa84a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </div>
-
+        <div class="orbit-avatar orbit-float-b w-14 h-14 right-[5%] top-6 opacity-60 blur-[2px] bg-[#25282d] text-white font-mono text-xs">WEB3</div>
+        <div class="orbit-avatar orbit-float-a w-14 h-14 right-[15%] top-[105px] bg-[#25282d] text-white">
+          <svg class="w-6 h-6 text-[#f44527]" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
+        </div>
+        <div class="orbit-avatar orbit-float-b w-18 h-18 w-[70px] h-[70px] right-[4%] top-[180px] opacity-55 blur-[2.5px] bg-[#25282d] text-[#f44527] font-bold text-xs">AI</div>
+        <div class="orbit-avatar orbit-float-a w-16 h-16 right-[25%] top-[200px] bg-[#f2f4f8] text-[#25282d] font-mono font-bold text-[11px]">REMOTE</div>
       </div>
+
+      <!-- CENTERED HERO COPY -->
+      <div class="max-w-[640px] mx-auto text-center relative z-10 pt-2 sm:pt-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fef0eb] text-[#fa3a1a] text-xs font-medium mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#f44527] animate-pulse"></span>
+          <span><span class="counter-num font-bold" id="hero-opp-count" data-target="70">70</span> opportunités vérifiées · Togo, Afrique & Remote</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-[40px] lg:text-[44px] font-bold text-[#25282d] leading-[1.2] tracking-tight">
+          Open the door to your<br>
+          Next Web3 & Remote Career
+        </h1>
+
+        <h2 class="mt-2.5 text-lg sm:text-2xl font-semibold text-[#f44527] leading-[1.3]">
+          Connecting African & Global Web3 Talent
+        </h2>
+
+        <p class="mt-3 text-sm text-[#858891] max-w-lg mx-auto leading-relaxed">
+          Veille anti-scam 6 points, rémunérations en stablecoins (USDC/USDT), analyse de CV par IA et génération de pitch en 1 clic.
+        </p>
+
+        <!-- HERO PRIMARY CTA -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="scrollToJobs()" class="btn-moledao-hero w-full sm:w-auto min-w-[260px]">
+            <span>Explorer les opportunités</span>
+          </button>
+          <a href="#cv-matcher-section" class="btn-moledao-outline h-12 px-6 text-sm">
+            <span>Scanner mon CV</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- MOLEDAO FROSTED GLASS SEARCH & FILTER PILL BAR -->
+      <div class="max-w-[1168px] mx-auto mt-12 relative z-20">
+        <div class="career-filter-bar rounded-2xl lg:rounded-full p-3 lg:px-7 lg:py-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-3 lg:gap-4">
+            <!-- 1. Search Input -->
+            <div class="relative flex-1 min-w-[210px]">
+              <svg class="w-4 h-4 text-[#858891] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input type="text" id="hero-search-input" oninput="handleHeroSearch(this.value)" placeholder="Poste, compétence ou entreprise..." class="career-filter-control w-full pl-10 pr-4 placeholder-[#bcc1cb]">
+            </div>
+
+            <!-- 2. Role Select -->
+            <select id="hero-role-select" onchange="filterByHeroRole(this.value)" aria-label="Filtrer par rôle" class="career-filter-control px-4 lg:w-[155px] cursor-pointer">
+              <option value="all">Rôle : Tous</option>
+              <option value="Community">Community Lead</option>
+              <option value="Ambassadeur">Ambassadeur / BD</option>
+              <option value="Content">Contenu & Rédac</option>
+              <option value="Dev">Développeur Web3</option>
+              <option value="Trading">Analyste & KOL</option>
+            </select>
+
+            <!-- 3. Format / Work mode -->
+            <select id="hero-contract-select" onchange="syncHeroContract(this.value)" aria-label="Mode de travail" class="career-filter-control px-4 lg:w-[155px] cursor-pointer">
+              <option value="all">Format : Tous</option>
+              <option value="cdi">CDI 100% Remote</option>
+              <option value="bounty_grant">Bounties & Grants</option>
+              <option value="freelance">Freelance / Mission</option>
+              <option value="ambassador">Ambassadeur / KOL</option>
+            </select>
+
+            <!-- 4. Country / Region -->
+            <select id="hero-country-select" onchange="syncHeroCountry(this.value)" aria-label="Pays ou région" class="career-filter-control px-4 lg:w-[175px] cursor-pointer">
+              <option value="all">Pays : Global / Afrique</option>
+              <option value="Togo">Togo</option>
+              <option value="Bénin">Bénin</option>
+              <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+              <option value="Sénégal">Sénégal</option>
+              <option value="Cameroun">Cameroun</option>
+              <option value="RDC">RDC</option>
+            </select>
+
+            <!-- 5. Sort -->
+            <select id="hero-sort-select" onchange="syncHeroSort(this.value)" aria-label="Trier par" class="career-filter-control px-4 lg:w-[140px] cursor-pointer">
+              <option value="cv_match">Pour vous (CV)</option>
+              <option value="score">Score IA</option>
+              <option value="pay">Rémunération</option>
+              <option value="date">Plus récents</option>
+            </select>
+
+            <!-- 6. More Filters Button -->
+            <button type="button" onclick="scrollToAdvancedFilters()" class="career-filter-control px-4 flex items-center justify-center gap-1.5 font-medium text-[#25282d] hover:text-[#f44527] cursor-pointer shrink-0">
+              <span>Plus</span>
+              <svg class="w-4 h-4 text-[#858891]" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
     </div>
-  </div>
+  </section>
 
   <!-- BANDEAU D'OPPORTUNITÉS EN TEMPS RÉEL (DYNAMIC MARQUEE TICKER) -->
-  <div class="bg-[#eff8ff] border-b border-[#d3e2f1] relative z-10">
-    <div class="marquee-container-bunny" title="Opportunités et alertes en direct du continent">
-      <div class="marquee-track-bunny" id="marquee-track-bunny">
-        <!-- Rendu dynamique JS alimenté par JOBS_DATA & les événements -->
+  <div class="relative z-10">
+    <div class="marquee-container-moledao" title="Opportunités et alertes en direct du continent">
+      <div class="marquee-track-moledao" id="marquee-track-moledao">
+        <!-- Rendu dynamique JS alimenté par JOBS_DATA -->
       </div>
     </div>
   </div>
 
-  <!-- SECTION PRINCIPALE : JOB BOARD & PROMOTIONAL STAGES (BUNNY.NET SPEC: White Paper canvas, Carbon & Forest Stages) -->
-  <section id="offres" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 relative z-10 flex-1">
+  <section id="offres" class="max-w-[1199px] mx-auto px-4 sm:px-6 py-12 relative z-10 flex-1 w-full">
 
-    <!-- MODULE ANALYSE DE CV (DARK PROMOTIONAL BANNER - Network Deep #022e57 Panel) -->
-    <div id="cv-matcher-section" class="stage-carbon rounded-2xl p-6 sm:p-8 mb-10 border border-[#303236] shadow-lg">
+    <!-- MODULE ANALYSE DE CV (MOLEDAO SOFT LIGHT PANEL) -->
+    <div id="cv-matcher-section" class="bg-[#f2f4f8] rounded-2xl p-6 sm:p-8 mb-10 border border-[#dfe4ea]">
       <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="max-w-2xl">
           <div class="flex items-center gap-2 mb-2">
-            <span class="text-xs font-mono uppercase tracking-wider font-bold text-[#fd8d32]">Matching IA & Détection Sémantique</span>
-            <span class="text-[10px] bg-[#18191b] text-[#fd8d32] font-semibold px-2 py-0.5 rounded-full border border-[#303236]">100% Confidentiel & Local</span>
+            <span class="text-xs font-mono uppercase tracking-wider font-semibold text-[#f44527]">Matching IA & Détection Sémantique</span>
+            <span class="text-[11px] bg-[#fef0eb] text-[#fa3a1a] font-medium px-2.5 py-0.5 rounded-full">100% Confidentiel & Local</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-light text-white tracking-tight">
-            Faites matcher instantanément votre CV avec les offres<span class="text-[#fd8d32] font-bold">.</span>
+          <h2 class="text-2xl sm:text-[28px] font-bold text-[#25282d] tracking-tight leading-snug">
+            Faites matcher instantanément votre CV avec les offres<span class="text-[#f44527]">.</span>
           </h2>
-          <p class="text-xs sm:text-sm text-[#dadbdd] mt-2 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[#858891] mt-2 leading-relaxed">
             Importez votre CV (PDF ou Texte). Notre algorithme extrait vos compétences clés, identifie votre métier cible et calcule en temps réel votre pourcentage de compatibilité avec chaque opportunité.
           </p>
         </div>
@@ -526,78 +516,78 @@
         <!-- Bouton / zone d'action rapide -->
         <div class="flex-shrink-0 w-full lg:w-auto flex flex-col sm:flex-row items-center gap-3">
           <input type="file" id="cv-file-input" accept=".pdf,.txt,.md,.doc,.docx" class="hidden" onchange="handleCvFileSelect(event)">
-          <button type="button" onclick="triggerCvFileInput()" class="btn-coral-launch w-full sm:w-auto bg-[#fd8d32] border-[#fd8d32] text-white hover:bg-[#18a865] hover:border-[#18a865] text-xs py-3 px-5 font-bold cursor-pointer shadow-md">
-            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+          <button type="button" onclick="triggerCvFileInput()" class="btn-moledao-nav h-11 px-5 text-xs sm:text-sm w-full sm:w-auto">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
             <span>Uploader mon CV (PDF / Texte)</span>
           </button>
-          <button type="button" onclick="toggleCvPasteArea()" class="w-full sm:w-auto px-4 py-3 rounded-lg bg-[#2e3034] hover:bg-[#383a3f] text-[#dadbdd] hover:text-white border border-[#404145] font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer">
-            <svg class="w-4 h-4 text-[#dadbdd]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <button type="button" onclick="toggleCvPasteArea()" class="btn-moledao-outline h-11 px-5 text-xs sm:text-sm w-full sm:w-auto">
+            <svg class="w-4 h-4 text-[#858891]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <span>Coller mon texte</span>
           </button>
         </div>
       </div>
 
       <!-- Zone Drag and Drop -->
-      <div id="cv-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="triggerCvFileInput()" class="mt-6 border-2 border-dashed border-[#404145] hover:border-[#fd8d32] rounded-xl p-6 sm:p-8 text-center cursor-pointer transition-all bg-[#1a1b1d] group">
-        <div class="w-12 h-12 rounded-xl bg-[#2e3034] border border-[#404145] flex items-center justify-center text-[#fd8d32] mx-auto mb-3 group-hover:scale-105 transition-transform">
+      <div id="cv-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="triggerCvFileInput()" class="mt-6 border-2 border-dashed border-[#dfe4ea] hover:border-[#f44527] rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all bg-white group">
+        <div class="w-12 h-12 rounded-full bg-[#fef0eb] flex items-center justify-center text-[#f44527] mx-auto mb-3 group-hover:scale-105 transition-transform">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         </div>
-        <div class="text-xs sm:text-sm font-bold text-white mb-1">
+        <div class="text-xs sm:text-sm font-semibold text-[#25282d] mb-1">
           Glissez-déposez votre CV ici, ou cliquez pour parcourir vos fichiers
         </div>
-        <div class="text-[11px] text-[#dadbdd] font-mono">
+        <div class="text-[11px] text-[#858891] font-mono">
           Formats acceptés : PDF, TXT, DOCX, Markdown · Vos données restent 100% dans votre navigateur
         </div>
       </div>
 
       <!-- Zone de collage manuel -->
-      <div id="cv-paste-container" class="hidden mt-6 bg-[#1a1b1d] border border-[#404145] rounded-xl p-4 sm:p-5">
-        <label class="block text-xs font-semibold text-[#dadbdd] mb-2">
+      <div id="cv-paste-container" class="hidden mt-6 bg-white border border-[#dfe4ea] rounded-2xl p-4 sm:p-5">
+        <label class="block text-xs font-semibold text-[#25282d] mb-2">
           Collez le texte brut de votre CV ou une description de vos compétences :
         </label>
-        <textarea id="cv-paste-text" rows="5" placeholder="Ex: Développeur Fullstack Web3 avec 3 ans d'expérience en Solidity, React, Smart Contracts EVM, audits et bots Telegram..." class="w-full bg-[#051e38] border border-[#404145] rounded-lg p-3 text-xs text-white placeholder-[#74767e] focus:outline-none focus:border-[#fd8d32]"></textarea>
+        <textarea id="cv-paste-text" rows="5" placeholder="Ex: Développeur Fullstack Web3 avec 3 ans d'expérience en Solidity, React, Smart Contracts EVM, audits et bots Telegram..." class="input-moledao w-full text-xs"></textarea>
         <div class="mt-3 flex justify-end gap-2">
-          <button type="button" onclick="toggleCvPasteArea()" class="px-4 py-2 rounded-lg text-xs text-[#dadbdd] hover:text-white">Annuler</button>
-          <button type="button" onclick="parsePastedCv()" class="btn-coral-launch bg-[#fd8d32] border-[#fd8d32] text-white hover:bg-[#18a865] px-4 py-2 text-xs font-bold cursor-pointer">Analyser le texte</button>
+          <button type="button" onclick="toggleCvPasteArea()" class="btn-moledao-outline h-9 px-4 text-xs">Annuler</button>
+          <button type="button" onclick="parsePastedCv()" class="btn-moledao-nav h-9 px-4 text-xs">Analyser le texte</button>
         </div>
       </div>
 
       <!-- Indicateur de chargement / analyse -->
-      <div id="cv-loading" class="hidden mt-6 p-4 rounded-xl bg-[#1a1b1d] border border-[#404145] text-center">
-        <div class="inline-flex items-center gap-3 text-xs text-[#fd8d32] font-mono">
-          <svg class="animate-spin h-4 w-4 text-[#fd8d32]" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+      <div id="cv-loading" class="hidden mt-6 p-4 rounded-xl bg-white border border-[#dfe4ea] text-center">
+        <div class="inline-flex items-center gap-3 text-xs text-[#f44527] font-mono">
+          <svg class="animate-spin h-4 w-4 text-[#f44527]" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
           <span>Extraction et analyse sémantique du CV en cours...</span>
         </div>
       </div>
 
       <!-- Resultat de l'analyse / Profil candidat actif -->
-      <div id="cv-profile-card" class="hidden mt-6 p-5 sm:p-6 rounded-xl bg-[#18191b] border border-[#fd8d32] shadow-xl">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-[#303236]">
+      <div id="cv-profile-card" class="hidden mt-6 p-5 sm:p-6 rounded-2xl bg-white border border-[#f44527]/40 shadow-sm">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-[#f2f4f8]">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-[#051e38] border border-[#fd8d32] flex items-center justify-center font-bold text-[#fd8d32] text-sm font-mono" id="cv-avatar-text">
+            <div class="w-12 h-12 rounded-full bg-[#fef0eb] border border-[#f44527]/30 flex items-center justify-center font-bold text-[#fa3a1a] text-sm font-mono" id="cv-avatar-text">
               CV
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <h3 class="text-base font-bold text-white" id="cv-candidate-name">Candidat Détecté</h3>
-                <span class="text-[10px] font-mono font-bold bg-[#022e57] text-[#fd8d32] border border-[#183d6d] px-2 py-0.5 rounded-full">Profil Actif</span>
+                <h3 class="text-base font-bold text-[#25282d]" id="cv-candidate-name">Candidat Détecté</h3>
+                <span class="text-[10px] font-medium bg-[#fef0eb] text-[#fa3a1a] px-2.5 py-0.5 rounded-full">Profil Actif</span>
               </div>
-              <div class="text-xs text-[#dadbdd] mt-0.5 flex flex-wrap items-center gap-2 font-mono">
-                <span class="text-[#fd8d32] font-semibold" id="cv-detected-role">Profil : Développeur Web3</span>
+              <div class="text-xs text-[#858891] mt-0.5 flex flex-wrap items-center gap-2 font-mono">
+                <span class="text-[#f44527] font-semibold" id="cv-detected-role">Profil : Développeur Web3</span>
                 <span>·</span>
                 <span id="cv-detected-exp">Expérience : ~2 ans</span>
                 <span id="cv-detected-country-dot" class="hidden">·</span>
-                <span id="cv-detected-country" class="hidden text-white">Localisation</span>
+                <span id="cv-detected-country" class="hidden text-[#25282d] font-semibold">Localisation</span>
               </div>
             </div>
           </div>
 
           <div class="flex items-center gap-2 w-full md:w-auto justify-end">
-            <button type="button" onclick="prefillAlertsFromCv()" class="btn-coral-launch bg-[#fd8d32] border-[#fd8d32] text-white hover:bg-[#18a865] px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-              <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <button type="button" onclick="prefillAlertsFromCv()" class="btn-moledao-nav h-9 px-4 text-xs">
+              <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
               <span>Sauvegarder dans mes alertes</span>
             </button>
-            <button type="button" onclick="resetCvProfile()" class="px-3 py-2 rounded-lg bg-[#2e3034] hover:bg-[#383a3f] text-[#dadbdd] hover:text-white border border-[#404145] text-xs font-semibold transition cursor-pointer">
+            <button type="button" onclick="resetCvProfile()" class="btn-moledao-outline h-9 px-3.5 text-xs">
               Réinitialiser
             </button>
           </div>
@@ -605,7 +595,7 @@
 
         <!-- Competences extraites -->
         <div class="mt-4">
-          <div class="text-[11px] font-semibold text-[#dadbdd] uppercase tracking-wider font-mono mb-2">
+          <div class="text-[11px] font-semibold text-[#858891] uppercase tracking-wider font-mono mb-2">
             Compétences techniques et métiers extraites (<span id="cv-skills-count">0</span>) :
           </div>
           <div class="flex flex-wrap gap-1.5" id="cv-skills-tags">
@@ -614,95 +604,84 @@
         </div>
 
         <!-- Note sur le matching -->
-        <div class="mt-4 pt-3 border-t border-[#303236] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#dadbdd]">
-          <span class="flex items-center gap-1.5 text-[#fd8d32] font-mono text-[11px]">
-            <span class="w-2 h-2 rounded-full bg-[#fd8d32]"></span>
+        <div class="mt-4 pt-3 border-t border-[#f2f4f8] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#858891]">
+          <span class="flex items-center gap-1.5 text-[#f44527] font-medium text-[11px]">
+            <span class="w-2 h-2 rounded-full bg-[#f44527]"></span>
             Toutes les offres ci-dessous sont désormais classées et notées sur-mesure pour votre CV.
           </span>
-          <span class="text-[11px] text-[#fd8d32] font-mono" id="cv-top-match-stat"></span>
+          <span class="text-[11px] text-[#25282d] font-mono font-medium" id="cv-top-match-stat"></span>
         </div>
       </div>
     </div>
 
-    <!-- SÉLECTEUR DE MÉTIER ET PROFIL (POPULAR SERVICES CARDS) -->
-    <div class="card-bunny-capability p-6 sm:p-8 mb-10">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+    <!-- SÉLECTEUR DE MÉTIER ET PROFIL -->
+    <div id="filters-advanced" class="mb-8">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
         <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-mono uppercase tracking-wider font-bold text-[#fd8d32]">Filtre par compétence</span>
-            <span class="text-[10px] bg-[#eff8ff] text-[#666666] px-2.5 py-0.5 rounded-full border border-[#d3e2f1] font-semibold">Matching instantané</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-[#183d6d] mt-1 tracking-tight">
-            Découvrez les opportunités ciblées pour votre profil<span class="text-[#fd8d32]">.</span>
+          <h2 class="text-2xl sm:text-[28px] font-bold text-[#25282d] tracking-tight">
+            Job Opportunities
           </h2>
-          <p class="text-xs sm:text-sm text-[#666666] mt-1">
-            Filtrez instantanément par domaine d'expertise pour voir les rémunérations et les prérequis.
+          <p class="text-xs sm:text-sm text-[#858891] mt-0.5">
+            Filtrez instantanément par domaine d'expertise, format et éligibilité Togo / Afrique.
           </p>
         </div>
 
-        <button onclick="openModal()" class="btn-coral-launch text-xs">
-          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>Alerte quotidienne à 8h GMT</span>
+        <a href="evenements.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#f44527] hover:translate-x-1 transition-transform">
+          <span>Voir les événements</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Pills de profil horizontales style Moledao -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6" id="profile-selector">
+        <button type="button" onclick="filterCategory('all', this)" class="profile-btn active p-3.5 rounded-2xl border border-[#f44527]/30 bg-[#fef0eb] text-[#fa3a1a] font-semibold text-xs flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
+          <svg class="w-5 h-5 text-[#fa3a1a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span>Toutes les offres</span>
+          <span class="text-[11px] font-mono text-[#fa3a1a] opacity-90 font-normal" id="badge-count-all">16 offres</span>
+        </button>
+
+        <button type="button" onclick="filterCategory('Community', this)" class="profile-btn p-3.5 rounded-2xl border border-[#dfe4ea] bg-white text-[#25282d] hover:bg-[#f2f4f8] font-medium text-xs flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
+          <svg class="w-5 h-5 text-[#858891]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Community Lead</span>
+          <span class="text-[11px] font-mono text-[#858891] font-normal" id="badge-count-community">4 offres</span>
+        </button>
+
+        <button type="button" onclick="filterCategory('Ambassadeur', this)" class="profile-btn p-3.5 rounded-2xl border border-[#dfe4ea] bg-white text-[#25282d] hover:bg-[#f2f4f8] font-medium text-xs flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
+          <svg class="w-5 h-5 text-[#858891]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+          <span>Ambassadeur / BD</span>
+          <span class="text-[11px] font-mono text-[#858891] font-normal" id="badge-count-ambassadeur">4 offres</span>
+        </button>
+
+        <button type="button" onclick="filterCategory('Content', this)" class="profile-btn p-3.5 rounded-2xl border border-[#dfe4ea] bg-white text-[#25282d] hover:bg-[#f2f4f8] font-medium text-xs flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
+          <svg class="w-5 h-5 text-[#858891]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+          <span>Contenu & Rédac</span>
+          <span class="text-[11px] font-mono text-[#858891] font-normal" id="badge-count-content">3 offres</span>
+        </button>
+
+        <button type="button" onclick="filterCategory('Dev', this)" class="profile-btn p-3.5 rounded-2xl border border-[#dfe4ea] bg-white text-[#25282d] hover:bg-[#f2f4f8] font-medium text-xs flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
+          <svg class="w-5 h-5 text-[#858891]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          <span>Développeur Web3</span>
+          <span class="text-[11px] font-mono text-[#858891] font-normal" id="badge-count-dev">3 offres</span>
+        </button>
+
+        <button type="button" onclick="filterCategory('Trading', this)" class="profile-btn p-3.5 rounded-2xl border border-[#dfe4ea] bg-white text-[#25282d] hover:bg-[#f2f4f8] font-medium text-xs flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
+          <svg class="w-5 h-5 text-[#858891]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          <span>Analyste & KOL</span>
+          <span class="text-[11px] font-mono text-[#858891] font-normal" id="badge-count-trading">2 offres</span>
         </button>
       </div>
 
-      <!-- Grille des sélecteurs de profil (Inspirée des Service Category Cards Fiverr) -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5" id="profile-selector">
-        <button type="button" onclick="filterCategory('all', this)" class="profile-btn active panel-network-deep p-4 border border-[#004f1a] text-white font-bold text-xs flex flex-col items-center justify-center gap-2 transition cursor-pointer">
-          <svg class="w-5 h-5 text-[#fd8d32]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-          <span class="text-xs font-semibold">Toutes les offres</span>
-          <span class="text-[10px] font-mono text-[#fd8d32] font-normal" id="badge-count-all">16 offres</span>
-        </button>
-
-        <button type="button" onclick="filterCategory('Community', this)" class="profile-btn p-4 rounded-2xl border border-[#d3e2f1] bg-white text-[#183d6d] hover:border-[#b0b2b5] hover:bg-[#eff8ff] font-bold text-xs flex flex-col items-center justify-center gap-2 transition cursor-pointer">
-          <svg class="w-5 h-5 text-[#666666]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-          <span class="text-xs font-semibold">Community Lead</span>
-          <span class="text-[10px] font-mono text-[#666666] font-normal" id="badge-count-community">4 offres</span>
-        </button>
-
-        <button type="button" onclick="filterCategory('Ambassadeur', this)" class="profile-btn p-4 rounded-2xl border border-[#d3e2f1] bg-white text-[#183d6d] hover:border-[#b0b2b5] hover:bg-[#eff8ff] font-bold text-xs flex flex-col items-center justify-center gap-2 transition cursor-pointer">
-          <svg class="w-5 h-5 text-[#666666]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
-          <span class="text-xs font-semibold">Ambassadeur / BD</span>
-          <span class="text-[10px] font-mono text-[#666666] font-normal" id="badge-count-ambassadeur">4 offres</span>
-        </button>
-
-        <button type="button" onclick="filterCategory('Content', this)" class="profile-btn p-4 rounded-2xl border border-[#d3e2f1] bg-white text-[#183d6d] hover:border-[#b0b2b5] hover:bg-[#eff8ff] font-bold text-xs flex flex-col items-center justify-center gap-2 transition cursor-pointer">
-          <svg class="w-5 h-5 text-[#666666]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-          <span class="text-xs font-semibold">Contenu & Rédac</span>
-          <span class="text-[10px] font-mono text-[#666666] font-normal" id="badge-count-content">3 offres</span>
-        </button>
-
-        <button type="button" onclick="filterCategory('Dev', this)" class="profile-btn p-4 rounded-2xl border border-[#d3e2f1] bg-white text-[#183d6d] hover:border-[#b0b2b5] hover:bg-[#eff8ff] font-bold text-xs flex flex-col items-center justify-center gap-2 transition cursor-pointer">
-          <svg class="w-5 h-5 text-[#666666]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-          <span class="text-xs font-semibold">Développeur Web3</span>
-          <span class="text-[10px] font-mono text-[#666666] font-normal" id="badge-count-dev">3 offres</span>
-        </button>
-
-        <button type="button" onclick="filterCategory('Trading', this)" class="profile-btn p-4 rounded-2xl border border-[#d3e2f1] bg-white text-[#183d6d] hover:border-[#b0b2b5] hover:bg-[#eff8ff] font-bold text-xs flex flex-col items-center justify-center gap-2 transition cursor-pointer">
-          <svg class="w-5 h-5 text-[#666666]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-          <span class="text-xs font-semibold">Analyste & KOL</span>
-          <span class="text-[10px] font-mono text-[#666666] font-normal" id="badge-count-trading">2 offres</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- BARRE DE RECHERCHE & FILTRES SECONDAIRES DE HAUTE SELECTIVITE -->
-    <div class="bg-[#eff8ff] rounded-2xl p-4 sm:p-5 border border-[#d3e2f1] mb-6 shadow-sm space-y-4">
-      <!-- Ligne 1 : Recherche principale + Pays + Tri -->
-      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-        <div class="flex-1 relative">
-          <label for="job-search" class="sr-only">Rechercher une offre</label>
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#666666]">
-            <svg class="w-4 h-4 text-[#666666]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <!-- BARRE DE RECHERCHE & FILTRES AVANCÉS -->
+      <div class="bg-[#f2f4f8]/70 rounded-2xl p-4 sm:p-5 border border-[#dfe4ea] space-y-4">
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+          <div class="flex-1 relative">
+            <label for="job-search" class="sr-only">Rechercher une offre</label>
+            <svg class="w-4 h-4 text-[#858891] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="job-search" type="search" placeholder="Rechercher par mot-clé (ex: Solidity, Community, Bybit, Rédac)..." class="input-moledao w-full pl-10 pr-4 text-xs">
           </div>
-          <input id="job-search" type="search" placeholder="Rechercher par mot-clé (ex: Solidity, Community, Bybit, Rédac)..." class="input-bunny w-full pl-10 pr-4 text-xs">
-        </div>
 
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-          <!-- Filtre Pays -->
-          <div class="relative flex-1 sm:flex-initial">
-            <label for="job-country" class="sr-only">Filtrer par pays</label>
-            <select id="job-country" onchange="filterCountry(this.value)" class="input-bunny text-xs cursor-pointer font-semibold w-full sm:w-auto">
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+            <select id="job-country" onchange="filterCountry(this.value)" aria-label="Filtrer par pays" class="input-moledao text-xs cursor-pointer font-medium w-full sm:w-auto">
               <option value="all">Éligibilité : Tout (Global / Remote)</option>
               <option value="Togo">Togo</option>
               <option value="Bénin">Bénin</option>
@@ -715,12 +694,8 @@
               <option value="Mali">Mali</option>
               <option value="Diaspora">Autre pays / Diaspora</option>
             </select>
-          </div>
 
-          <!-- Tri -->
-          <div class="relative flex-1 sm:flex-initial">
-            <label for="job-sort" class="sr-only">Trier les offres</label>
-            <select id="job-sort" class="input-bunny text-xs cursor-pointer font-semibold w-full sm:w-auto">
+            <select id="job-sort" aria-label="Trier les offres" class="input-moledao text-xs cursor-pointer font-medium w-full sm:w-auto">
               <option value="cv_match">Tri : Pertinence CV (Match %)</option>
               <option value="score">Tri : Score Sélectivité IA</option>
               <option value="pay">Tri : Rémunération estimée</option>
@@ -728,140 +703,132 @@
             </select>
           </div>
         </div>
-      </div>
 
-      <!-- Ligne 2 : Filtres avancés de sélectivité (Contrat, Expérience, Rémunération, Score IA) -->
-      <div class="pt-3 border-t border-[#f0f1f2] grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <!-- Type de contrat -->
-        <div>
-          <label for="filter-contract" class="block text-[11px] font-mono font-semibold text-[#666666] mb-1">Contrat & Format</label>
-          <select id="filter-contract" onchange="filterContract(this.value)" class="input-bunny w-full text-xs cursor-pointer font-semibold py-2">
-            <option value="all">Tous les formats</option>
-            <option value="cdi">CDI Remote (Plein temps)</option>
-            <option value="bounty_grant">Bounties & Grants Web3</option>
-            <option value="freelance">Freelance & Missions</option>
-            <option value="ambassador">Ambassadeur / KOL</option>
-          </select>
+        <div class="pt-3 border-t border-[#dfe4ea] grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="filter-contract" class="block text-[11px] font-medium text-[#858891] mb-1">Contrat & Format</label>
+            <select id="filter-contract" onchange="filterContract(this.value)" class="input-moledao w-full text-xs cursor-pointer py-2">
+              <option value="all">Tous les formats</option>
+              <option value="cdi">CDI Remote (Plein temps)</option>
+              <option value="bounty_grant">Bounties & Grants Web3</option>
+              <option value="freelance">Freelance & Missions</option>
+              <option value="ambassador">Ambassadeur / KOL</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-exp" class="block text-[11px] font-medium text-[#858891] mb-1">Niveau d'expérience</label>
+            <select id="filter-exp" onchange="filterExp(this.value)" class="input-moledao w-full text-xs cursor-pointer py-2">
+              <option value="all">Tous niveaux</option>
+              <option value="junior">Junior / Débutant (0-2 ans)</option>
+              <option value="mid">Intermédiaire / Mid (2-5 ans)</option>
+              <option value="senior">Senior / Lead (5+ ans)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-salary" class="block text-[11px] font-medium text-[#858891] mb-1">Rémunération ($ / USDC)</label>
+            <select id="filter-salary" onchange="filterSalary(this.value)" class="input-moledao w-full text-xs cursor-pointer py-2">
+              <option value="all">Toutes rémunérations</option>
+              <option value="with_salary">Rémunération affichée ($)</option>
+              <option value="min_2k">+2 000 $/mois (+25k $/an)</option>
+              <option value="min_5k">+5 000 $/mois (+60k $/an)</option>
+              <option value="min_8k">+8 000 $/mois (+100k $/an)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-score" class="block text-[11px] font-medium text-[#858891] mb-1">Sélectivité IA minimale</label>
+            <select id="filter-score" onchange="filterScore(this.value)" class="input-moledao w-full text-xs cursor-pointer py-2">
+              <option value="0">Toutes vérifiées (Score >= 60)</option>
+              <option value="75">Haute sélection (Score >= 75)</option>
+              <option value="80">Excellence (Score >= 80)</option>
+              <option value="85">Top Élite (Score >= 85)</option>
+            </select>
+          </div>
         </div>
 
-        <!-- Niveau d'expérience -->
-        <div>
-          <label for="filter-exp" class="block text-[11px] font-mono font-semibold text-[#666666] mb-1">Niveau d'expérience</label>
-          <select id="filter-exp" onchange="filterExp(this.value)" class="input-bunny w-full text-xs cursor-pointer font-semibold py-2">
-            <option value="all">Tous niveaux</option>
-            <option value="junior">Junior / Débutant (0-2 ans)</option>
-            <option value="mid">Intermédiaire / Mid (2-5 ans)</option>
-            <option value="senior">Senior / Lead (5+ ans)</option>
-          </select>
-        </div>
+        <div class="pt-3 border-t border-[#dfe4ea] flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5" id="skill-pills-container">
+            <span class="text-[11px] font-medium text-[#858891] mr-1">Tags :</span>
+            <button type="button" onclick="filterBySkillTag('')" id="pill-all" class="skill-pill active px-3 py-1 rounded-full text-[11px] font-medium bg-[#fef0eb] text-[#fa3a1a] transition cursor-pointer">
+              Tous
+            </button>
+            <button type="button" onclick="filterBySkillTag('Solidity')" class="skill-pill px-3 py-1 rounded-full text-[11px] font-medium bg-white text-[#5a5e66] border border-[#dfe4ea] hover:text-[#25282d] transition cursor-pointer">
+              Solidity
+            </button>
+            <button type="button" onclick="filterBySkillTag('React')" class="skill-pill px-3 py-1 rounded-full text-[11px] font-medium bg-white text-[#5a5e66] border border-[#dfe4ea] hover:text-[#25282d] transition cursor-pointer">
+              Frontend
+            </button>
+            <button type="button" onclick="filterBySkillTag('Python')" class="skill-pill px-3 py-1 rounded-full text-[11px] font-medium bg-white text-[#5a5e66] border border-[#dfe4ea] hover:text-[#25282d] transition cursor-pointer">
+              Backend
+            </button>
+            <button type="button" onclick="filterBySkillTag('Community')" class="skill-pill px-3 py-1 rounded-full text-[11px] font-medium bg-white text-[#5a5e66] border border-[#dfe4ea] hover:text-[#25282d] transition cursor-pointer">
+              Discord / TG
+            </button>
+            <button type="button" onclick="filterBySkillTag('Ambassador')" class="skill-pill px-3 py-1 rounded-full text-[11px] font-medium bg-white text-[#5a5e66] border border-[#dfe4ea] hover:text-[#25282d] transition cursor-pointer">
+              Ambassadeur
+            </button>
+            <button type="button" onclick="filterBySkillTag('Content')" class="skill-pill px-3 py-1 rounded-full text-[11px] font-medium bg-white text-[#5a5e66] border border-[#dfe4ea] hover:text-[#25282d] transition cursor-pointer">
+              Rédac / Traduction
+            </button>
+            <button type="button" onclick="filterBySkillTag('Trading')" class="skill-pill px-3 py-1 rounded-full text-[11px] font-medium bg-white text-[#5a5e66] border border-[#dfe4ea] hover:text-[#25282d] transition cursor-pointer">
+              Trading & DeFi
+            </button>
+            <button type="button" onclick="filterBySkillTag('Grant')" class="skill-pill px-3 py-1 rounded-full text-[11px] font-medium bg-white text-[#5a5e66] border border-[#dfe4ea] hover:text-[#25282d] transition cursor-pointer">
+              Grants
+            </button>
+          </div>
 
-        <!-- Fourchette de rémunération -->
-        <div>
-          <label for="filter-salary" class="block text-[11px] font-mono font-semibold text-[#666666] mb-1">Rémunération ($ / USDC)</label>
-          <select id="filter-salary" onchange="filterSalary(this.value)" class="input-bunny w-full text-xs cursor-pointer font-semibold py-2">
-            <option value="all">Toutes rémunérations</option>
-            <option value="with_salary">Rémunération affichée ($)</option>
-            <option value="min_2k">+2 000 $/mois (+25k $/an)</option>
-            <option value="min_5k">+5 000 $/mois (+60k $/an)</option>
-            <option value="min_8k">+8 000 $/mois (+100k $/an)</option>
-          </select>
-        </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-toggle-cv" onclick="toggleCvOnlyFilter()" class="px-3 py-1 rounded-full text-[11px] font-medium border border-[#dfe4ea] bg-white text-[#5a5e66] hover:border-[#f44527] hover:text-[#f44527] transition flex items-center gap-1.5 cursor-pointer">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#bcc1cb]" id="cv-toggle-dot"></span>
+              <span>Compatible CV (&ge; 70%)</span>
+            </button>
 
-        <!-- Sélectivité IA minimale -->
-        <div>
-          <label for="filter-score" class="block text-[11px] font-mono font-semibold text-[#666666] mb-1">Sélectivité IA minimale</label>
-          <select id="filter-score" onchange="filterScore(this.value)" class="input-bunny w-full text-xs cursor-pointer font-semibold py-2">
-            <option value="0">Toutes vérifiées (Score >= 60)</option>
-            <option value="75">Haute sélection (Score >= 75)</option>
-            <option value="80">Excellence (Score >= 80)</option>
-            <option value="85">Top Élite (Score >= 85)</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Ligne 3 : Pills de compétences rapides + Toggle Match CV + Bouton Réinitialiser -->
-      <div class="pt-3 border-t border-[#f0f1f2] flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex flex-wrap items-center gap-1.5" id="skill-pills-container">
-          <span class="text-[11px] font-mono font-semibold text-[#666666] mr-1">Filtres rapides :</span>
-          <button type="button" onclick="filterBySkillTag('')" id="pill-all" class="skill-pill active px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-[#fd8d32] text-white transition cursor-pointer">
-            Tous
-          </button>
-          <button type="button" onclick="filterBySkillTag('Solidity')" class="skill-pill px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#eff8ff] text-[#183d6d] border border-[#d3e2f1] hover:border-[#fd8d32] hover:text-[#fd8d32] transition cursor-pointer">
-            Solidity
-          </button>
-          <button type="button" onclick="filterBySkillTag('React')" class="skill-pill px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#eff8ff] text-[#183d6d] border border-[#d3e2f1] hover:border-[#fd8d32] hover:text-[#fd8d32] transition cursor-pointer">
-            Frontend
-          </button>
-          <button type="button" onclick="filterBySkillTag('Python')" class="skill-pill px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#eff8ff] text-[#183d6d] border border-[#d3e2f1] hover:border-[#fd8d32] hover:text-[#fd8d32] transition cursor-pointer">
-            Backend
-          </button>
-          <button type="button" onclick="filterBySkillTag('Community')" class="skill-pill px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#eff8ff] text-[#183d6d] border border-[#d3e2f1] hover:border-[#fd8d32] hover:text-[#fd8d32] transition cursor-pointer">
-            Discord / TG
-          </button>
-          <button type="button" onclick="filterBySkillTag('Ambassador')" class="skill-pill px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#eff8ff] text-[#183d6d] border border-[#d3e2f1] hover:border-[#fd8d32] hover:text-[#fd8d32] transition cursor-pointer">
-            Ambassadeur
-          </button>
-          <button type="button" onclick="filterBySkillTag('Content')" class="skill-pill px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#eff8ff] text-[#183d6d] border border-[#d3e2f1] hover:border-[#fd8d32] hover:text-[#fd8d32] transition cursor-pointer">
-            Rédac / Traduction
-          </button>
-          <button type="button" onclick="filterBySkillTag('Trading')" class="skill-pill px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#eff8ff] text-[#183d6d] border border-[#d3e2f1] hover:border-[#fd8d32] hover:text-[#fd8d32] transition cursor-pointer">
-            Trading & DeFi
-          </button>
-          <button type="button" onclick="filterBySkillTag('Grant')" class="skill-pill px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[#eff8ff] text-[#183d6d] border border-[#d3e2f1] hover:border-[#fd8d32] hover:text-[#fd8d32] transition cursor-pointer">
-            Grants
-          </button>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <!-- Toggle Match CV -->
-          <button type="button" id="btn-toggle-cv" onclick="toggleCvOnlyFilter()" class="px-3 py-1 rounded-lg text-[11px] font-mono font-semibold border border-[#d3e2f1] bg-[#eff8ff] text-[#666666] hover:border-[#fd8d32] hover:text-[#fd8d32] transition flex items-center gap-1.5 cursor-pointer">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#95979d]" id="cv-toggle-dot"></span>
-            <span>Compatible CV (>= 70%)</span>
-          </button>
-
-          <!-- Bouton Réinitialiser -->
-          <button type="button" id="btn-reset-filters" onclick="resetAllFilters()" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-[#b91c1c] hover:text-[#991b1b] hover:bg-red-50 border border-red-200 transition cursor-pointer">
-            Effacer les filtres
-          </button>
+            <button type="button" id="btn-reset-filters" onclick="resetAllFilters()" class="hidden px-3 py-1 rounded-full text-[11px] font-medium text-[#fa3a1a] bg-[#fef0eb] border border-[#f44527]/20 transition cursor-pointer">
+              Effacer les filtres
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- COMPTEUR DE RÉSULTATS -->
     <div class="flex items-center justify-between mb-5">
-      <p id="job-count" class="text-xs font-mono font-semibold text-[#666666]" aria-live="polite">
+      <p id="job-count" class="text-xs font-mono font-semibold text-[#858891]" aria-live="polite">
         Chargement des opportunités...
       </p>
-      <span class="text-[11px] text-[#fd8d32] font-mono font-bold flex items-center gap-1.5 bg-[#fff3e8] px-2.5 py-1 rounded-full border border-[#fd8d32]/20">
-        <span class="w-2 h-2 rounded-full bg-[#fd8d32]"></span>
+      <span class="text-[11px] text-[#f44527] font-mono font-bold flex items-center gap-1.5 bg-[#fef0eb] px-2.5 py-1 rounded-full border border-[#f44527]/20">
+        <span class="w-2 h-2 rounded-full bg-[#f44527]"></span>
         Audit anti-scam actif
       </span>
     </div>
 
     <!-- GRILLE DES OFFRES D'EMPLOI -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="jobs-container" aria-live="polite">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="jobs-container" aria-live="polite">
       <!-- Les cartes sont injectées dynamiquement par JS -->
     </div>
 
-    <!-- AVERTISSEMENT SÉCURITÉ (BUNNY.NET SPEC: Slate text, Mist border) -->
-    <div class="mt-8 p-4 rounded-xl border border-[#d3e2f1] bg-[#eff8ff] flex items-start gap-3 text-xs text-[#183d6d]">
-      <svg class="w-5 h-5 text-[#fd8d32] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+    <!-- AVERTISSEMENT SÉCURITÉ (MOLEDAO SPEC: Slate text, Mist border) -->
+    <div class="mt-8 p-4 rounded-xl border border-[#dfe4ea] bg-[#f2f4f8] flex items-start gap-3 text-xs text-[#25282d]">
+      <svg class="w-5 h-5 text-[#f44527] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
       <div>
-        <strong class="text-[#183d6d] font-semibold">Règle de sécurité absolue :</strong> Ne payez jamais de frais pour postuler à un emploi. Tout recruteur demandant un paiement préalable ou la signature aveugle d'un portefeuille crypto est à bannir immédiatement.
+        <strong class="text-[#25282d] font-semibold">Règle de sécurité absolue :</strong> Ne payez jamais de frais pour postuler à un emploi. Tout recruteur demandant un paiement préalable ou la signature aveugle d'un portefeuille crypto est à bannir immédiatement.
       </div>
     </div>
   </section>
 
   <!-- SECTION : POURQUOI CHOISIR ÀNFÀÀNÍ (FEATURE BENEFIT ROW SPEC: No card surface, 32x32 line icon in #222325 stroke, #404145 text) -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[#d3e2f1] relative z-10">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[#dfe4ea] relative z-10">
     <div class="text-center max-w-3xl mx-auto mb-14">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fff3e8] border border-[#fd8d32]/20 text-[#fd8d32] text-xs font-semibold uppercase tracking-wider mb-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fef0eb] border border-[#f44527]/20 text-[#f44527] text-xs font-semibold uppercase tracking-wider mb-3">
         L'ENGAGEMENT ÀNFÀÀNÍ
       </div>
-      <h2 class="text-3xl sm:text-4xl font-black text-[#183d6d] tracking-tight">
-        Conçu pour les talents africains et globaux<span class="text-[#fd8d32]">.</span>
+      <h2 class="text-3xl sm:text-4xl font-black text-[#25282d] tracking-tight">
+        Conçu pour les talents africains et globaux<span class="text-[#f44527]">.</span>
       </h2>
-      <p class="text-sm sm:text-base text-[#666666] mt-3">
+      <p class="text-sm sm:text-base text-[#858891] mt-3">
         Comment notre moteur d'intelligence artificielle supprime les barrières géographiques et protège vos candidatures.
       </p>
     </div>
@@ -869,151 +836,151 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
       <!-- Item 1 -->
       <div class="flex flex-col items-start text-left">
-        <div class="w-12 h-12 rounded-xl bg-[#eff8ff] flex items-center justify-center text-[#183d6d] mb-4">
-          <svg class="w-7 h-7 text-[#183d6d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <div class="w-12 h-12 rounded-xl bg-[#f2f4f8] flex items-center justify-center text-[#25282d] mb-4">
+          <svg class="w-7 h-7 text-[#25282d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
         </div>
-        <h3 class="text-base font-bold text-[#183d6d] mb-1.5">Audit Anti-Scam 6 Points</h3>
-        <p class="text-xs text-[#666666] leading-relaxed">
+        <h3 class="text-base font-bold text-[#25282d] mb-1.5">Audit Anti-Scam 6 Points</h3>
+        <p class="text-xs text-[#858891] leading-relaxed">
           Chaque annonce est contrôlée : lien officiel de l'émetteur, réputation on-chain, solvabilité et absence totale de frais préalables.
         </p>
       </div>
 
       <!-- Item 2 -->
       <div class="flex flex-col items-start text-left">
-        <div class="w-12 h-12 rounded-xl bg-[#eff8ff] flex items-center justify-center text-[#183d6d] mb-4">
-          <svg class="w-7 h-7 text-[#183d6d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div class="w-12 h-12 rounded-xl bg-[#f2f4f8] flex items-center justify-center text-[#25282d] mb-4">
+          <svg class="w-7 h-7 text-[#25282d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
-        <h3 class="text-base font-bold text-[#183d6d] mb-1.5">Paiement en Stablecoins</h3>
-        <p class="text-xs text-[#666666] leading-relaxed">
+        <h3 class="text-base font-bold text-[#25282d] mb-1.5">Paiement en Stablecoins</h3>
+        <p class="text-xs text-[#858891] leading-relaxed">
           Rémunérations libellées en USDC/USDT ou devises fortes, convertibles directement sans blocage bancaire international.
         </p>
       </div>
 
       <!-- Item 3 -->
       <div class="flex flex-col items-start text-left">
-        <div class="w-12 h-12 rounded-xl bg-[#eff8ff] flex items-center justify-center text-[#183d6d] mb-4">
-          <svg class="w-7 h-7 text-[#183d6d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <div class="w-12 h-12 rounded-xl bg-[#f2f4f8] flex items-center justify-center text-[#25282d] mb-4">
+          <svg class="w-7 h-7 text-[#25282d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
         </div>
-        <h3 class="text-base font-bold text-[#183d6d] mb-1.5">Accélérateur de Pitch IA</h3>
-        <p class="text-xs text-[#666666] leading-relaxed">
+        <h3 class="text-base font-bold text-[#25282d] mb-1.5">Accélérateur de Pitch IA</h3>
+        <p class="text-xs text-[#858891] leading-relaxed">
           Générez instantanément des lettres de motivation sur-mesure et des messages DM impactants pour maximiser votre taux de réponse.
         </p>
       </div>
 
       <!-- Item 4 -->
       <div class="flex flex-col items-start text-left">
-        <div class="w-12 h-12 rounded-xl bg-[#eff8ff] flex items-center justify-center text-[#183d6d] mb-4">
-          <svg class="w-7 h-7 text-[#183d6d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div class="w-12 h-12 rounded-xl bg-[#f2f4f8] flex items-center justify-center text-[#25282d] mb-4">
+          <svg class="w-7 h-7 text-[#25282d]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
-        <h3 class="text-base font-bold text-[#183d6d] mb-1.5">Éligibilité Togo & Afrique</h3>
-        <p class="text-xs text-[#666666] leading-relaxed">
+        <h3 class="text-base font-bold text-[#25282d] mb-1.5">Éligibilité Togo & Afrique</h3>
+        <p class="text-xs text-[#858891] leading-relaxed">
           Chaque opportunité est validée comme réellement accessible depuis l'Afrique francophone, sans restriction bloquante.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- SECTION FAQ (BUNNY.NET SPEC: White card surfaces, Hairline borders, #222325 text) -->
+  <!-- SECTION FAQ (MOLEDAO SPEC: White card surfaces, Hairline borders, #222325 text) -->
   <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 relative z-10">
     <div class="text-center mb-10">
-      <span class="text-xs font-mono uppercase tracking-wider text-[#fd8d32] font-bold">F.A.Q</span>
-      <h2 class="text-2xl sm:text-3xl font-black text-[#183d6d] mt-1 tracking-tight">Questions fréquentes<span class="text-[#fd8d32]">.</span></h2>
+      <span class="text-xs font-mono uppercase tracking-wider text-[#f44527] font-bold">F.A.Q</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-[#25282d] mt-1 tracking-tight">Questions fréquentes<span class="text-[#f44527]">.</span></h2>
     </div>
 
     <div class="space-y-3.5">
-      <details class="faq-item card-bunny-capability p-5">
-        <summary class="text-sm font-bold text-[#183d6d] cursor-pointer flex items-center justify-between">
+      <details class="faq-item moledao-card p-5">
+        <summary class="text-sm font-bold text-[#25282d] cursor-pointer flex items-center justify-between">
           <span>Le service ÀNFÀÀNÍ est-il gratuit pour les talents ?</span>
-          <svg class="w-4 h-4 text-[#fd8d32] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          <svg class="w-4 h-4 text-[#f44527] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </summary>
-        <p class="mt-3 text-xs sm:text-sm text-[#666666] leading-relaxed pt-3 border-t border-[#d3e2f1]">
+        <p class="mt-3 text-xs sm:text-sm text-[#858891] leading-relaxed pt-3 border-t border-[#dfe4ea]">
           Oui, la consultation de toutes les opportunités et l'abonnement aux alertes matinales sont 100% gratuits. Aucune annonce référencée sur ÀNFÀÀNÍ ne vous demandera de payer pour candidater.
         </p>
       </details>
 
-      <details class="faq-item card-bunny-capability p-5">
-        <summary class="text-sm font-bold text-[#183d6d] cursor-pointer flex items-center justify-between">
+      <details class="faq-item moledao-card p-5">
+        <summary class="text-sm font-bold text-[#25282d] cursor-pointer flex items-center justify-between">
           <span>À quelle heure et sur quel canal reçois-je les alertes ?</span>
-          <svg class="w-4 h-4 text-[#fd8d32] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          <svg class="w-4 h-4 text-[#f44527] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </summary>
-        <p class="mt-3 text-xs sm:text-sm text-[#666666] leading-relaxed pt-3 border-t border-[#d3e2f1]">
+        <p class="mt-3 text-xs sm:text-sm text-[#858891] leading-relaxed pt-3 border-t border-[#dfe4ea]">
           L'agent IA effectue sa veille et son filtrage nocturne, puis distribue votre sélection personnalisée chaque matin à 8h GMT sur Telegram et par email.
         </p>
       </details>
 
-      <details class="faq-item card-bunny-capability p-5">
-        <summary class="text-sm font-bold text-[#183d6d] cursor-pointer flex items-center justify-between">
+      <details class="faq-item moledao-card p-5">
+        <summary class="text-sm font-bold text-[#25282d] cursor-pointer flex items-center justify-between">
           <span>Comment fonctionne le générateur de Pitch IA ?</span>
-          <svg class="w-4 h-4 text-[#fd8d32] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          <svg class="w-4 h-4 text-[#f44527] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </summary>
-        <p class="mt-3 text-xs sm:text-sm text-[#666666] leading-relaxed pt-3 border-t border-[#d3e2f1]">
+        <p class="mt-3 text-xs sm:text-sm text-[#858891] leading-relaxed pt-3 border-t border-[#dfe4ea]">
           En cliquant sur "Pitch IA" sur n'importe quelle offre, l'outil prépare automatiquement un message direct pour les recruteurs (Telegram, LinkedIn, X), une lettre de motivation complète et un pitch d'entretien oral de 30 secondes en français ou en anglais.
         </p>
       </details>
 
-      <details class="faq-item card-bunny-capability p-5">
-        <summary class="text-sm font-bold text-[#183d6d] cursor-pointer flex items-center justify-between">
+      <details class="faq-item moledao-card p-5">
+        <summary class="text-sm font-bold text-[#25282d] cursor-pointer flex items-center justify-between">
           <span>Comment puis-je proposer une opportunité ou me désinscrire ?</span>
-          <svg class="w-4 h-4 text-[#fd8d32] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          <svg class="w-4 h-4 text-[#f44527] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </summary>
-        <p class="mt-3 text-xs sm:text-sm text-[#666666] leading-relaxed pt-3 border-t border-[#d3e2f1]">
-          Il vous suffit de nous envoyer un message via notre <a href="contact.html" class="text-[#fd8d32] underline font-semibold">page de contact</a> en précisant votre identifiant.
+        <p class="mt-3 text-xs sm:text-sm text-[#858891] leading-relaxed pt-3 border-t border-[#dfe4ea]">
+          Il vous suffit de nous envoyer un message via notre <a href="contact.html" class="text-[#f44527] underline font-semibold">page de contact</a> en précisant votre identifiant.
         </p>
       </details>
     </div>
   </section>
 
-  <!-- MODAL D'INSCRIPTION AUX ALERTES (BUNNY.NET SPEC: White Card, Carbon Button) -->
-  <div id="modal-signup" class="fixed inset-0 bg-[#051e38]/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" style="display: none;">
-    <div class="card-bunny-capability max-w-md w-full p-6 sm:p-7 relative shadow-2xl bg-white border border-[#d3e2f1]">
-      <button onclick="closeModal()" class="absolute top-4 right-4 text-[#666666] hover:text-[#183d6d] p-1">
+  <!-- MODAL D'INSCRIPTION AUX ALERTES (MOLEDAO SPEC: White Card, Carbon Button) -->
+  <div id="modal-signup" class="fixed inset-0 bg-[#25282d]/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4" style="display: none;">
+    <div class="moledao-card max-w-md w-full p-6 sm:p-7 relative shadow-2xl bg-white border border-[#dfe4ea]">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-[#858891] hover:text-[#25282d] p-1">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
       <div class="text-center mb-5">
-        <div class="w-12 h-12 rounded-xl bg-[#fff3e8] border border-[#fd8d32]/30 flex items-center justify-center text-base font-black text-[#fd8d32] mx-auto mb-2.5">
+        <div class="w-12 h-12 rounded-xl bg-[#fef0eb] border border-[#f44527]/30 flex items-center justify-center text-base font-black text-[#f44527] mx-auto mb-2.5">
           ÀN
         </div>
-        <h3 class="text-lg sm:text-xl font-black text-[#183d6d]">Activez vos alertes matinales</h3>
-        <p class="text-xs text-[#666666] mt-1">
+        <h3 class="text-lg sm:text-xl font-black text-[#25282d]">Activez vos alertes matinales</h3>
+        <p class="text-xs text-[#858891] mt-1">
           L'agent IA filtrera chaque matin à 8h GMT les offres qui correspondent exactement à votre profil.
         </p>
       </div>
 
       <!-- Activation directe Telegram Bot -->
-      <div class="mb-4 p-3.5 rounded-xl bg-[#eff8ff] border border-[#d3e2f1] flex items-center justify-between gap-3">
+      <div class="mb-4 p-3.5 rounded-xl bg-[#f2f4f8] border border-[#dfe4ea] flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg bg-[#0088cc] flex items-center justify-center text-white flex-shrink-0">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
           </div>
           <div>
-            <div class="text-xs font-bold text-[#183d6d]">Bot Telegram Officiel</div>
-            <div class="text-[10px] text-[#666666]">Cliquez pour faire <span class="text-[#183d6d] font-mono font-bold">/start</span></div>
+            <div class="text-xs font-bold text-[#25282d]">Bot Telegram Officiel</div>
+            <div class="text-[10px] text-[#858891]">Cliquez pour faire <span class="text-[#25282d] font-mono font-bold">/start</span></div>
           </div>
         </div>
-        <a href="https://t.me/ourson_hunter_alerts_bot" target="_blank" rel="noopener noreferrer" class="btn-coral-launch text-xs py-1.5 px-3">
+        <a href="https://t.me/ourson_hunter_alerts_bot" target="_blank" rel="noopener noreferrer" class="btn-moledao-nav text-xs py-1.5 px-3">
           Ouvrir le bot
         </a>
       </div>
 
       <form onsubmit="handleSignup(event)" class="space-y-3 text-xs">
         <div>
-          <label class="block text-[#183d6d] mb-1 font-semibold">Nom complet</label>
-          <input type="text" id="reg-name" required placeholder="Ex: Koffi Mensah" class="input-bunny w-full">
+          <label class="block text-[#25282d] mb-1 font-semibold">Nom complet</label>
+          <input type="text" id="reg-name" required placeholder="Ex: Koffi Mensah" class="input-moledao w-full">
         </div>
 
         <div>
-          <label class="block text-[#183d6d] mb-1 font-semibold flex items-center justify-between">
+          <label class="block text-[#25282d] mb-1 font-semibold flex items-center justify-between">
             <span>Canal d'alerte</span>
-            <span class="text-[10px] text-[#666666]">Email ou @pseudo Telegram</span>
+            <span class="text-[10px] text-[#858891]">Email ou @pseudo Telegram</span>
           </label>
-          <input type="text" id="reg-contact" required placeholder="ton@email.com ou @ton_pseudo" class="input-bunny w-full">
+          <input type="text" id="reg-contact" required placeholder="ton@email.com ou @ton_pseudo" class="input-moledao w-full">
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[#183d6d] mb-1 font-semibold">Votre Profil</label>
-            <select id="reg-category" class="input-bunny w-full">
+            <label class="block text-[#25282d] mb-1 font-semibold">Votre Profil</label>
+            <select id="reg-category" class="input-moledao w-full">
               <option value="Community">Community Lead</option>
               <option value="Ambassadeur">Ambassadeur / BD</option>
               <option value="Content">Contenu & Rédac</option>
@@ -1022,8 +989,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-[#183d6d] mb-1 font-semibold">Pays de résidence</label>
-            <select id="reg-country" class="input-bunny w-full">
+            <label class="block text-[#25282d] mb-1 font-semibold">Pays de résidence</label>
+            <select id="reg-country" class="input-moledao w-full">
               <option value="Togo">Togo</option>
               <option value="Bénin">Bénin</option>
               <option value="Côte d'Ivoire">Côte d'Ivoire</option>
@@ -1038,46 +1005,46 @@
           </div>
         </div>
 
-        <button type="submit" class="btn-coral-launch w-full mt-3 py-3 font-bold cursor-pointer">
+        <button type="submit" class="btn-moledao-nav w-full mt-3 py-3 font-bold cursor-pointer">
           Confirmer mon abonnement gratuit
         </button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL DU GÉNÉRATEUR DE PITCH IA (BUNNY.NET SPEC: White Card, Carbon & Green Accents) -->
-  <div id="modal-pitch" class="fixed inset-0 bg-[#051e38]/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="pitch-title">
-    <div class="card-bunny-capability max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative shadow-2xl bg-white border border-[#d3e2f1]">
-      <button onclick="closePitchModal()" aria-label="Fermer" class="absolute top-4 right-4 text-[#666666] hover:text-[#183d6d] p-1">
+  <!-- MODAL DU GÉNÉRATEUR DE PITCH IA (MOLEDAO SPEC: White Card, Carbon & Green Accents) -->
+  <div id="modal-pitch" class="fixed inset-0 bg-[#25282d]/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="pitch-title">
+    <div class="moledao-card max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative shadow-2xl bg-white border border-[#dfe4ea]">
+      <button onclick="closePitchModal()" aria-label="Fermer" class="absolute top-4 right-4 text-[#858891] hover:text-[#25282d] p-1">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
       <div class="flex items-center gap-3.5 mb-5">
-        <div class="w-11 h-11 rounded-xl bg-[#fff3e8] border border-[#fd8d32]/30 flex items-center justify-center text-[#fd8d32]">
+        <div class="w-11 h-11 rounded-xl bg-[#fef0eb] border border-[#f44527]/30 flex items-center justify-center text-[#f44527]">
           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
         </div>
         <div>
-          <h3 id="pitch-title" class="text-lg sm:text-xl font-black text-[#183d6d]">Générateur de Pitch & Cover Letter IA</h3>
-          <p class="text-xs text-[#666666]">Génère en 1 clic vos accroches sur-mesure pour maximiser vos entretiens.</p>
+          <h3 id="pitch-title" class="text-lg sm:text-xl font-black text-[#25282d]">Générateur de Pitch & Cover Letter IA</h3>
+          <p class="text-xs text-[#858891]">Génère en 1 clic vos accroches sur-mesure pour maximiser vos entretiens.</p>
         </div>
       </div>
 
-      <div class="space-y-3.5 bg-[#eff8ff] border border-[#d3e2f1] rounded-xl p-4 sm:p-5 text-xs">
+      <div class="space-y-3.5 bg-[#f2f4f8] border border-[#dfe4ea] rounded-xl p-4 sm:p-5 text-xs">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[#183d6d] mb-1 font-semibold">Offre ciblée</label>
-            <select id="pitch-job-select" onchange="generatePitches()" class="input-bunny w-full text-xs"></select>
+            <label class="block text-[#25282d] mb-1 font-semibold">Offre ciblée</label>
+            <select id="pitch-job-select" onchange="generatePitches()" class="input-moledao w-full text-xs"></select>
           </div>
           <div>
-            <label class="block text-[#183d6d] mb-1 font-semibold">Votre Nom & Prénom</label>
-            <input type="text" id="pitch-name" oninput="generatePitches()" placeholder="Ex: Tine Antonio Etche" class="input-bunny w-full text-xs">
+            <label class="block text-[#25282d] mb-1 font-semibold">Votre Nom & Prénom</label>
+            <input type="text" id="pitch-name" oninput="generatePitches()" placeholder="Ex: Tine Antonio Etche" class="input-moledao w-full text-xs">
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[#183d6d] mb-1 font-semibold">Spécialité mise en avant</label>
-            <select id="pitch-profile" onchange="generatePitches()" class="input-bunny w-full text-xs">
+            <label class="block text-[#25282d] mb-1 font-semibold">Spécialité mise en avant</label>
+            <select id="pitch-profile" onchange="generatePitches()" class="input-moledao w-full text-xs">
               <option value="community">Community Builder / Modérateur</option>
               <option value="ambassador">Ambassadeur / Business Developer</option>
               <option value="content">Créateur de Contenu & Recherche</option>
@@ -1086,8 +1053,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-[#183d6d] mb-1 font-semibold">Langue</label>
-            <select id="pitch-lang" onchange="generatePitches()" class="input-bunny w-full text-xs">
+            <label class="block text-[#25282d] mb-1 font-semibold">Langue</label>
+            <select id="pitch-lang" onchange="generatePitches()" class="input-moledao w-full text-xs">
               <option value="fr">Français (Marché Francophone)</option>
               <option value="en">Anglais (International / US / EU)</option>
             </select>
@@ -1098,105 +1065,127 @@
       <!-- ONGLETS DE SORTIE DU PITCH -->
       <div id="pitch-results" class="mt-5 space-y-4">
         <!-- V1 : DM direct -->
-        <div class="bg-white border border-[#d3e2f1] rounded-xl p-4 shadow-sm">
+        <div class="bg-white border border-[#dfe4ea] rounded-xl p-4 shadow-sm">
           <div class="flex justify-between items-center mb-2.5">
-            <span class="text-xs font-bold text-[#183d6d] flex items-center gap-1.5">
+            <span class="text-xs font-bold text-[#25282d] flex items-center gap-1.5">
               <span>Message Direct</span> (Telegram / LinkedIn / X)
             </span>
-            <button onclick="copyToClipboard('pitch-dm-text', this)" class="px-3 py-1 rounded-lg bg-[#eff8ff] hover:bg-[#e8e9eb] text-[#183d6d] text-xs font-semibold transition border border-[#d3e2f1] cursor-pointer">
+            <button onclick="copyToClipboard('pitch-dm-text', this)" class="px-3 py-1 rounded-lg bg-[#f2f4f8] hover:bg-[#e8e9eb] text-[#25282d] text-xs font-semibold transition border border-[#dfe4ea] cursor-pointer">
               Copier
             </button>
           </div>
-          <p id="pitch-dm-text" class="text-xs text-[#183d6d] whitespace-pre-line leading-relaxed font-mono bg-[#eff8ff] p-3.5 rounded-lg border border-[#d3e2f1]"></p>
+          <p id="pitch-dm-text" class="text-xs text-[#25282d] whitespace-pre-line leading-relaxed font-mono bg-[#f2f4f8] p-3.5 rounded-lg border border-[#dfe4ea]"></p>
         </div>
 
         <!-- V2 : Cover Letter -->
-        <div class="bg-white border border-[#d3e2f1] rounded-xl p-4 shadow-sm">
+        <div class="bg-white border border-[#dfe4ea] rounded-xl p-4 shadow-sm">
           <div class="flex justify-between items-center mb-2.5">
-            <span class="text-xs font-bold text-[#183d6d] flex items-center gap-1.5">
+            <span class="text-xs font-bold text-[#25282d] flex items-center gap-1.5">
               <span>Cover Letter Complète</span> (Formulaire / Email)
             </span>
-            <button onclick="copyToClipboard('pitch-cl-text', this)" class="px-3 py-1 rounded-lg bg-[#eff8ff] hover:bg-[#e8e9eb] text-[#183d6d] text-xs font-semibold transition border border-[#d3e2f1] cursor-pointer">
+            <button onclick="copyToClipboard('pitch-cl-text', this)" class="px-3 py-1 rounded-lg bg-[#f2f4f8] hover:bg-[#e8e9eb] text-[#25282d] text-xs font-semibold transition border border-[#dfe4ea] cursor-pointer">
               Copier
             </button>
           </div>
-          <p id="pitch-cl-text" class="text-xs text-[#183d6d] whitespace-pre-line leading-relaxed font-mono bg-[#eff8ff] p-3.5 rounded-lg border border-[#d3e2f1] max-h-48 overflow-y-auto"></p>
+          <p id="pitch-cl-text" class="text-xs text-[#25282d] whitespace-pre-line leading-relaxed font-mono bg-[#f2f4f8] p-3.5 rounded-lg border border-[#dfe4ea] max-h-48 overflow-y-auto"></p>
         </div>
 
         <!-- V3 : Pitch oral 30s -->
-        <div class="bg-white border border-[#d3e2f1] rounded-xl p-4 shadow-sm">
+        <div class="bg-white border border-[#dfe4ea] rounded-xl p-4 shadow-sm">
           <div class="flex justify-between items-center mb-2.5">
-            <span class="text-xs font-bold text-[#fd8d32] flex items-center gap-1.5">
+            <span class="text-xs font-bold text-[#f44527] flex items-center gap-1.5">
               <span>Elevator Pitch Oral</span> (Entretien 30 secondes)
             </span>
-            <button onclick="copyToClipboard('pitch-oral-text', this)" class="px-3 py-1 rounded-lg bg-[#eff8ff] hover:bg-[#e8e9eb] text-[#183d6d] text-xs font-semibold transition border border-[#d3e2f1] cursor-pointer">
+            <button onclick="copyToClipboard('pitch-oral-text', this)" class="px-3 py-1 rounded-lg bg-[#f2f4f8] hover:bg-[#e8e9eb] text-[#25282d] text-xs font-semibold transition border border-[#dfe4ea] cursor-pointer">
               Copier
             </button>
           </div>
-          <p id="pitch-oral-text" class="text-xs text-[#183d6d] whitespace-pre-line leading-relaxed font-mono bg-[#eff8ff] p-3.5 rounded-lg border border-[#d3e2f1]"></p>
+          <p id="pitch-oral-text" class="text-xs text-[#25282d] whitespace-pre-line leading-relaxed font-mono bg-[#f2f4f8] p-3.5 rounded-lg border border-[#dfe4ea]"></p>
         </div>
       </div>
     </div>
   </div>
 
   <!-- MODAL D'INFORMATIONS LÉGALES & CONFIDENTIALITÉ -->
-  <div id="modal-info" class="fixed inset-0 bg-[#051e38]/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="info-title">
-    <div class="card-bunny-capability max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-7 relative shadow-2xl bg-white border border-[#d3e2f1]">
-      <button onclick="closeInfo()" aria-label="Fermer" class="absolute top-4 right-4 text-[#666666] hover:text-[#183d6d] p-1">
+  <div id="modal-info" class="fixed inset-0 bg-[#25282d]/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="moledao-card max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-7 relative shadow-2xl bg-white border border-[#dfe4ea]">
+      <button onclick="closeInfo()" aria-label="Fermer" class="absolute top-4 right-4 text-[#858891] hover:text-[#25282d] p-1">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
-      <h3 id="info-title" class="text-xl font-black text-[#183d6d] mb-4 pr-8"></h3>
-      <div id="info-body" class="space-y-3.5 text-xs sm:text-sm text-[#183d6d] leading-relaxed"></div>
+      <h3 id="info-title" class="text-xl font-black text-[#25282d] mb-4 pr-8"></h3>
+      <div id="info-body" class="space-y-3.5 text-xs sm:text-sm text-[#25282d] leading-relaxed"></div>
     </div>
   </div>
 
-  <!-- FOOTER OFFICIEL (BUNNY.NET SPEC: White Paper canvas, Hairline #dadbdd border, #62646a text) -->
-  <footer class="border-t border-[#d3e2f1] mt-16 relative z-10 bg-[#eff8ff]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 text-xs">
-        
-        <!-- Brand Info -->
-        <div class="md:col-span-2">
-          <div class="flex items-center gap-3 mb-3">
-            <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-9 w-9 object-contain rounded-xl shadow-sm">
-            <div class="flex items-center">
-              <span class="text-lg font-black text-[#183d6d]">ÀNFÀÀNÍ</span>
-              <span class="text-lg font-black text-[#fd8d32] leading-none">.</span>
-            </div>
+  <!-- FOOTER OFFICIEL (MOLEDAO STYLE: #fafafa surface, #bcc1cb top border, #5f636b links) -->
+  <footer class="border-t border-[#bcc1cb] mt-16 relative z-10 bg-[#fafafa] pt-14 pb-8">
+    <div class="max-w-[1248px] mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row justify-between gap-10 mb-12">
+
+        <!-- Brand & Socials -->
+        <div class="max-w-[340px]">
+          <div class="flex items-center gap-2.5 mb-3">
+            <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-8 w-8 object-contain">
+            <span class="text-xl font-bold text-[#25282d]">ÀNFÀÀNÍ<span class="text-[#f44527]">.</span></span>
           </div>
-          <p class="text-[#fd8d32] font-semibold mb-2 text-xs">Open the door to opportunity.</p>
-          <p class="text-[#666666] leading-relaxed max-w-md">
-            Plateforme souveraine de veille d'opportunités Web3 & Remote initiée par Tine Antonio Etche (Lomé, Togo). Conçue pour propulser l'excellence des talents d'Afrique francophone sur la scène technologique mondiale.
+          <p class="text-sm text-[#5f636b] leading-relaxed">
+            Plateforme souveraine de veille d'opportunités Web3 & Remote initiée par Tine Antonio Etche (Lomé, Togo) pour les talents d'Afrique francophone et du monde.
           </p>
+          <div class="flex items-center gap-3 mt-5">
+            <a href="https://t.me/ourson_hunter_alerts_bot" target="_blank" rel="noopener noreferrer" aria-label="Telegram Bot" class="w-10 h-10 rounded-full bg-white border border-[#dfe4ea] shadow-[0_3px_10px_rgba(0,0,0,0.08)] flex items-center justify-center text-[#25282d] hover:text-[#f44527] hover:border-[#f44527] transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            </a>
+            <a href="contact.html" aria-label="Email Support" class="w-10 h-10 rounded-full bg-white border border-[#dfe4ea] shadow-[0_3px_10px_rgba(0,0,0,0.08)] flex items-center justify-center text-[#25282d] hover:text-[#f44527] hover:border-[#f44527] transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </a>
+            <a href="https://etche-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio Fondateur" class="w-10 h-10 rounded-full bg-white border border-[#dfe4ea] shadow-[0_3px_10px_rgba(0,0,0,0.08)] flex items-center justify-center text-[#25282d] hover:text-[#f44527] hover:border-[#f44527] transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+            </a>
+          </div>
         </div>
 
-        <!-- Navigation -->
-        <div>
-          <h4 class="font-bold text-[#183d6d] mb-3 uppercase tracking-wider text-[11px] font-mono">Navigation</h4>
-          <ul class="space-y-2 text-[#666666]">
-            <li><a href="#offres" class="hover:text-[#fd8d32] transition">Offres Ouvertes</a></li>
-            <li><a href="evenements.html" class="hover:text-[#fd8d32] transition">Agenda Événements</a></li>
-            <li><a href="javascript:void(0)" onclick="openPitchModal()" class="hover:text-[#fd8d32] transition">Pitch & Cover Letter IA</a></li>
-            <li><a href="#faq" class="hover:text-[#fd8d32] transition">Questions fréquentes</a></li>
-            <li><a href="admin.html" class="hover:text-[#fd8d32] transition">Console Administrateur</a></li>
-          </ul>
-        </div>
+        <!-- 3 Columns Navigation -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 lg:gap-14 text-sm">
+          <div>
+            <h4 class="font-bold text-[#25282d] text-base mb-2 tracking-wide">Opportunités</h4>
+            <div class="w-24 h-[1px] bg-[#dfe4ea] mb-4"></div>
+            <ul class="space-y-3 text-[#5f636b]">
+              <li><a href="#offres" class="hover:text-[#f44527] transition">Offres Ouvertes</a></li>
+              <li><a href="evenements.html" class="hover:text-[#f44527] transition">Événements Web3</a></li>
+              <li><a href="#cv-matcher-section" class="hover:text-[#f44527] transition">Scanner mon CV</a></li>
+            </ul>
+          </div>
 
-        <!-- Mentions & Contact -->
-        <div>
-          <h4 class="font-bold text-[#183d6d] mb-3 uppercase tracking-wider text-[11px] font-mono">Transparence</h4>
-          <ul class="space-y-2 text-[#666666]">
-            <li><a href="https://etche-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-[#fd8d32] transition">Profil de Tine Etche</a></li>
-            <li><a href="contact.html" class="hover:text-[#fd8d32] transition">Nous contacter</a></li>
-            <li><button type="button" onclick="openInfo('legal')" class="hover:text-[#fd8d32] transition">Mentions légales</button></li>
-            <li><button type="button" onclick="openInfo('privacy')" class="hover:text-[#fd8d32] transition">Politique de confidentialité</button></li>
-          </ul>
+          <div>
+            <h4 class="font-bold text-[#25282d] text-base mb-2 tracking-wide">Outils IA</h4>
+            <div class="w-24 h-[1px] bg-[#dfe4ea] mb-4"></div>
+            <ul class="space-y-3 text-[#5f636b]">
+              <li><a href="javascript:void(0)" onclick="openPitchModal()" class="hover:text-[#f44527] transition">Générateur Pitch IA</a></li>
+              <li><a href="javascript:void(0)" onclick="openModal()" class="hover:text-[#f44527] transition">Alertes 8h GMT</a></li>
+              <li><a href="#faq" class="hover:text-[#f44527] transition">Questions fréquentes</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-[#25282d] text-base mb-2 tracking-wide">À propos</h4>
+            <div class="w-24 h-[1px] bg-[#dfe4ea] mb-4"></div>
+            <ul class="space-y-3 text-[#5f636b]">
+              <li><a href="https://etche-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-[#f44527] transition">Tine Antonio Etche</a></li>
+              <li><a href="contact.html" class="hover:text-[#f44527] transition">Contact & Support</a></li>
+              <li><a href="admin.html" class="hover:text-[#f44527] transition">Console Admin</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <div class="pt-8 border-t border-[#d3e2f1] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#666666] font-mono">
-        <div>© 2026 ÀNFÀÀNÍ · Tous droits réservés · Lomé, Togo & Monde.</div>
-        <div>Ni conseil financier, ni garantie d'embauche. Vérifiez toujours la source officielle.</div>
+      <hr class="border-[#dfe4ea] mb-6">
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#5f636b]">
+        <div>©2026 ÀNFÀÀNÍ · Lomé, Togo & Monde · Ni conseil financier, ni garantie d'embauche.</div>
+        <div class="flex items-center gap-5 text-[#5a5f68]">
+          <button type="button" onclick="openInfo('legal')" class="underline hover:text-[#f44527] transition cursor-pointer">Mentions légales</button>
+          <button type="button" onclick="openInfo('privacy')" class="underline hover:text-[#f44527] transition cursor-pointer">Confidentialité</button>
+        </div>
       </div>
     </div>
   </footer>
@@ -4993,10 +4982,10 @@
       if (!container) return;
 
       const toast = document.createElement('div');
-      toast.className = 'toast-item pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border border-[#d3e2f1] bg-white text-[#183d6d] shadow-lg text-xs max-w-sm';
+      toast.className = 'toast-item pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border border-[#dfe4ea] bg-white text-[#25282d] shadow-lg text-xs max-w-sm';
       
       toast.innerHTML = `
-        <div class="w-6 h-6 rounded-lg bg-[#fff3e8] text-[#fd8d32] flex items-center justify-center flex-shrink-0 border border-[#fd8d32]/20">
+        <div class="w-6 h-6 rounded-lg bg-[#fef0eb] text-[#f44527] flex items-center justify-center flex-shrink-0 border border-[#f44527]/20">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
         </div>
         <span class="font-medium">${esc(message)}</span>
@@ -5376,21 +5365,21 @@
       e.preventDefault();
       e.stopPropagation();
       const dropzone = document.getElementById('cv-dropzone');
-      if (dropzone) dropzone.classList.add('border-[#fd8d32]', 'bg-[#051e38]');
+      if (dropzone) dropzone.classList.add('border-[#f44527]', 'bg-[#fef0eb]');
     }
 
     function handleDragLeave(e) {
       e.preventDefault();
       e.stopPropagation();
       const dropzone = document.getElementById('cv-dropzone');
-      if (dropzone) dropzone.classList.remove('border-[#fd8d32]', 'bg-[#051e38]');
+      if (dropzone) dropzone.classList.remove('border-[#f44527]', 'bg-[#fef0eb]');
     }
 
     async function handleDrop(e) {
       e.preventDefault();
       e.stopPropagation();
       const dropzone = document.getElementById('cv-dropzone');
-      if (dropzone) dropzone.classList.remove('border-[#fd8d32]', 'bg-[#051e38]');
+      if (dropzone) dropzone.classList.remove('border-[#f44527]', 'bg-[#fef0eb]');
       const files = e.dataTransfer && e.dataTransfer.files;
       if (files && files.length > 0) {
         await processCvFile(files[0]);
@@ -5500,10 +5489,10 @@
 
       if (skillsTags) {
         if (p.skills.length === 0) {
-          skillsTags.innerHTML = '<span class="text-[11px] text-[#666666] font-mono">Profil generaliste (pas de mots-cles specifiques identifies)</span>';
+          skillsTags.innerHTML = '<span class="text-[11px] text-[#858891] font-mono">Profil generaliste (pas de mots-cles specifiques identifies)</span>';
         } else {
           skillsTags.innerHTML = p.skills.map(skill => 
-            '<span class="px-2.5 py-1 rounded-lg bg-[#051e38] border border-[#404145] text-[11px] font-mono font-semibold text-[#fd8d32]">' +
+            '<span class="px-3 py-1 rounded-full bg-[#fef0eb] border border-[#f44527]/20 text-[11px] font-mono font-semibold text-[#fa3a1a]">' +
               esc(skill) +
             '</span>'
           ).join('');
@@ -5584,33 +5573,35 @@
 
     function filterCategory(cat, btn) {
       document.querySelectorAll('.profile-btn').forEach(b => {
-        b.classList.remove('active', 'panel-network-deep', 'text-white', 'border-[#004f1a]');
-        b.classList.add('bg-[#eff8ff]', 'border-[#d3e2f1]', 'text-[#183d6d]', 'hover:border-[#b0b2b5]', 'hover:bg-[#eff8ff]');
+        b.classList.remove('active', 'border-[#f44527]/30', 'bg-[#fef0eb]', 'text-[#fa3a1a]', 'font-semibold');
+        b.classList.add('border-[#dfe4ea]', 'bg-white', 'text-[#25282d]', 'font-medium');
         const icon = b.querySelector('svg');
         if (icon) {
-          icon.classList.remove('text-[#fd8d32]');
-          icon.classList.add('text-[#666666]');
+          icon.classList.remove('text-[#fa3a1a]');
+          icon.classList.add('text-[#858891]');
         }
         const badge = b.querySelector('span:last-child');
         if (badge) {
-          badge.classList.remove('text-[#fd8d32]');
-          badge.classList.add('text-[#666666]');
+          badge.classList.remove('text-[#fa3a1a]', 'opacity-90');
+          badge.classList.add('text-[#858891]');
         }
       });
       if (btn) {
-        btn.classList.remove('bg-[#eff8ff]', 'border-[#d3e2f1]', 'text-[#183d6d]', 'hover:border-[#b0b2b5]', 'hover:bg-[#eff8ff]');
-        btn.classList.add('active', 'panel-network-deep', 'text-white', 'border-[#004f1a]');
+        btn.classList.remove('border-[#dfe4ea]', 'bg-white', 'text-[#25282d]', 'font-medium');
+        btn.classList.add('active', 'border-[#f44527]/30', 'bg-[#fef0eb]', 'text-[#fa3a1a]', 'font-semibold');
         const icon = btn.querySelector('svg');
         if (icon) {
-          icon.classList.remove('text-[#666666]');
-          icon.classList.add('text-[#fd8d32]');
+          icon.classList.remove('text-[#858891]');
+          icon.classList.add('text-[#fa3a1a]');
         }
         const badge = btn.querySelector('span:last-child');
         if (badge) {
-          badge.classList.remove('text-[#666666]');
-          badge.classList.add('text-[#fd8d32]');
+          badge.classList.remove('text-[#858891]');
+          badge.classList.add('text-[#fa3a1a]', 'opacity-90');
         }
       }
+      const heroRole = document.getElementById('hero-role-select');
+      if (heroRole && heroRole.value !== cat) heroRole.value = cat;
       state.cat = cat;
       renderJobs();
     }
@@ -5648,16 +5639,16 @@
     function filterBySkillTag(tag) {
       state.quickTag = tag;
       document.querySelectorAll('.skill-pill').forEach(btn => {
-        btn.classList.remove('active', 'bg-[#fd8d32]', 'text-white');
-        btn.classList.add('bg-[#eff8ff]', 'text-[#183d6d]', 'border-[#d3e2f1]');
+        btn.classList.remove('active', 'bg-[#fef0eb]', 'text-[#fa3a1a]');
+        btn.classList.add('bg-white', 'text-[#5a5e66]', 'border', 'border-[#dfe4ea]');
       });
       const activeBtn = Array.from(document.querySelectorAll('.skill-pill')).find(b => {
         if (!tag) return b.id === 'pill-all';
         return b.textContent.trim().toLowerCase().includes(tag.toLowerCase());
       });
       if (activeBtn) {
-        activeBtn.classList.remove('bg-[#eff8ff]', 'text-[#183d6d]', 'border-[#d3e2f1]');
-        activeBtn.classList.add('active', 'bg-[#fd8d32]', 'text-white');
+        activeBtn.classList.remove('bg-white', 'text-[#5a5e66]', 'border', 'border-[#dfe4ea]');
+        activeBtn.classList.add('active', 'bg-[#fef0eb]', 'text-[#fa3a1a]');
       }
       updateActiveFilterUI();
       renderJobs();
@@ -5669,13 +5660,13 @@
       const dot = document.getElementById('cv-toggle-dot');
       if (btn && dot) {
         if (state.cvOnly) {
-          btn.classList.add('border-[#fd8d32]', 'text-[#fd8d32]', 'bg-[#fff3e8]');
-          btn.classList.remove('border-[#d3e2f1]', 'text-[#666666]', 'bg-[#eff8ff]');
-          dot.classList.replace('bg-[#95979d]', 'bg-[#fd8d32]');
+          btn.classList.add('border-[#f44527]/40', 'text-[#fa3a1a]', 'bg-[#fef0eb]');
+          btn.classList.remove('border-[#dfe4ea]', 'text-[#5a5e66]', 'bg-white');
+          dot.classList.replace('bg-[#95979d]', 'bg-[#f44527]');
         } else {
-          btn.classList.remove('border-[#fd8d32]', 'text-[#fd8d32]', 'bg-[#fff3e8]');
-          btn.classList.add('border-[#d3e2f1]', 'text-[#666666]', 'bg-[#eff8ff]');
-          dot.classList.replace('bg-[#fd8d32]', 'bg-[#95979d]');
+          btn.classList.remove('border-[#f44527]/40', 'text-[#fa3a1a]', 'bg-[#fef0eb]');
+          btn.classList.add('border-[#dfe4ea]', 'text-[#5a5e66]', 'bg-white');
+          dot.classList.replace('bg-[#f44527]', 'bg-[#95979d]');
         }
       }
       updateActiveFilterUI();
@@ -5711,9 +5702,9 @@
       const cvBtn = document.getElementById('btn-toggle-cv');
       const cvDot = document.getElementById('cv-toggle-dot');
       if (cvBtn && cvDot) {
-        cvBtn.classList.remove('border-[#fd8d32]', 'text-[#fd8d32]', 'bg-[#fff3e8]');
-        cvBtn.classList.add('border-[#d3e2f1]', 'text-[#666666]', 'bg-[#eff8ff]');
-        cvDot.classList.replace('bg-[#fd8d32]', 'bg-[#95979d]');
+        cvBtn.classList.remove('border-[#f44527]', 'text-[#f44527]', 'bg-[#fef0eb]');
+        cvBtn.classList.add('border-[#dfe4ea]', 'text-[#858891]', 'bg-[#f2f4f8]');
+        cvDot.classList.replace('bg-[#f44527]', 'bg-[#95979d]');
       }
 
       filterCategory('all', document.querySelector('[onclick*="filterCategory(\'all\'"]'));
@@ -5831,12 +5822,12 @@
 
       if (!list.length) {
         container.innerHTML = `
-          <div class="col-span-1 md:col-span-2 text-center py-16 card-bunny-capability">
-            <div class="w-12 h-12 rounded-xl bg-[#eff8ff] flex items-center justify-center text-[#666666] mx-auto mb-3">
+          <div class="col-span-full text-center py-16 moledao-card">
+            <div class="w-12 h-12 rounded-xl bg-[#f2f4f8] flex items-center justify-center text-[#858891] mx-auto mb-3">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             </div>
-            <h4 class="text-base font-bold text-[#183d6d] mb-1">Aucune offre ne correspond à cette recherche</h4>
-            <p class="text-xs text-[#666666] max-w-md mx-auto">
+            <h4 class="text-base font-bold text-[#25282d] mb-1">Aucune offre ne correspond à cette recherche</h4>
+            <p class="text-xs text-[#858891] max-w-md mx-auto">
               Essayez d'élargir vos filtres ou de sélectionner un autre profil pour explorer les opportunités 100% remote.
             </p>
           </div>`;
@@ -5846,89 +5837,77 @@
       container.innerHTML = list.map((job, idx) => {
         const isTargetMatch = (state.cat !== 'all' && job.category === state.cat);
         const initials = job.company.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-        
+
         return `
-        <article class="card-bunny-capability card-animate p-5 sm:p-6 flex flex-col justify-between group ${isTargetMatch ? 'border-[#fd8d32] ring-1 ring-[#fd8d32]/40' : ''}">
+        <article class="moledao-card card-animate p-6 flex flex-col justify-between group ${isTargetMatch ? 'ring-1 ring-[#f44527]/40' : ''}">
           <div>
-            <!-- En-tête de carte -->
-            <div class="flex items-start justify-between gap-3 mb-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-[#eff8ff] border border-[#d3e2f1] flex items-center justify-center font-bold text-xs text-[#183d6d] font-mono" style="border-left: 3px solid ${job.accent || '#fd8d32'};">
+            <!-- Top Row: Avatar + Company + Location + Score Pill -->
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-[#f2f4f8] border border-[#f2f4f8] flex items-center justify-center font-bold text-xs text-[#25282d] shrink-0">
                   ${esc(initials)}
                 </div>
-                <div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-xs font-bold text-[#183d6d]">${esc(job.company)}</span>
-                    <span class="text-[9px] text-[#fd8d32] font-bold bg-[#fff3e8] px-1.5 py-0.5 rounded border border-[#fd8d32]/30">Audit OK</span>
+                <div class="min-w-0">
+                  <div class="text-[15px] font-semibold text-[#25282d] group-hover:text-[#f44527] transition-colors truncate">
+                    ${esc(job.company)}
                   </div>
-                  <span class="text-[11px] text-[#666666] font-mono">${esc(job.category)}</span>
+                  <div class="flex items-center gap-1 text-xs text-[#858891] mt-0.5 truncate">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span class="truncate">${esc(job.eligibility)}</span>
+                  </div>
                 </div>
               </div>
 
               <!-- Score IA / Match CV -->
-              <div class="flex items-center gap-1.5">
+              <div class="shrink-0">
                 ${candidateProfile && job.customScore ? `
-                  <span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full border ${job.customScore >= 80 ? 'text-[#fd8d32] border-[#fd8d32]/40 bg-[#fff3e8]' : job.customScore >= 65 ? 'text-[#183d6d] border-[#d3e2f1] bg-[#eff8ff]' : 'text-[#666666] border-[#d3e2f1] bg-white'}">
-                    Match CV : ${job.customScore}%
+                  <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full ${job.customScore >= 80 ? 'text-[#fa3a1a] bg-[#fef0eb]' : 'text-[#25282d] bg-[#f2f4f8]'}">
+                    ${job.customScore}%
                   </span>
                 ` : `
-                  ${isTargetMatch ? `<span class="text-[10px] bg-[#fff3e8] text-[#fd8d32] px-2 py-0.5 rounded-full font-bold border border-[#fd8d32]/30">Ton profil</span>` : ''}
-                  <span class="text-[11px] font-mono font-bold text-[#fd8d32] bg-[#fff3e8] px-2.5 py-1 rounded-full border border-[#fd8d32]/20">
+                  <span class="text-[11px] font-mono font-semibold text-[#fa3a1a] bg-[#fef0eb] px-2.5 py-1 rounded-full">
                     ${esc(job.score)}/100
                   </span>
                 `}
               </div>
             </div>
 
-            <!-- Titre du poste -->
-            <h3 class="text-base font-bold text-[#183d6d] group-hover:text-[#fd8d32] transition-colors duration-200">
+            <!-- Middle: Job Title (20px semibold) & Description (14px #858891) -->
+            <h3 class="text-lg font-semibold text-[#25282d] group-hover:text-[#f44527] transition-colors leading-snug line-clamp-2">
               ${esc(job.title)}
             </h3>
 
-            <!-- Description -->
-            <p class="text-xs text-[#666666] mt-2 leading-relaxed">
+            <p class="text-[13.5px] text-[#858891] mt-2 leading-relaxed line-clamp-2">
               ${esc(job.desc)}
             </p>
 
             ${candidateProfile && job.matchedSkills && job.matchedSkills.length > 0 ? `
-              <div class="mt-2.5 px-3 py-1.5 rounded-lg bg-[#fff3e8] border border-[#fd8d32]/20 flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#fd8d32] flex-shrink-0"></span>
-                <span class="text-[10px] font-mono text-[#183d6d]">
-                  <strong class="text-[#fd8d32] font-semibold">En adéquation :</strong> ${esc(job.matchedSkills.join(' · '))}
+              <div class="mt-3 px-3 py-1.5 rounded-lg bg-[#fef0eb] flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#f44527] shrink-0"></span>
+                <span class="text-[11px] text-[#25282d] truncate">
+                  <strong class="text-[#fa3a1a] font-semibold">Match :</strong> ${esc(job.matchedSkills.join(' · '))}
                 </span>
               </div>
             ` : ''}
-
-            <!-- Tags techniques -->
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-2">
-              <span class="text-[10px] font-mono text-[#183d6d] bg-[#eff8ff] px-2.5 py-0.5 rounded-md border border-[#d3e2f1]">
-                ${esc(job.type)}
-              </span>
-              <span class="text-[10px] font-mono text-[#183d6d] bg-[#eff8ff] px-2.5 py-0.5 rounded-md border border-[#d3e2f1]">
-                ${esc(job.eligibility)}
-              </span>
-              ${job.checked ? `<span class="text-[10px] font-mono text-[#666666] bg-[#eff8ff] px-2 py-0.5 rounded-md">Vérifié ${esc(fmtDate(job.checked))}</span>` : ''}
-            </div>
           </div>
 
-          <!-- Rémunération & Actions (Fiverr Buttons: Carbon Filled & Ghost Link) -->
-          <div class="mt-5 pt-3.5 border-t border-[#d3e2f1] flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[10px] text-[#666666] uppercase font-mono font-semibold">Rémunération</div>
-              <div class="text-xs sm:text-sm font-black text-[#183d6d] font-mono tracking-tight">
-                ${esc(job.salary)}
-              </div>
+          <!-- Bottom Row: Dot-separated metadata (Moledao style) + Actions -->
+          <div class="mt-5 pt-4 border-t border-[#f2f4f8] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-[11px] font-medium text-[#858891] min-w-0 truncate">
+              <span class="truncate">${esc(job.type)}</span>
+              <span class="w-0.5 h-0.5 rounded-full bg-[#bcc1cb] shrink-0"></span>
+              <span class="text-[#25282d] font-semibold truncate">${esc(job.salary)}</span>
             </div>
 
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="openPitchModal('${esc(job.id)}')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#eff8ff] text-[#183d6d] border border-[#d3e2f1] text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="Générer un pitch et une lettre de motivation">
-                <svg class="w-3.5 h-3.5 text-[#fd8d32]" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
-                <span>Pitch IA</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openPitchModal('${esc(job.id)}')" class="px-2.5 py-1 rounded-full bg-[#f2f4f8] hover:bg-[#fef0eb] text-[#5a5e66] hover:text-[#fa3a1a] text-[11px] font-medium flex items-center gap-1 transition cursor-pointer" title="Générer un pitch IA">
+                <svg class="w-3 h-3 text-[#f44527]" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
+                <span>Pitch</span>
               </button>
 
-              <a href="${esc(job.url)}" target="_blank" rel="noopener noreferrer" class="btn-coral-launch text-xs py-1.5 px-3.5 font-bold flex items-center gap-1">
+              <a href="${esc(job.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-[#f44527] hover:translate-x-0.5 transition-transform">
                 <span>Postuler</span>
-                <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
               </a>
             </div>
           </div>
@@ -6055,18 +6034,18 @@
       legal: {
         title: 'Mentions Légales',
         html: `
-          <p><strong class="text-white">Éditeur de la plateforme.</strong> ÀNFÀÀNÍ, initiative technologique fondée par Tine Antonio Etche, consultant blockchain et bâtisseur de communauté, Lomé (Togo).</p>
-          <p><strong class="text-white">Contact & Support.</strong> Par email : <a class="text-amber-400 underline font-semibold" href="mailto:oursonhunter.alerts@gmail.com">oursonhunter.alerts@gmail.com</a>.</p>
-          <p><strong class="text-white">Nature du service.</strong> ÀNFÀÀNÍ est un agrégateur et moteur d'intelligence artificielle référençant des offres d'emploi, bourses et programmes d'ambassadeurs publiés par des organisations tierces. La plateforme n'est pas l'employeur direct et ne garantit pas l'issue des processus de recrutement.</p>
-          <p><strong class="text-white">Transparence financière.</strong> Les informations partagées ne constituent en aucun cas des conseils en investissement. Les rémunérations sont données à titre indicatif selon les grilles publiques des émetteurs.</p>
-          <p><strong class="text-white">Sécurité des utilisateurs.</strong> Ne partagez jamais vos clés privées, seed phrases ou mots de passe. Aucun recruteur légitime ne sollicite de caution financière pour postuler.</p>`
+          <p><strong class="text-[#25282d]">Éditeur de la plateforme.</strong> ÀNFÀÀNÍ, initiative technologique fondée par Tine Antonio Etche, consultant blockchain et bâtisseur de communauté, Lomé (Togo).</p>
+          <p><strong class="text-[#25282d]">Contact & Support.</strong> Par email : <a class="text-[#f44527] underline font-semibold" href="mailto:oursonhunter.alerts@gmail.com">oursonhunter.alerts@gmail.com</a>.</p>
+          <p><strong class="text-[#25282d]">Nature du service.</strong> ÀNFÀÀNÍ est un agrégateur et moteur d'intelligence artificielle référençant des offres d'emploi, bourses et programmes d'ambassadeurs publiés par des organisations tierces. La plateforme n'est pas l'employeur direct et ne garantit pas l'issue des processus de recrutement.</p>
+          <p><strong class="text-[#25282d]">Transparence financière.</strong> Les informations partagées ne constituent en aucun cas des conseils en investissement. Les rémunérations sont données à titre indicatif selon les grilles publiques des émetteurs.</p>
+          <p><strong class="text-[#25282d]">Sécurité des utilisateurs.</strong> Ne partagez jamais vos clés privées, seed phrases ou mots de passe. Aucun recruteur légitime ne sollicite de caution financière pour postuler.</p>`
       },
       privacy: {
         title: 'Politique de Confidentialité',
         html: `
-          <p><strong class="text-white">Données personnelles collectées.</strong> Les seules données collectées lors de votre inscription sont votre nom complet, votre identifiant de contact (email ou Telegram), votre métier cible et votre pays de résidence.</p>
-          <p><strong class="text-white">Finalité unique.</strong> Personnaliser vos alertes d'offres matinales. Vos données ne sont ni vendues, ni cédées à des courtiers en données publicitaires.</p>
-          <p><strong class="text-white">Désinscription immédiate.</strong> Vous pouvez demander la suppression intégrale de vos informations à tout moment via la page de contact.</p>`
+          <p><strong class="text-[#25282d]">Données personnelles collectées.</strong> Les seules données collectées lors de votre inscription sont votre nom complet, votre identifiant de contact (email ou Telegram), votre métier cible et votre pays de résidence.</p>
+          <p><strong class="text-[#25282d]">Finalité unique.</strong> Personnaliser vos alertes d'offres matinales. Vos données ne sont ni vendues, ni cédées à des courtiers en données publicitaires.</p>
+          <p><strong class="text-[#25282d]">Désinscription immédiate.</strong> Vous pouvez demander la suppression intégrale de vos informations à tout moment via la page de contact.</p>`
       }
     };
 
@@ -6181,11 +6160,40 @@
       scrollToJobs();
     }
 
+    function filterByHeroRole(cat) {
+      const btn = document.querySelector(`[onclick*="filterCategory('${cat}'"]`);
+      if (btn) filterCategory(cat, btn);
+      else { state.cat = cat; renderJobs(); }
+    }
+
+    function syncHeroContract(val) {
+      const el = document.getElementById('filter-contract');
+      if (el) el.value = val;
+      filterContract(val);
+    }
+
+    function syncHeroCountry(val) {
+      const el = document.getElementById('job-country');
+      if (el) el.value = val;
+      filterCountry(val);
+    }
+
+    function syncHeroSort(val) {
+      const el = document.getElementById('job-sort');
+      if (el) el.value = val;
+      state.sort = val;
+      renderJobs();
+    }
+
+    function scrollToAdvancedFilters() {
+      const target = document.getElementById('filters-advanced');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
     function updateDynamicMarquee() {
-      const track = document.getElementById('marquee-track-bunny');
+      const track = document.getElementById('marquee-track-moledao');
       if (!track) return;
 
-      // Extraire dynamiquement les postes réels et données actives
       const delJobs = new Set(JSON.parse(localStorage.getItem('ourson_deleted_jobs') || '[]'));
       const activeJobs = (window.JOBS_DATA || []).filter(j => !delJobs.has(j.id));
 
@@ -6194,34 +6202,39 @@
         items = activeJobs.map(j => ({
           title: (j.title || '').toUpperCase(),
           company: (j.company || '').toUpperCase(),
-          reward: (j.reward || j.rewardText || 'REMOTE').toUpperCase(),
-          score: j.score || 90
+          reward: (j.salary || j.reward || 'REMOTE').toUpperCase()
         }));
       } else {
         items = [
-          { title: 'SOLANA MVP GRANTS', company: 'SUPERTEAM', reward: '10K USDC', score: 91 },
-          { title: 'COMMUNITY LEAD', company: 'KRAKEN PRO', reward: '100% REMOTE', score: 92 },
-          { title: 'KOL & AMBASSADEUR', company: 'BYBIT', reward: 'STABLECOIN', score: 88 },
-          { title: 'SMART CONTRACT AUDIT', company: 'CODE4RENA', reward: 'BOUNTY USDC', score: 94 }
+          { title: 'SOLANA MVP GRANTS', company: 'SUPERTEAM', reward: '10K USDC' },
+          { title: 'COMMUNITY LEAD', company: 'KRAKEN PRO', reward: '100% REMOTE' },
+          { title: 'KOL & AMBASSADEUR', company: 'BYBIT', reward: 'STABLECOIN' },
+          { title: 'SMART CONTRACT AUDIT', company: 'CODE4RENA', reward: 'BOUNTY USDC' }
         ];
       }
 
-      // Générer les badges interactifs
       const itemHTML = items.map(it => `
-        <span class="inline-flex items-center gap-3 text-xs font-rubik tracking-wide text-[#183d6d] cursor-pointer hover:text-[#fd8d32] transition" onclick="filterByQuickTag('${it.company}')">
-          <span class="font-bold text-[#051e38]">${it.company}</span>
-          <span class="text-[#666666] font-normal">${it.title}</span>
-          <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#fff3e8] text-[#fd8d32] border border-[#fd8d32]/30">${it.reward}</span>
-          <span class="text-[#8bb3da] font-black">·</span>
+        <span class="inline-flex items-center gap-2.5 text-xs tracking-wide text-[#5a5e66] cursor-pointer hover:text-[#f44527] transition" onclick="filterByQuickTag('${it.company}')">
+          <span class="font-semibold text-[#25282d]">${it.company}</span>
+          <span class="text-[#858891] font-normal">${it.title}</span>
+          <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#fef0eb] text-[#fa3a1a]">${it.reward}</span>
+          <span class="text-[#bcc1cb]">·</span>
         </span>
       `).join('');
 
-      // Doubler pour assurer un défilement infini sans saut
       track.innerHTML = itemHTML + itemHTML;
     }
 
-    // Initialisation immédiate et mise à jour dynamique après chargement des données
     updateDynamicMarquee();
+
+    // Floating island navbar transition on scroll
+    const mainHeader = document.getElementById('main-header');
+    addEventListener('scroll', () => {
+      if (mainHeader) {
+        if (window.scrollY > 24) mainHeader.classList.add('is-floating');
+        else mainHeader.classList.remove('is-floating');
+      }
+    }, { passive: true });
 
     const bar = document.getElementById('progress-bar');
     addEventListener('scroll', () => {
@@ -6306,6 +6319,7 @@
               if (candidateProfile) calculateCvMatchScores();
               updateBadgeCounts();
               renderJobs();
+              updateDynamicMarquee();
             }
           }
         }

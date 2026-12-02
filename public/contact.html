@@ -10,168 +10,266 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   
-      <!-- Typographie bunny.net : Rubik (700 display, 400 body, 500 conversion) & JetBrains Mono -->
+        <!-- Typographie Moledao : Poppins (300-800) & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  
+
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  
+
   <style>
     :root {
-      --color-cloud-canvas: #e1f2ff;
-      --color-ice-surface: #eff8ff;
-      --color-white-surface: #ffffff;
-      --color-mist-divider: #d3e2f1;
-      --color-graphite: #666666;
-      --color-edge-navy: #183d6d;
-      --color-launch-bay: #051e38;
-      --color-network-deep: #022e57;
-      --color-signal-blue: #8bb3da;
-      --color-signal-orange: #fd8d32;
-      --color-coral-launch: #ff7a53;
-      --gradient-coral-launch: linear-gradient(180deg, #ff7a53, #ffa84a);
-      --font-rubik: 'Rubik', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --color-bg-page: #ffffff;
+      --color-bg-soft: #f2f4f8;
+      --color-bg-footer: #fafafa;
+      --color-text-primary: #25282d;
+      --color-text-secondary: #858891;
+      --color-text-nav: #5a5e66;
+      --color-text-footer: #5f636b;
+      --color-accent: #f44527;
+      --color-accent-active: #fa3a1a;
+      --color-accent-soft: #fef0eb;
+      --color-border: #dfe4ea;
+      --color-divider: #bcc1cb;
+      --gradient-cta-hero: linear-gradient(90deg, #fdae8f, #fb3b1a 77%);
+      --gradient-cta-nav: linear-gradient(135deg, #FF9B7D 0%, #FF3B22 100%);
+      --font-poppins: 'Poppins', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --shadow-xl: rgba(0, 0, 0, 0.04) 0px 6px 40px 0px;
     }
+
     body {
-      font-family: var(--font-rubik);
-      background-color: var(--color-cloud-canvas);
-      color: var(--color-edge-navy);
+      font-family: var(--font-poppins);
+      background-color: var(--color-bg-page);
+      color: var(--color-text-primary);
+      -webkit-font-smoothing: antialiased;
     }
     .font-mono { font-family: var(--font-mono); }
-    
-    .bunny-nav {
-      background: rgba(5, 30, 56, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(139, 179, 218, 0.18);
-      color: #ffffff;
+
+    .moledao-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #f2f4f8;
     }
-    .btn-coral-launch {
-      background: var(--gradient-coral-launch);
-      color: #ffffff;
+    .moledao-header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (min-width: 1024px) {
+      .moledao-header-inner { padding: 0 40px; }
+    }
+    .moledao-header.is-floating {
+      top: 12px;
+      background: transparent;
+      backdrop-filter: none;
+      border-bottom-color: transparent;
+      padding: 0 16px;
+    }
+    .moledao-header.is-floating .moledao-header-inner {
+      max-width: 1248px;
+      height: 56px;
+      padding: 0 16px 0 22px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 25px rgba(38, 41, 46, 0.12);
+      border: 1px solid rgba(223, 228, 234, 0.9);
+    }
+
+    .mp-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-text-nav);
+      transition: all 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .mp-nav-pill:hover {
+      background-color: #f5f6f8;
+      color: var(--color-text-primary);
+    }
+    .mp-nav-pill.is-active {
+      background-color: var(--color-accent-soft);
+      color: var(--color-accent-active);
       font-weight: 500;
-      border-radius: 6px;
-      padding: 9px 18px;
+    }
+
+    .btn-moledao-nav {
+      background: var(--gradient-cta-nav);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13.5px;
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 9999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 14px rgba(255, 122, 83, 0.3);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(244, 69, 39, 0.22);
+      transition: all 0.2s ease;
       cursor: pointer;
       border: none;
       text-decoration: none;
     }
-    .btn-coral-launch:hover {
-      box-shadow: 0 6px 22px rgba(255, 122, 83, 0.45);
+    .btn-moledao-nav:hover {
       transform: translateY(-1px);
-      filter: brightness(1.05);
+      box-shadow: 0 10px 24px rgba(244, 69, 39, 0.30);
     }
-    .card-bunny-capability {
-      background-color: #ffffff;
-      border-radius: 10px;
-      border: 1px solid #d3e2f1;
-      box-shadow: var(--shadow-xl);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+
+    .btn-moledao-outline {
+      background: #ffffff;
+      color: #25282d;
+      border: 1px solid #dfe4ea;
+      font-weight: 600;
+      font-size: 13.5px;
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
     }
-    .card-bunny-capability:hover {
-      transform: translateY(-3px);
-      box-shadow: rgba(24, 61, 109, 0.1) 0px 12px 30px 0px;
-      border-color: #8bb3da;
+    .btn-moledao-outline:hover {
+      background: #fafbfc;
+      border-color: #c9d1dd;
     }
-    .panel-launch-bay {
-      background-color: #051e38;
-      border-radius: 20px;
+
+    .btn-moledao-hero {
+      background: var(--gradient-cta-hero);
       color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+      height: 46px;
+      padding: 0 32px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px -5px rgba(251, 59, 26, 0.35);
+      transition: all 0.22s ease;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
     }
-    .panel-network-deep {
-      background-color: #022e57;
-      border-radius: 10px;
-      color: #ffffff;
+    .btn-moledao-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -5px rgba(251, 59, 26, 0.45);
+      filter: brightness(1.03);
     }
-    .input-bunny {
+
+    .moledao-hero-bg {
+      background: radial-gradient(ellipse 75% 65% at 50% 32%, rgba(254, 240, 235, 0.72) 0%, rgba(242, 244, 248, 0.55) 48%, #ffffff 85%);
+    }
+
+    .moledao-card {
       background-color: #ffffff;
-      border: 1.5px solid #d3e2f1;
-      border-radius: 8px;
-      padding: 10px 16px;
-      color: #183d6d;
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 1px #dfe4ea;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .moledao-card:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 0 0 1px #cfd6df, 0 8px 24px rgba(188, 193, 203, 0.45);
+    }
+
+    .input-moledao {
+      background-color: #ffffff;
+      border: 1px solid #dfe4ea;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #25282d;
+      font-family: var(--font-poppins);
       transition: all 0.2s ease;
     }
-    .input-bunny:focus {
+    .input-moledao:focus {
       outline: none;
-      border-color: #183d6d;
-      box-shadow: 0 0 0 3px rgba(24, 61, 109, 0.12);
+      border-color: #f44527;
+      box-shadow: 0 0 0 3px rgba(244, 69, 39, 0.12);
     }
+
     #progress-bar, #scroll-bar {
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
-      background: var(--gradient-coral-launch);
+      height: 2.5px;
+      background: var(--gradient-cta-nav);
       z-index: 100;
       width: 0%;
       transition: width 0.1s;
     }
   </style>
 </head>
-<body class="bg-[#e1f2ff] text-[#183d6d] antialiased min-h-screen flex flex-col relative selection:bg-[#fd8d32] selection:text-white">
+<body class="bg-white text-[#25282d] antialiased min-h-screen flex flex-col relative selection:bg-[#f44527] selection:text-white">
   <div id="scroll-bar"></div>
 
   <!-- NAVBAR -->
-  <header class="bunny-nav sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
-      <a href="index.html" class="flex items-center gap-3.5 group">
-        <div class="brand-logo-soft"><img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-10 w-10 object-contain"></div>
-        <div class="flex flex-col">
-          <div class="flex items-center gap-2">
-            <span class="text-xl sm:text-2xl font-bold tracking-tight text-white">ÀNFÀÀNÍ<span class="text-[#fd8d32]">.</span></span>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#fd8d32] font-semibold">Support</span>
-          </div>
-          <span class="text-[9px] text-[#666666] font-semibold uppercase tracking-wider -mt-0.5 hidden sm:block">Open the door to opportunity</span>
-        </div>
+  <header id="main-header" class="moledao-header">
+    <div class="moledao-header-inner">
+      <a href="index.html" class="flex items-center gap-2.5 group shrink-0" aria-label="ÀNFÀÀNÍ Accueil">
+        <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-8 w-8 object-contain transition-transform duration-200 group-hover:scale-105">
+        <span class="text-xl font-bold tracking-tight text-[#25282d]">ÀNFÀÀNÍ<span class="text-[#f44527]">.</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-normal text-white">
-        <a href="index.html#offres" class="hover:text-[#fd8d32] transition">Offres</a>
-        <a href="evenements.html" class="hover:text-[#fd8d32] transition">Événements</a>
-        <a href="index.html#faq" class="hover:text-[#fd8d32] transition">FAQ</a>
-        <a href="contact.html" class="text-[#fd8d32] font-bold">Contact</a>
+      <nav class="hidden md:flex items-center gap-1.5">
+        <a href="index.html" class="mp-nav-pill"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg><span>Accueil</span></a>
+        <a href="index.html#offres" class="mp-nav-pill"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span>Offres</span></a>
+        <a href="evenements.html" class="mp-nav-pill"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span>Événements</span></a>
+        <a href="contact.html" class="mp-nav-pill is-active"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg><span>Support</span></a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="btn-coral-launch px-4 py-2 text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-          Retour à l'accueil
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="index.html" class="btn-moledao-nav">
+          <span>Explorer les offres</span>
         </a>
       </div>
     </div>
   </header>
 
   <!-- HERO SECTION -->
-  <div class="panel-launch-bay relative overflow-hidden pt-12 sm:pt-16 pb-14 border-b border-[#303236]">
+  <div class="moledao-hero-bg pt-12 sm:pt-16 pb-12 border-b border-[#f2f4f8]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#022e57] border border-[#fd8d32]/30 text-[#fd8d32] text-xs font-semibold tracking-wider uppercase mb-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#fef0eb] text-[#fa3a1a] text-xs font-medium mb-4">
         Canal de contact direct
       </div>
 
-      <h1 class="text-4xl sm:text-5xl font-light text-white tracking-tight leading-tight" style="font-weight: 300; letter-spacing: -0.04em;">
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#25282d] tracking-tight leading-[1.2]">
         Une question ?<br>
-        <span class="font-normal text-white">Nous sommes à votre écoute<span class="text-[#fd8d32]">.</span></span>
+        <span class="text-[#f44527]">Nous sommes à votre écoute.</span>
       </h1>
 
-      <p class="mt-4 text-sm sm:text-base text-[#dadbdd] max-w-xl mx-auto leading-relaxed">
+      <p class="mt-4 text-sm sm:text-base text-[#858891] max-w-xl mx-auto leading-relaxed">
         Désinscription de profil, signalement d'une annonce suspecte ou opportunité de partenariat : écrivez directement à notre équipe technique.
       </p>
 
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="mailto:oursonhunter.alerts@gmail.com" class="px-6 py-3 rounded-lg bg-[#eff8ff] text-[#183d6d] hover:bg-[#f5f5f5] text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm transition">
-          <svg class="w-4 h-4 text-[#fd8d32]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href="mailto:oursonhunter.alerts@gmail.com" class="btn-moledao-hero">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           <span>Écrire à oursonhunter.alerts@gmail.com</span>
         </a>
       </div>
@@ -181,24 +279,24 @@
   <!-- MOTIFS DE CONTACT -->
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-12 relative z-10 flex-1 w-full">
     <div class="mb-8">
-      <span class="text-xs font-mono uppercase tracking-wider text-[#fd8d32] font-bold">Sélectionnez votre motif</span>
-      <h2 class="text-2xl font-bold text-[#183d6d] mt-1">Pour quel motif souhaitez-vous nous écrire ?</h2>
+      <span class="text-xs font-mono uppercase tracking-wider text-[#f44527] font-bold">Sélectionnez votre motif</span>
+      <h2 class="text-2xl font-bold text-[#25282d] mt-1">Pour quel motif souhaitez-vous nous écrire ?</h2>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <!-- 1. Données personnelles -->
-      <article class="card-bunny-capability p-6 flex flex-col justify-between">
+      <article class="moledao-card p-6 flex flex-col justify-between">
         <div>
           <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </div>
-          <h3 class="font-bold text-base text-[#183d6d] mb-2">Désinscription & Données</h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
+          <h3 class="font-bold text-base text-[#25282d] mb-2">Désinscription & Données</h3>
+          <p class="text-xs text-[#858891] leading-relaxed">
             Indiquez l'identifiant renseigné lors de votre inscription (adresse email ou @pseudo Telegram) pour demander la suppression intégrale de vos informations de veille.
           </p>
         </div>
-        <div class="mt-6 pt-4 border-t border-[#d3e2f1]">
-          <a href="mailto:oursonhunter.alerts@gmail.com?subject=D%C3%A9sinscription%20ou%20donn%C3%A9es%20personnelles" class="text-xs font-bold text-[#fd8d32] hover:underline flex items-center gap-1.5 transition">
+        <div class="mt-6 pt-4 border-t border-[#dfe4ea]">
+          <a href="mailto:oursonhunter.alerts@gmail.com?subject=D%C3%A9sinscription%20ou%20donn%C3%A9es%20personnelles" class="text-xs font-bold text-[#f44527] hover:underline flex items-center gap-1.5 transition">
             <span>Demander la suppression</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
@@ -206,17 +304,17 @@
       </article>
 
       <!-- 2. Signalement Anti-Scam -->
-      <article class="card-bunny-capability p-6 flex flex-col justify-between">
+      <article class="moledao-card p-6 flex flex-col justify-between">
         <div>
           <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 mb-4">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
           </div>
-          <h3 class="font-bold text-base text-[#183d6d] mb-2">Signaler une Offre Suspecte</h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
+          <h3 class="font-bold text-base text-[#25282d] mb-2">Signaler une Offre Suspecte</h3>
+          <p class="text-xs text-[#858891] leading-relaxed">
             Une entreprise demande des frais préalables, une signature de wallet suspecte ou ne répond plus ? Joignez le lien pour un audit et retrait immédiat.
           </p>
         </div>
-        <div class="mt-6 pt-4 border-t border-[#d3e2f1]">
+        <div class="mt-6 pt-4 border-t border-[#dfe4ea]">
           <a href="mailto:oursonhunter.alerts@gmail.com?subject=Signalement%20d%27une%20offre%20suspecte" class="text-xs font-bold text-red-600 hover:underline flex items-center gap-1.5 transition">
             <span>Transmettre le lien suspect</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -225,18 +323,18 @@
       </article>
 
       <!-- 3. Partenariats & Écosystème -->
-      <article class="card-bunny-capability p-6 flex flex-col justify-between">
+      <article class="moledao-card p-6 flex flex-col justify-between">
         <div>
           <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-4">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           </div>
-          <h3 class="font-bold text-base text-[#183d6d] mb-2">Partenariats & Recrutement</h3>
-          <p class="text-xs text-[#666666] leading-relaxed">
+          <h3 class="font-bold text-base text-[#25282d] mb-2">Partenariats & Recrutement</h3>
+          <p class="text-xs text-[#858891] leading-relaxed">
             Vous représentez un protocole, un exchange ou une startup tech et souhaitez recruter les meilleurs bâtisseurs de communauté et développeurs d'Afrique ?
           </p>
         </div>
-        <div class="mt-6 pt-4 border-t border-[#d3e2f1]">
-          <a href="mailto:oursonhunter.alerts@gmail.com?subject=Partenariat%20ou%20Recrutement" class="text-xs font-bold text-[#fd8d32] hover:underline flex items-center gap-1.5 transition">
+        <div class="mt-6 pt-4 border-t border-[#dfe4ea]">
+          <a href="mailto:oursonhunter.alerts@gmail.com?subject=Partenariat%20ou%20Recrutement" class="text-xs font-bold text-[#f44527] hover:underline flex items-center gap-1.5 transition">
             <span>Échanger avec Tine Etche</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
@@ -246,18 +344,18 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-[#d3e2f1] bg-[#eff8ff] py-10 text-xs text-[#666666] mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-8 w-8 object-contain rounded-xl shadow-sm">
-        <span class="text-[#183d6d] font-bold">ÀNFÀÀNÍ</span>
-        <span class="font-mono">· Open the door to opportunity</span>
+  <footer class="border-t border-[#bcc1cb] mt-16 relative z-10 bg-[#fafafa] py-10 text-xs text-[#5f636b]">
+    <div class="max-w-[1248px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/logo_soft.svg" alt="Logo ÀNFÀÀNÍ" class="h-7 w-7 object-contain">
+        <span class="text-[#25282d] font-bold text-sm">ÀNFÀÀNÍ<span class="text-[#f44527]">.</span></span>
+        <span class="font-mono text-[#858891]">· Open the door to opportunity</span>
       </div>
       <div class="flex items-center gap-6">
-        <a href="index.html" class="hover:text-white transition">Offres</a>
-        <a href="evenements.html" class="hover:text-white transition">Événements</a>
-        <a href="contact.html" class="text-[#fd8d32] font-bold">Contact</a>
-        <a href="admin.html" class="hover:text-slate-200 transition font-mono">Console Admin</a>
+        <a href="index.html" class="hover:text-[#f44527] transition">Offres</a>
+        <a href="evenements.html" class="hover:text-[#f44527] transition">Événements</a>
+        <a href="contact.html" class="hover:text-[#f44527] transition">Contact</a>
+        <a href="admin.html" class="hover:text-[#f44527] transition font-mono">Console Admin</a>
       </div>
     </div>
   </footer>
