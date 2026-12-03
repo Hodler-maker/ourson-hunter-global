@@ -25,6 +25,7 @@ if sys.platform == "win32":
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from database import get_connection, add_opportunity, export_public_json, get_all_active_opportunities
 from evaluator import calculate_agents_md_score
+from cleaner import is_opportunity_alive
 
 HEADERS = {'User-Agent': 'OursonHunterBot/1.0 (Web3 & Remote Hunter; contact: oursonhunter.alerts@gmail.com)'}
 
@@ -258,12 +259,20 @@ def scout_and_sync_new_jobs():
     existing_urls = {o['url'].lower().rstrip('/') for o in existing_opps}
     
     new_added = 0
+    skipped_dead = 0
     for cand in candidates:
         if cand['id'] in existing_ids:
             continue
         if cand['url'].lower().rstrip('/') in existing_urls:
             continue
-            
+
+        alive, reason = is_opportunity_alive(cand['url'])
+        if not alive:
+            skipped_dead += 1
+            existing_urls.add(cand['url'].lower().rstrip('/'))
+            print(f"  [-] Candidate ignoree (expiree/morte) : {cand['title']} -> {reason}")
+            continue
+
         # Insertion en base
         add_opportunity(
             opp_id=cand['id'],
@@ -282,7 +291,7 @@ def scout_and_sync_new_jobs():
         new_added += 1
         print(f"  [+] Nouvelle offre ajoutée : [{cand['category']}] {cand['title']} ({cand['company']})")
         
-    print(f"[SCOUT] Veille terminée : {new_added} nouvelle(s) opportunité(s) validée(s) et ajoutée(s).")
+    print(f"[SCOUT] Veille terminée : {new_added} nouvelle(s) opportunité(s) validée(s), {skipped_dead} expirée(s) écartée(s).")
     
     # 3. Re-génération des exports publics (data/ et public/)
     export_public_json()
