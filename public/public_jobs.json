@@ -1,5 +1,117 @@
 [
   {
+    "id": "ENT-2DC2A3F8",
+    "title": "AI Engineer",
+    "company": "Ent",
+    "category": "Dev",
+    "type": "CDI Remote",
+    "salary": "Rémunération compétitive",
+    "url": "https://jobicy.com/jobs/170186-ai-engineer-8",
+    "eligibility": "Global / Remote",
+    "score": 71,
+    "notes": "AI Engineer About Ent Ent is the intent-aware workspace security platform for securing human and AI-driven work. Built to protect productivity, the ne...",
+    "status": "active",
+    "created_at": "2026-12-21 00:05:28"
+  },
+  {
+    "id": "ALPH-1D8847B1",
+    "title": "Account Director, Corporate (Energy and Industrials)",
+    "company": "AlphaSense",
+    "category": "Dev",
+    "type": "CDI Remote",
+    "salary": "Rémunération compétitive",
+    "url": "https://jobicy.com/jobs/170185-account-director-corporate-energy-and-industrials",
+    "eligibility": "Global / Remote",
+    "score": 71,
+    "notes": "About AlphaSense: AlphaSense is the AI platform redefining market intelligence and workflow orchestration, trusted by thousands of leading organizatio...",
+    "status": "active",
+    "created_at": "2026-12-21 00:05:28"
+  },
+  {
+    "id": "INTR-C69C0AC1",
+    "title": "Brand Designer, Marketing (Contract)",
+    "company": "Intro",
+    "category": "Content",
+    "type": "Remote",
+    "salary": "Rémunération compétitive",
+    "url": "https://jobicy.com/jobs/170194-brand-designer-marketing-contract",
+    "eligibility": "Global / Remote",
+    "score": 76,
+    "notes": "Come join us at Intro Intro is growing our team of amazing people who are on a mission to give everyone access to anyone, empowering each other to cre...",
+    "status": "active",
+    "created_at": "2026-12-21 00:05:27"
+  },
+  {
+    "id": "INTR-7087CE2C",
+    "title": "Video Editor, Social Media (Contract)",
+    "company": "Intro",
+    "category": "Content",
+    "type": "Remote",
+    "salary": "Rémunération compétitive",
+    "url": "https://jobicy.com/jobs/170187-video-editor-social-media-contract",
+    "eligibility": "Global / Remote",
+    "score": 73,
+    "notes": "Come join us at Intro Intro is growing our team of amazing people who are on a mission to give everyone access to anyone, empowering each other to cre...",
+    "status": "active",
+    "created_at": "2026-12-21 00:05:27"
+  },
+  {
+    "id": "FIRS-21E9084A",
+    "title": "Senior Engineering Manager",
+    "company": "FirstPrinciples",
+    "category": "Dev",
+    "type": "CDI Remote",
+    "salary": "Rémunération compétitive",
+    "url": "https://jobicy.com/jobs/170195-senior-engineering-manager-4",
+    "eligibility": "Global / Remote",
+    "score": 71,
+    "notes": "About FirstPrinciples At FirstPrinciples, we're building Theo, the AI platform for R&amp;D teams. By bringing together an organization's data, the wor...",
+    "status": "active",
+    "created_at": "2026-12-21 00:05:27"
+  },
+  {
+    "id": "ENT-0E1DECD9",
+    "title": "Forward Deployed Engineer, East",
+    "company": "Ent",
+    "category": "Dev",
+    "type": "CDI Remote",
+    "salary": "Rémunération compétitive",
+    "url": "https://jobicy.com/jobs/170193-forward-deployed-engineer-east",
+    "eligibility": "Global / Remote",
+    "score": 71,
+    "notes": "Forward Deployed Engineer, East About Ent Ent is the intent-aware workspace security platform for securing human and AI-driven work. Built to protect ...",
+    "status": "active",
+    "created_at": "2026-12-21 00:05:27"
+  },
+  {
+    "id": "ALPH-38726A8D",
+    "title": "Digital Customer Success Manager, Corporate",
+    "company": "AlphaSense",
+    "category": "Dev",
+    "type": "CDI Remote",
+    "salary": "Rémunération compétitive",
+    "url": "https://jobicy.com/jobs/170192-digital-customer-success-manager-corporate",
+    "eligibility": "Global / Remote",
+    "score": 71,
+    "notes": "About AlphaSense: AlphaSense is the AI platform redefining market intelligence and workflow orchestration, trusted by thousands of leading organizatio...",
+    "status": "active",
+    "created_at": "2026-12-21 00:05:27"
+  },
+  {
+    "id": "FIRS-F2809071",
+    "title": "Member of Technical Staff, Engineering",
+    "company": "FirstPrinciples",
+    "category": "Dev",
+    "type": "CDI Remote",
+    "salary": "Rémunération compétitive",
+    "url": "https://jobicy.com/jobs/170191-member-of-technical-staff-engineering",
+    "eligibility": "Global / Remote",
+    "score": 71,
+    "notes": "Member of Technical Staff, Engineering About FirstPrinciples At FirstPrinciples, we're building Theo, the AI platform for R&amp;D teams. By bringing t...",
+    "status": "active",
+    "created_at": "2026-12-21 00:05:27"
+  },
+  {
     "id": "STAC-D1C88D7C",
     "title": "Director, Performance Marketing",
     "company": "StackAdapt",
@@ -13118,20 +13230,6 @@
     "created_at": "2026-12-14 16:06:01"
   },
   {
-    "id": "FRES-0630F8D2",
-    "title": "Sourcing Analyst",
-    "company": "Fresh Prints",
-    "category": "Trading",
-    "type": "CDI Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168982-sourcing-analyst",
-    "eligibility": "Global / Remote",
-    "score": 74,
-    "notes": "About Frontier Frontier is a subsidiary of Fresh Prints. Fresh Prints is a New York-based, fast-growing, fully-remote, 380-person company that has mos...",
-    "status": "active",
-    "created_at": "2026-12-14 16:06:01"
-  },
-  {
     "id": "OOWL-CDBAAC57",
     "title": "Senior IBM Business Automation Workflow (BAW) Developer",
     "company": "Oowlish Technology",
@@ -13342,20 +13440,6 @@
     "created_at": "2026-12-14 16:05:47"
   },
   {
-    "id": "SPOT-F55245C0",
-    "title": "Account Manager",
-    "company": "Spotlight Media",
-    "category": "Community",
-    "type": "Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/169044-account-manager-28",
-    "eligibility": "Global / Remote",
-    "score": 73,
-    "notes": "Account Manager Mexico (Remote) | Brazil (Remote) | Contractor We're hiring an Account Manager to take over a portfolio of brands on TikTok Shop and b...",
-    "status": "active",
-    "created_at": "2026-12-14 16:05:47"
-  },
-  {
     "id": "SUPA-8861A0D4",
     "title": "Software Engineer - Turso",
     "company": "Supabase",
@@ -13480,20 +13564,6 @@
     "notes": "About Customer.io Over 10,000 companies — from scrappy startups to global brands — use our platform to send billions of emails, push notifications, in...",
     "status": "active",
     "created_at": "2026-12-14 16:05:45"
-  },
-  {
-    "id": "EDB-2372DBF2",
-    "title": "Contract - Senior, Talent Acquisition Specialist (Technical)",
-    "company": "EDB",
-    "category": "Trading",
-    "type": "Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168940-contract-senior-talent-acquisition-specialist-technical",
-    "eligibility": "Global / Remote",
-    "score": 71,
-    "notes": "A Little About Us EDB provides a data and AI platform that enables organizations to harness the full power of Postgres for transactional, analytical, ...",
-    "status": "active",
-    "created_at": "2026-12-14 16:05:44"
   },
   {
     "id": "EDB-C2B4A4FD",
@@ -15407,20 +15477,6 @@
     "type": "CDI Remote",
     "salary": "Rémunération compétitive",
     "url": "https://jobicy.com/jobs/168799-clinical-manager-rn",
-    "eligibility": "Global / Remote",
-    "score": 71,
-    "notes": "Join the dynamic journey at Vynca, where we're passionate about transforming care for individuals with complex needs. We’re more than just a team; we'...",
-    "status": "active",
-    "created_at": "2026-12-13 16:05:46"
-  },
-  {
-    "id": "VYNC-5F011988",
-    "title": "Registered Nurse, Triage",
-    "company": "Vynca",
-    "category": "Community",
-    "type": "CDI Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168788-registered-nurse-triage",
     "eligibility": "Global / Remote",
     "score": 71,
     "notes": "Join the dynamic journey at Vynca, where we're passionate about transforming care for individuals with complex needs. We’re more than just a team; we'...",
@@ -17514,20 +17570,6 @@
     "created_at": "2026-12-12 16:05:38"
   },
   {
-    "id": "LING-E0A5AC7F",
-    "title": "GCP Data Engineer",
-    "company": "Lingaro",
-    "category": "Dev",
-    "type": "CDI Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168608-gcp-data-engineer",
-    "eligibility": "Global / Remote",
-    "score": 71,
-    "notes": "Growth through diversity, equity, and inclusion. As an ethical business, we do what is right — including ensuring equal opportunities and fostering a ...",
-    "status": "active",
-    "created_at": "2026-12-12 16:05:38"
-  },
-  {
     "id": "LING-6DA5BB48",
     "title": "SAP Data & Analytics Developer",
     "company": "Lingaro",
@@ -17537,20 +17579,6 @@
     "url": "https://jobicy.com/jobs/168615-sap-data-analytics-developer",
     "eligibility": "Global / Remote",
     "score": 74,
-    "notes": "Growth through diversity, equity, and inclusion. As an ethical business, we do what is right — including ensuring equal opportunities and fostering a ...",
-    "status": "active",
-    "created_at": "2026-12-12 16:05:37"
-  },
-  {
-    "id": "LING-879149D7",
-    "title": "QA Engineer (AI Voice)",
-    "company": "Lingaro",
-    "category": "Dev",
-    "type": "CDI Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168614-qa-engineer-ai-voice",
-    "eligibility": "Global / Remote",
-    "score": 71,
     "notes": "Growth through diversity, equity, and inclusion. As an ethical business, we do what is right — including ensuring equal opportunities and fostering a ...",
     "status": "active",
     "created_at": "2026-12-12 16:05:37"
@@ -19810,20 +19838,6 @@
     "created_at": "2026-12-11 16:05:31"
   },
   {
-    "id": "CHOM-52A864CB",
-    "title": "Learner, People Operations",
-    "company": "Chomps",
-    "category": "Community",
-    "type": "Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168479-learner-people-operations",
-    "eligibility": "Global / Remote",
-    "score": 73,
-    "notes": "Who We Are Chomps is America’s fastest-growing meat snack brand, redefining convenient snacking with a commitment to real ingredients and bold, satisf...",
-    "status": "active",
-    "created_at": "2026-12-11 16:05:30"
-  },
-  {
     "id": "BABY-88733BB3",
     "title": "Staff Engineer, Site Reliability",
     "company": "Babylist",
@@ -19862,20 +19876,6 @@
     "eligibility": "Global / Remote",
     "score": 76,
     "notes": "About ElevenLabs ElevenLabs is an AI research and product company transforming how we interact with technology. We launched in January 2023 with the f...",
-    "status": "active",
-    "created_at": "2026-12-11 16:05:29"
-  },
-  {
-    "id": "CHOM-B0B96019",
-    "title": "Learner, Talent Acquisition",
-    "company": "Chomps",
-    "category": "Community",
-    "type": "Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168482-learner-talent-acquisition",
-    "eligibility": "Global / Remote",
-    "score": 73,
-    "notes": "Who We Are Chomps is America’s fastest-growing meat snack brand, redefining convenient snacking with a commitment to real ingredients and bold, satisf...",
     "status": "active",
     "created_at": "2026-12-11 16:05:29"
   },
@@ -19976,20 +19976,6 @@
     "notes": "About Carrot: Carrot is the leading global fertility and family care platform, built on intelligent care orchestration: the right clinical guidance, a...",
     "status": "active",
     "created_at": "2026-12-11 16:05:27"
-  },
-  {
-    "id": "SOLI-1887AB3F",
-    "title": "Mid/Senior Backend Engineer (Banking)",
-    "company": "Solidgate",
-    "category": "Dev",
-    "type": "CDI Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168467-mid-senior-backend-engineer-banking",
-    "eligibility": "Global / Remote",
-    "score": 71,
-    "notes": "Our Mission and Vision At Solidgate, our mission is clear: to empower outstanding entrepreneurs to build exceptional internet companies. We exist to f...",
-    "status": "active",
-    "created_at": "2026-12-11 16:05:26"
   },
   {
     "id": "COIN-75282159",
@@ -21588,20 +21574,6 @@
     "created_at": "2026-12-10 16:05:46"
   },
   {
-    "id": "THUM-4239E0D2",
-    "title": "Full-Stack Engineer, AI Platform",
-    "company": "Thumbtack",
-    "category": "Dev",
-    "type": "CDI Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168297-full-stack-engineer-ai-platform-2",
-    "eligibility": "Global / Remote",
-    "score": 71,
-    "notes": "Thumbtack helps millions of people confidently care for their homes. Thumbtack is the one app you need to take care of and improve your home — from pe...",
-    "status": "active",
-    "created_at": "2026-12-10 16:05:46"
-  },
-  {
     "id": "DATA-1859DB54",
     "title": "Enterprise Sales Engineer - Benelux",
     "company": "Datadog",
@@ -21684,20 +21656,6 @@
     "notes": "About Upstart At Upstart, we’re united by a mission that matters: to radically reduce the cost and complexity of borrowing for all Americans. Every da...",
     "status": "active",
     "created_at": "2026-12-10 16:05:34"
-  },
-  {
-    "id": "CLOU-9C0F28D6",
-    "title": "Customer Recovery Coach",
-    "company": "Cloudbeds",
-    "category": "Community",
-    "type": "CDI Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168273-customer-recovery-coach-2",
-    "eligibility": "Global / Remote",
-    "score": 71,
-    "notes": "What Makes Cloudbeds Unique At Cloudbeds, we're not just building software, we're transforming hospitality. Our platform powers hotels across 150 coun...",
-    "status": "active",
-    "created_at": "2026-12-10 16:05:33"
   },
   {
     "id": "PREC-AFAB7533",
@@ -21964,20 +21922,6 @@
     "notes": "About Pleo At Pleo, we believe that finance is the strategic force at the heart of how every business runs. When a finance team leads with its craft, ...",
     "status": "active",
     "created_at": "2026-12-10 16:05:29"
-  },
-  {
-    "id": "ORCR-5AAB737E",
-    "title": "Director of Product",
-    "company": "Orcrist Technologies",
-    "category": "Community",
-    "type": "CDI Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168361-director-of-product",
-    "eligibility": "Global / Remote",
-    "score": 71,
-    "notes": "Orcrist is building a next generation data intelligence platform using cutting-edge technologies. We're handling petabyte-scale data with sub-second q...",
-    "status": "active",
-    "created_at": "2026-12-10 16:05:28"
   },
   {
     "id": "CRES-955B803E",
@@ -22902,20 +22846,6 @@
     "notes": "Company Overview: At Panopto, we are the most customer-centric learning technology company in the world. As the leader in visual and audio-based learn...",
     "status": "active",
     "created_at": "2026-12-10 08:05:30"
-  },
-  {
-    "id": "SPIN-5EAFDA64",
-    "title": "Pre-sales Solutions Engineer (Europe-based)",
-    "company": "Spin Technology",
-    "category": "Dev",
-    "type": "CDI Remote",
-    "salary": "Rémunération compétitive",
-    "url": "https://jobicy.com/jobs/168262-pre-sales-solutions-engineer-europe-based",
-    "eligibility": "Global / Remote",
-    "score": 80,
-    "notes": "About Revyz and Spin AI Revyz helps organizations protect and manage the Jira and Confluence Cloud environments their teams rely on every day. Its fla...",
-    "status": "active",
-    "created_at": "2026-12-10 08:05:29"
   },
   {
     "id": "PIGM-79915058",
@@ -37432,20 +37362,6 @@
     "eligibility": "Global / Remote",
     "score": 76,
     "notes": "Tags: Web3 Jobs • Cryptocurrency Engineering Manager Jobs • Blockchain Backend Jobs • Cryptocurrency Full Time Jobs • Blockchain Finance...",
-    "status": "active",
-    "created_at": "2026-12-03 00:05:31"
-  },
-  {
-    "id": "MAGI-8CA6A5A7",
-    "title": "Senior Growth Product Manager AI Native",
-    "company": "Magic Eden",
-    "category": "Dev",
-    "type": "Remote 100%",
-    "salary": "Selon profil",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-growth-product-manager-ai-native-magic-eden-1137414",
-    "eligibility": "Global",
-    "score": 74,
-    "notes": "",
     "status": "active",
     "created_at": "2026-12-03 00:05:31"
   },
